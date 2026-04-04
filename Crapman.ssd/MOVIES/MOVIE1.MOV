@@ -1,0 +1,112 @@
+movie1init:
+	move.w	#355,movietimer
+
+	lea	movieblock,a0
+	move.w	#4,(a0)
+	move.w	#160*45+8,2(a0)
+	move.l	#act1dat+160,4(a0)
+	move.w	#141,8(a0)
+	move.w	#18,10(a0)
+
+	;lea	movieblockl(a0),a0
+	;move.w	#8,(a0)
+	;move.w	#160*89+6*8,2(a0)
+	;move.l	#act1dat,4(a0)
+	;move.w	#8,8(a0)
+	;move.w	#1,10(a0)
+	;move.w	#60,12(a0)
+
+	;lea	movieblockl(a0),a0
+	;move.w	#8,(a0)
+	;move.w	#160*89+7*8,2(a0)
+	;move.l	#act1dat,4(a0)
+	;move.w	#8,8(a0)
+	;move.w	#1,10(a0)
+	;move.w	#86,12(a0)
+
+	;lea	movieblockl(a0),a0
+	;move.w	#12,(a0)
+	;move.w	#160*88+6*8,2(a0)
+	;move.l	#act1dat+72,4(a0)
+	;move.w	#8,8(a0)
+	;move.w	#1,10(a0)
+	;move.w	#60,12(a0)
+
+	;lea	movieblockl(a0),a0
+	;move.w	#12,(a0)
+	;move.w	#160*88+7*8,2(a0)
+	;move.l	#act1dat+72,4(a0)
+	;move.w	#8,8(a0)
+	;move.w	#1,10(a0)
+	;move.w	#86,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#0,(a0)		; soort
+	move.w	#40,2(a0)	; x
+	move.w	#90,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie1data0,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	rts
+
+act1texttaal:
+	dc.l	act1ned
+	dc.w	6
+	dc.l	act1eng
+	dc.w	4
+	dc.l	act1fra
+	dc.w	6
+	dc.l	act1dui
+	dc.w	7
+	dc.l	act1jiv
+	dc.w	7
+
+act1titletaal:
+	dc.l	tit1ned
+	dc.w	13
+	dc.l	tit1eng
+	dc.w	8
+	dc.l	tit1fra
+	dc.w	11
+	dc.l	tit1dui
+	dc.w	9
+	dc.l	tit1jiv
+	dc.w	14
+
+act1text:	dc.l	text1ned,text1eng,text1fra,text1dui,text1jiv
+
+act1ned:	dc.b	01,14,-1,10,12,29,14
+act1fra:	dc.b	28,12,14,23,14,-1,01
+act1dui:	dc.b	01,14,-1,21,14,31,14,21
+act1eng:	dc.b	10,12,29,-1,01
+act1jiv:	dc.b	01,28,29,-1,28,17,24,32
+
+tit1ned:	dc.b	10,15,28,12,17,14,18,13,28,15,14,14,28,29
+tit1fra:	dc.b	15,14,29,14,-1,13,39,10,13,18,14,30
+tit1dui:	dc.b	28,10,30,15,16,14,21,10,16,14
+tit1eng:	dc.b	25,10,27,29,34,29,18,22,14
+tit1jiv:	dc.b	25,10,10,10,10,10,10,10,27,29,34,34,34,34,34
+
+text1eng:	incbin	"movies\eng1text.bin"
+text1dui:	incbin	"movies\ger1text.bin"
+text1fra:	incbin	"movies\fra1text.bin"
+text1jiv:	incbin	"movies\jiv1text.bin"
+text1ned:	incbin	"movies\ned1text.bin"
+	even
+
+act1dat:	incbin	"movies\act1.bin"
+	even
+
+movie1data0:
+	dc.w	m+%01000000011000,60
+	dc.w	m+%01000000010000,10
+	dc.w	m+%01000000011000,16
+	dc.w	m+%01000000010000,10
+	dc.w	m+%01000000011000,35
+	dc.w	m+%01000000000100,0
+	dc.w	m+%01000000011000,0
+	dc.w	m+%00010001010000,1
+	include	"movies\track1.trk"
+	dc.w	m+%00000001110000,1000
+

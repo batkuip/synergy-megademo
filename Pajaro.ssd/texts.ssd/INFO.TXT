@@ -1,0 +1,30 @@
+
+Pajaro, the inside story of Synergy, Information.
+
+The mouse/keyboard-controlled options in the textviewer:
+- Moving the mousepointer to the top (line 0) or the bottom (line 199>) of
+  the screen results in scrolling the screen resp. down or up.
+  The same effect can be obtained by pressing the cursor keys.
+- Pushing the right mousebutton results in exiting to a parent menu.
+  The main menu can be considered as the root of the system. If you
+  therefore would like to exit to the demo, you have to use the appropriate
+  exit button.
+- Pushing the left mousebutton while reading an article or the editorial,
+  brings you to a jump menu, with which you're able to jump to sub menus
+  in the article, which will save you some scrolling time.
+  To return to the text just press the right mouse button.
+
+And how it's supposed to work:
+There are two different methods of using the textviewer and reading the texts:
+- Selecting a member and reading his whole text top to bottom by scrolling
+  the screen once in a while.
+- You may also use the wonder-search-find out mode. This one is far more
+  exciting, and may be nice to check out some stuff before the actual reading
+  begins. It works as follows:
+  Let's say we would like to know 'What does Scavenger like to eat?'
+  - Select Scavenger from the names menu.
+  - Push left mousebutton to get to the jump-menu.
+  - Select the appropriate icon, in this case the coffee cup.
+  - Push the right mousebutton, to get back to the text (on the right line).
+  This method allows you to quickly find some answers about questions you
+  might have about us Synergy-members.

@@ -1,0 +1,205 @@
+movie10init:
+	clr.w	player1lives
+	clr.w	player2lives
+	move.w	#355,movietimer
+	lea	movieblock,a0
+
+	move.w	#4,(a0)
+	move.w	#160*145+5*8,2(a0)
+	move.l	#act10dat,4(a0)
+	move.w	#23,8(a0)
+	move.w	#4,10(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#4,(a0)
+	move.w	#160*169+2*8,2(a0)
+	move.l	#act10dat+768,4(a0)
+	move.w	#14,8(a0)
+	move.w	#15,10(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#12,(a0)
+	move.w	#160*136+9*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#120,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#0,(a0)		; soort
+	move.w	#280,2(a0)	; x
+	move.w	#163,4(a0)	; y
+	clr.w	6(a0)		; stat
+	move.l	#movieadata0,8(a0)	; sequencepointer
+	clr.w	12(a0)		; timer
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*126+8*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#125,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*126+10*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#125,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*112+7*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#130,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*112+11*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#130,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*90+6*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#135,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*90+12*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#135,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*76+7*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#140,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*76+11*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#140,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*66+8*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#145,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*66+10*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#145,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#160*76+9*8,2(a0)
+	move.l	#act10dat+2568,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#150,12(a0)
+
+	rts
+
+act10texttaal:
+	dc.l	act10ned
+	dc.w	7
+	dc.l	act10eng
+	dc.w	5
+	dc.l	act10fra
+	dc.w	10
+	dc.l	act10dui
+	dc.w	8
+	dc.l	act10jiv
+	dc.w	14
+
+act10titletaal:
+	dc.l	tit10ned
+	dc.w	14
+	dc.l	tit10eng
+	dc.w	14
+	dc.l	tit10fra
+	dc.w	0
+	dc.l	tit10ger
+	dc.w	0
+	dc.l	tit10jiv
+	dc.w	14
+
+movieadata0:
+	dc.w	m+%01000000000100,50	;loop
+	dc.w	m+%00000010000000,15	;wacht
+	dc.w	m+%00000001000000,0
+	dc.w	m+%00000000000000,0
+	dc.w	m+%00000001000000,0
+	dc.w	m+%00000010000000,3	;wacht
+	dc.w	m+%00011110000001,2	;sprong 1
+	dc.w	m+%00011010000001,2	;sprong 2
+	dc.w	m+%00010110000001,2	;sprong 3
+	dc.w	m+%00010010000001,2	;sprong 4
+	dc.w	m+%00010010000010,2	;sprong 5
+	dc.w	m+%00010110000010,2	;sprong 6
+	dc.w	m+%00011010000010,2	;sprong 7
+	dc.w	m+%00011110000010,2	;sprong 8
+	dc.w	m+%00000010000000,10	;wacht
+	dc.w	m+%01001100000100,20	;ren
+	dc.w	m,2000
+
+act10text:	dc.l	text10ned,text10eng,text10fra,text10ger,text10jiv
+
+act10dat:	incbin	"movies\acta.bin"
+
+act10ned:	dc.b	01,00,14,-1,10,12,29,14
+act10eng:	dc.b	10,12,29,-1,01,00
+act10fra:	dc.b	28,12,14,23,14,-1,01,00
+act10dui:	dc.b	01,00,14,-1,21,14,31,14,21
+act10jiv:	dc.b	29,17,14,-1,15,18,23,10,21,-1,29,24,30,12,17
+
+tit10ned:	dc.b	29,14,27,30,16,-1,23,10,10,27,-1,17,30,18,28
+tit10fra:
+tit10ger:
+tit10eng:	dc.b	11,10,12,20,-1,29,24,-1,17,24,21,21,10,23,13
+tit10jiv:	dc.b	11,10,12,20,-1,29,24,-1,11,10,28,18,12,28
+
+text10eng:	incbin	"movies\engatext.bin"
+text10ger:
+text10fra:	incbin	"movies\fraatext.bin"
+text10jiv:	incbin	"movies\jivatext.bin"
+text10ned:	incbin	"movies\nedatext.bin"
+	even
+

@@ -1,0 +1,115 @@
+movie4init:
+	move.w	#250,movietimer
+	lea	movieblock,a0
+
+	move.w	#4,(a0)
+	move.w	#160*53+2*8,2(a0)
+	move.l	#act4dat,4(a0)
+	move.w	#95,8(a0)
+	move.w	#16,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#0,(a0)		; soort
+	move.w	#260,2(a0)	; x
+	move.w	#101,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie4data0,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	lea	movieblockl(a0),a0
+	move.w	#16,(a0)
+	move.w	#160*132+6*8,2(a0)
+	move.l	#act4dat+12288,4(a0)
+	move.w	#7,8(a0)
+	move.w	#3,10(a0)
+	move.w	#192,12(a0)	; optel
+	clr.w	14(a0)		; momentele
+	move.w	#192*2,16(a0)	; max
+	move.w	#4,18(a0)
+	clr.w	20(a0)
+
+	rts
+
+act4texttaal:
+	dc.l	act4ned
+	dc.w	6
+	dc.l	act4eng
+	dc.w	4
+	dc.l	act4fra
+	dc.w	6
+	dc.l	act4dui
+	dc.w	7
+	dc.l	act4jiv
+	dc.w	7
+
+act4titletaal:
+	dc.l	tit4ned
+	dc.w	5
+	dc.l	tit4eng
+	dc.w	6
+	dc.l	tit4fra
+	dc.w	0
+	dc.l	tit4ger
+	dc.w	0
+	dc.l	tit4jiv
+	dc.w	15
+
+movie4data0:
+	dc.w	m+%01000110000100,40
+	dc.w	m+%00000010000000,10
+	dc.w	m+%00000010110000,10
+	dc.w	m+%00000001110000,1
+	dc.w	m+%00000000110000,1
+	dc.w	m+%00000001110000,1
+	dc.w	m+%00000010110000,10
+	dc.w	m+%00000010010000,10
+	dc.w	m+%00001110011000,20
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001100010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001111010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001100010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001111010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001100010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001111010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001100010000,1
+	dc.w	m+%00001101010000,1
+	dc.w	m+%00001110010000,1
+	dc.w	m+%00001111010000,1
+	dc.w	m+%00001111010000,2000
+
+act4text:	dc.l	text4ned,text4eng,text4fra,text4ger,text4jiv
+
+act4dat:	incbin	"movies\act4.bin"
+
+act4ned:	dc.b	04,14,-1,10,12,29,14
+act4eng:	dc.b	10,12,29,-1,04
+act4fra:	dc.b	28,12,14,23,14,-1,04
+act4dui:	dc.b	04,14,-1,21,14,31,14,21
+act4jiv:	dc.b	04,29,17,-1,28,17,24,32
+
+tit4ned:	dc.b	11,27,27,27,27,27
+tit4fra:
+tit4ger:
+tit4eng:	dc.b	23,24,-1,11,30,21,21
+tit4jiv:	dc.b	10,-1,32,14,29,-1,14,33,25,14,27,18,14,23,12,14
+
+text4eng:	incbin	"movies\eng4text.bin"
+text4ger:
+text4fra:
+text4jiv:	incbin	"movies\jiv4text.bin"
+text4ned:	incbin	"movies\ned4text.bin"
+	even
+

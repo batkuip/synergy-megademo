@@ -1,0 +1,260 @@
+
+Data on this textfile:
+ Last update: 24 December 1993.
+ Size: 11440 bytes.
+ Number of lines: 260.
+
+~a
+ Handle: Chrome.
+ Former group: Armalyte Inc.
+ Name: Sasja Barentsen.
+ Age: 18.
+ Sexe: Male.
+ Birthdate: 22/05/75.
+ Birthplace: Amsterdam.
+ Domicile: Amsterdam.
+ Astrologic sign: Gemini.
+ Profession: Student.
+ Sport: Well, I do a bit of fitness stuff sometimes, but that's not really
+        a sport for me.
+ Religion: I'm not really that religious, although I do believe there are
+           things like guardian angles and demons. I'm also into the stuff
+           Terence McKenna writes about, it's very interesting and I hope
+           he's right.
+ Blood-type: Really don't know.
+ HIV infected: Hopefully not.
+ Hairstyle: Boring, that's all there is to say about it.
+
+~b
+ Best demo: Dark side of the spoon by ULM.
+ Most viewed demo: Union demo.
+ Best design: Grotesque by Omega.
+ Best coding: Probably Nick/TCB or someone like him.
+ Best graphics: Lancelot/Agression.
+ Best music: Scavenger.
+ Best group: Good ol' Carebears.
+ Worst coding: That's me that is.
+ Worst graphics: White Spirit/OVR, I'm really sorry for him,
+                 but his graphics suck. BIG TIME.
+ Worst music: Probably Lap/NeXT, or maybe someone unknown to me.
+ Worst group: All those a-creative ones around.
+
+~c
+ Best games: Good shoot'em ups and arcade puzzlers like Lemmings and Tetris.
+ Worst games: Movie-licences.
+ Most played game: Tetris.
+ Best design: Tetris, so simple and so addictive.
+ Best coding: Probably Eclipse or Thalion.
+ Best graphics: Speedball II.
+ Best music: Chris Huelsbeck, the music for Turrican is just great!
+ Best softwarehouse: US Gold, NOT!
+ Fave joystick port: The ones you can actually reach, WITHOUT turning your
+                     computer upside down.
+
+~d
+ Best book: "The Hobbit" / "Lord of the rings" by Tolkien and "The great and
+            secret show" by Clive Barker.
+ Best magazines: Select, i-D, Mix Mag, Bassic Groove.
+ Best video: Mostly watch "Japanimation" or "Manga" movies lately, so probably,
+             my fave video is "Riding Bean" which is a real nice one.
+ Best movie: "Braindead", "Akira", "Hellraiser" and "Nightbreed".
+ Best stage-play: I don't go to stageplays, I'd rather go and see some good
+                  stand-up comedian.
+ Fave actor: Bruce Campbell (He's great in "Evil Dead" and all sequels).
+ Fave actress: The entire female cast of "Twin Peaks" (Meadchen Amick,
+               Sherilyn Fenn, etc).
+ Best music: Well I like a lot of different kinds of music, my tastes include:
+             Depeche Mode, Front 242, The Orb, The Shamen, Sun Electric and a
+             lot more in that direction.
+ Best clip: "Headhunter" by Anton Corbijn done for Front 242.
+ Best author: Clive Barker.
+ Best artist: Keith Haring, his stuff has that special something, which you
+              can't describe in words.
+ Best musician: Hard to tell, as most of the bands I like are sequencer based
+                and don't have to have exceptional skills in playing an
+                instrument.
+ Best TV program: BBC comedy stuff like "Newman & Baddiel in pieces".
+
+~e
+ Fave car: Chevrolette Caprice Classic, I just DIG big American cars.
+ Fave toy: My stereo, whilst playing the regular game of "but you haven't
+           heard ... and ... and you got to hear ..."
+ Fave weapon: Don't like real weapons that much, but in movies and in games
+              they can't get big enough.
+ Fave refridgerator: Big two door American models. With icecube dispenser.
+ Fave microwave: Any which will heat my food up for me.
+ Fave computer: Definitely NOT the Falcon!
+ Worst computer: The prehistoric terminals they have in public libraries.
+ Fave walk/CD-man: My own, as it has supported my for a long time and it
+                   still supplies me with the well deserved relaxation
+                   when I need it.
+ Fave audio/video manufacturer: Nakamichi for general stuff and Technics for
+                                still making those SL1200's.
+ Fave company: None, they're all bastards. Or for those who are regular BBC
+               viewers the STARK conspiracy.
+
+~f
+ Fave food: Let's say fresh fruit, as I can't seem to run wild for most hot
+            meals.
+ Worst food: A lot of stuff with meat in it. I'm not a vegetarian as I like
+             to eat at the "Burger King" or a nice pizza place. It's just the
+             way some people serve it.
+ Fave drink: My regular drink is plain old Coke (and gallons of it), but my
+             fave drink has to be banana juice.
+ Worst drink: Wine! I can't understand how people can drink this stuff, it's
+              rotten grapes for God's sake!
+ Fave recepy: I'm a VERY lousy cook and as I don't know any recepies I can't
+              have a fave one.
+ Fave candy: Bounty
+ Fave snack: 750g can of fruit cocktail.
+ Fave breakfast: None, as I hardly eat breakfast.
+
+~g
+ Haircolor: Most of the time I seem to go for a bit darkish kind of blond or
+            brown.
+ Hairstyle: Not too short and curly if possible.
+ Eyecolor: Haven't got any ideals on this one as far as I know.
+ Skincolor: Seem to go for white, "does this mean I'm as racist?"
+ Name: A bit exotic if possible, not something like: Truus or Gerda.
+ Cupsize: If this is the one which counts for you, boy are you wrong.
+ Measurements: I'm not that good with numbers.
+ Outfit: Anything which really is "her" (I know that's a bit vague). What I
+         really hate are women in business suits ... YUCK!
+ Cunt/butt area: Might come in handy sometimes.
+ Legs: Two of them if possible.
+ Examples: Meadchen Amick.
+ Final note: All of the above are guesses, as I'm not really sure about all of
+             the answers. Most of the time I fell in love I didn't even think
+             about this shit. Remember everyone has some beauty somewhere, be
+             it on the out- the inside of them ...
+
+~i
+ Hobby: Chillin' out in general.
+ Fave sentence: Don't know if I have one, although I say "onwijs" a lot.
+ Fave activities: See >Hobby<.
+ Good habits: Caring a lot about people in my daily surrounding. (Bit too
+              much sometimes, though).
+ Bad habits: Being unintendedly rude sometimes and using swear words when I
+             don't want to. (Apologies to those who got confronted with it).
+ Ideals: That this stinking planet we are living on will once again be a
+         happy place for everyone to enjoy their lives a much as possible.
+         While not having to get stressed over stupid things like money and
+         other irrelevant things. 
+
+~j
+See: Girls.
+
+~k
+ Underwear: Plain and simple.
+ Trousers: Mostly some boring old pair of 501's.
+ Socks: White tennis socks.
+ Sweater: No thanks, I'd rather wear some kind of baggy T-shirt.
+ Footwear: Some very dull shoes at the moment, but I'm quite a big foot and
+           you can't always get what you want when you have my size.
+ Jacket: Bomber jacket at the moment, think of getting something else as it
+         isn't exactly keeping me warm.
+ Sunglasses: It's December!!! So NONE.
+ Watch: None, which is very annoying 'coz you tend to get late all the time.
+ Cap: Bare head, no caps or anything.
+ Special: Don't have anything special I guess. You guys must think I'm quite
+          boring to look at, well to be honest. I am.
+ Nocturnal-wear: Old white T and a boxer-short or something like that.
+
+~l
+ Aftershave: Mostly after I shave.
+ Deodorant: Axe.
+ Toothpaste: Zendium.
+ Shampoo: Take two bottles under the shower?
+ Conditioner: See above.
+ Soap: Don't ask me, there's always a piece on the washing-table, but why
+       bother with the name.
+ Gel: I use ultra-strong gel most of the time, and still my hairdo looks like
+      shit.
+ Bodylotion: Nivea.
+ Fave medecine: Vitamin tables which are so full of the stuff you can almost
+                overdose on them.
+ Fave condom: The ones I put around my ... well you know what.
+ Fave narcotic: Weed.
+
+~m
+ Fave night out: Any night at a rave, with a good atmosphere and a pumpin'
+                 sound system.
+ Fave concert: Hard one, this question. My faves are probably the last two 
+               tours by both Depeche Mode and Front 242.
+ Fave event: Jean-Michel Jarre doing Paris in '91.
+ Fave party: Last year's SYNERGY new year party was probably one of the best.
+             Although my birthday party this year was great too.
+ Fave days: Happy days.
+ Fave state: Chillin' with friends or even better going completly out of your
+             head at a party.
+
+~n
+ What does Chrome think of the other Synergy members?
+
+  Arcade: He sure has chosen the right name for himself.
+  B.A.T: Keywords: long-haired, VERY impulsive, machine-freak.
+  DJ Mash: Oooh, oh, Ohhh, you're in the army now.
+  Mandrome: How's it going on the Internet?
+  Mysteria: A nice bloke, but don't get him drunk as he will be more annoying
+            than your 5 year old nephew.
+  Odessa: The sheep-herder of the group, without whom it would be a group of
+          screaming teens and twenties.
+  Rapido: A true maths wonder and a very cultural guy.
+  Scavenger: Amazing guy to hang around with, you'll never get bored with all
+             the funny voices he does. He's also fuckin' creative.
+  Stash: Haven't had the opportunity to have many conversations with him, but
+         the ones I had were cool. Also into the better things in life.
+  Wingleader: Longest-known-to-me member in the group and a cool one too,
+              as he's the only one who is really likes ambient besides me.
+  Zanac: A great friend and good at doing kickin' graphic designs.
+         (Like the intro to this very demo).
+
+
+ What do the other Synergy members think of Chrome?
+
+  Arcade:     Still SNESsing? Also a rather nice person with a nice attitude.
+  B.A.T:      'Ik moet effe kijke, weet je' idee.
+  DJ Mash:    Euhh..... no comment on this question.
+  Mandrome:   I ought to see you more often.
+  Mysteria:   Telephone conversations with him seem to last forever,
+              probably because they do.
+  Odessa:     Are you only 18 years of age?
+  Rapido:     Culture culture man! He knows just what's hot, and what's not.
+  Scavenger:  It's always nice hanging out with you in A'dam.
+  Stash:      Good taste in music and movies. Sorry about the birthdayparty,
+              but the girl comes before all else.. you know how it is..
+  Wingleader: My biggest and bodest friend, and finally 18.
+  Zanac:      A culty smoothtalker, with a nose for good designs.
+
+~o
+- Everyone within Synergy.
+
+- What's left of the Spirits of Doom.
+
+- All my friends down South, like Hotline, Sentry, etc.
+
+- Alexander and Gert from D.B.A. up North.
+
+- All my mates from the Amsterdam area.
+
+- The entire "Amsterdam College" posse (Charmain, Lisenka, Chantal, etc.).
+
+- Sascha, for still beeing very special to me,
+  although we have drifted apart a bit.
+
+- My mummy and daddy, without whom this wouldn't be possible.
+
+- Everyone who has slipped my mind right now.
+
+- And at last YOU out there taking the time to read all this crap.
+
+
+
+=-> If anybody wants to contact me in person after reading this interview, 
+    write me a letter at:
+
+    Chrome/Synergy
+    Gooiluststraat 13
+    1024 KW Amsterdam
+    The Netherlands.
+

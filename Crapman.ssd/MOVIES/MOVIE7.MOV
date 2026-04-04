@@ -1,0 +1,119 @@
+movie7init:
+	move.w	#305,movietimer
+	
+	lea	movieblock,a0
+	move.w	#4,(a0)
+	move.w	#160*60+5*8,2(a0)
+	move.l	#act7dat,4(a0)
+	move.w	#91,8(a0)
+	move.w	#8,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#16,(a0)
+	move.w	#160*109+11*8,2(a0)
+	move.l	#act7dat+5888,4(a0)
+	move.w	#8,8(a0)
+	move.w	#1,10(a0)
+	move.w	#72,12(a0)	; optel
+	clr.w	14(a0)		; momentele
+	move.w	#216,16(a0)	; max
+	move.w	#3,18(a0)
+	clr.w	20(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#16,(a0)
+	move.w	#160*109+7*8,2(a0)
+	move.l	#act7dat+6104,4(a0)
+	move.w	#8,8(a0)
+	move.w	#1,10(a0)
+	move.w	#72,12(a0)	; optel
+	clr.w	14(a0)		; momentele
+	move.w	#216,16(a0)	; max
+	move.w	#3,18(a0)
+	clr.w	20(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#0,(a0)		; soort
+	move.w	#260,2(a0)	; x
+	move.w	#136,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie7data,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	lea	movieblockl(a0),a0
+	move.w	#32,(a0)
+	move.w	#160*106+10*8,2(a0)
+	move.l	#act7dat+6320,4(a0)
+	move.w	#150,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#32,(a0)
+	move.w	#160*106+10*8,2(a0)
+	move.l	#act7dat+6320,4(a0)
+	move.w	#161,12(a0)
+
+	rts
+
+act7texttaal:
+	dc.l	act7ned
+	dc.w	6
+	dc.l	act7eng
+	dc.w	4
+	dc.l	act7fra
+	dc.w	6
+	dc.l	act7dui
+	dc.w	7
+	dc.l	act7jiv
+	dc.w	7
+
+act7titletaal:
+	dc.l	tit7ned
+	dc.w	19
+	dc.l	tit7eng
+	dc.w	13
+	dc.l	tit7fra
+	dc.w	0
+	dc.l	tit7dui
+	dc.w	0
+	dc.l	tit7jiv
+	dc.w	4
+
+act7text:	dc.l	text7ned,text7eng,text7fra,text7dui,text7jiv
+act7dat:	incbin	"movies\act7.bin"
+movie7data:
+	dc.w	m+%01000000000100,95	;loop
+	dc.w	m+%00000010000000,10	;wacht
+	dc.w	m+%00000010100000,5	;wacht up
+	dc.w	m+%00001110100001,3	;spring up
+	dc.w	m+%00001010100001,3	;spring up
+	dc.w	m+%00000110100001,3	;spring up
+	dc.w	m+%00000010100001,3	;spring up
+	dc.w	m+%00000010100000,3	;zweef
+	dc.w	m+%00000010100010,3	;spring down
+	dc.w	m+%00000010000010,1	;spring down
+	dc.w	m+%00000001000000,40	;zit
+	dc.w	m+%00010010000010,3	;spring down
+	dc.w	m+%00010110000010,3
+	dc.w	m+%00011010000010,3
+	dc.w	m+%00011110000010,3
+	dc.w	m,2000
+
+act7ned:	dc.b	07,14,-1,10,12,29,14
+act7fra:	dc.b	28,12,14,23,14,-1,07
+act7dui:	dc.b	07,14,-1,21,14,31,14,21
+act7eng:	dc.b	10,12,29,-1,07
+act7jiv:	dc.b	07,28,29,-1,28,17,24,32
+
+tit7ned:	dc.b	14,14,23,-1,16,27,24,29,14,-1,31,14,27,27,10,28,28,18,23,16
+tit7fra:
+tit7dui:
+tit7eng:	dc.b	10,-1,11,18,16,-1,28,30,27,25,27,18,28,14
+tit7jiv:	dc.b	17,14,10,31,34
+
+text7eng:	incbin	"movies\eng7text.bin"
+text7dui:
+text7fra:
+text7jiv:	incbin	"movies\jiv7text.bin"
+text7ned:	incbin	"movies\ned7text.bin"
+	even
+

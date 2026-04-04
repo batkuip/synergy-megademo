@@ -1,0 +1,460 @@
+
+Data on this textfile:
+ Last update: 9 December 1993.
+ Size: 20217 bytes.
+ Number of lines: 460.
+
+~a
+ Handle: Scavenger, Scavy or Le Scav.
+ Function: YM-Musician, gfx-man, designer, apprentice coder.
+ Former groups: APA, The Vision, Aenigmatica, Cyberfox (Cijferbox).
+ Former computer: ZX Spectrum (with 48K, wow!).
+ Real name: Joe (Joris) Maarten de Man.
+ Age: T-T-T-T-Twenty et une.
+ Sexe: Man, hence my name, though I haven't filled in my face & body lift
+       papers yet...
+ Birthdate: 30 June 1972.
+ Birthplace: The Hague.
+ Domicile: The Hague.
+ Astrologic sign: Cancer (not the disease!).
+ Study: Music Technology at the University of Arts in Utrecht, NOB,
+        I'm quitting now to work as a CDI composer for one year...
+ Profession: I've had more jobs than the Atari has registers...
+ Sport: Hara Kiri.
+ Religion: I don't believe in a higher hand or something like that.
+           I think religion can be explained in so many ways that
+           it's dangerous to say which religion is right and which
+           isn't. Secondly some religions narrow your way of thinking,
+           trusting that your God will solve certain problems in your
+           life. I've spoken with a lot of people with different religions,
+           and came to the conclusion that they all mean about the same thing,
+           but don't acknowledge eachother.
+ Blood-type: Have you seen Aliens?.....
+ HIV infected: Not yet, but with all those Thai bitches around me,
+               who knows for how long...
+ Hairstyle: With 2 litres of gel it's okay, otherwise quite repulsive.
+
+~b
+ Best demo: The Union demo, because it was the first demo I saw on ST,
+            at that time I wasn't even capable of understanding that my ST
+            was capable of such things.......
+ Most viewed demo: Syntax Terror, Cuddly Demos, Punish Your Machine.
+ Best design: Electra.
+ Best coding: 1) Ziggy, 2) Rapido, 3) Kasper, 4) Nick, 5) me (just kidding!).
+ Best graphics: Tanis, Lancelot, Zanac.
+ Best music: Cunt eh Count 0, Big Alec, Tao (sometimes!).
+ Best group: Electra, Carebears and Omega.
+ Worst coding: Jas (not a carebear, but a cuntbear!).
+ Worst graphics: White Spirit (OVR), I guess his monitor was switched
+                 to Neighbours when he was drawing for the European Demos.
+ Worst music: Eve (I've heard cats fuck with more harmony!).
+ Worst group: If you want to know the meaning of the word fuck,
+              I'm sure the word Aenigmatica fits in somewhere in the
+              definition of it.
+
+~c
+ Best game: Paradroid, Captive, Dungeon master, Knightmare, Panza.
+ Worst game: Windwalker.
+ Most played game: I don't know, I don't play games that much.
+ Best design: Paradroid'90, Knightmare.
+ Best coding: Andrew Braybrook, Steve Turner.
+ Best graphics: Mark Coleman, Dan Malone.
+ Best music: Mad Max (although I was shocked to find that most of his music
+             was ripped, like the Cuddly Resettune for instance, which is
+             actually a theme from the Golden Child Movie).
+             Tim Follin (Bionic Commandos), he did some great soundroutines
+             on the Spectrum too!
+ Best softwarehouse: Renegade.
+ Fave joystick-port: The one that's positioned in such way, that when your
+                     bitch tries to insert a stick, you can fuck her doggie
+                     style.. And no, I'am not sexually frustrated..
+
+~d
+ Best book: The Talisman, all of Tolkien, Frederic Brown.
+ Best magazine: Hustler (for those one hand free nights!).
+ Best video: Raven, Deep inside Traci.
+ Best movie: Highlander, T2, The Abyss, Ford Fairlane, Jacob's ladder.
+ Best stage-play: The taming of the screw.
+ Fave actor: Mel Gibson, Sean Connery.
+ Fave actress: Eva dela Rue, Madchen Amick (sigh!).
+ Best music: Front 242 (Fuck Up Evil & Evil Off are Awesome!!!!),
+             Ferro-concrete hardrock,
+             Rush (Roll the Bones, Hold your Fire and Counterparts!),
+             INXS (Kick is still one of my favourites),
+             Peter Gabriel (Us and So).
+ Best clip: Take on me - A-Ha, Steam - Peter Gabriel.
+ Best author: Stephen King, Tolkien.
+ Best artist: Giger, Don Lawrence, Escher, Boele Bregman.
+ Best musician: Orzabal (Tears for fears).
+ Best tv-program: The bold and the beautiful (oh God, those girls!).
+
+~e
+ Fave car: Lotus Esprit (Black or Red).
+ Fave toy: My brain (when it works!), but a multi functional foodprocessor
+           comes a close second place....
+ Fave weapon: My charm.
+ Fave refridgerator: Zanac's, sounds like a Stealth fighter in bad weather
+                     conditions, or one that's filled to the top with coke.
+ Fave microwave: Omega's.
+ Fave computer: Atari STE, Falcon.
+ Worst computer: Any PC.
+ Fave walk/cd-man: Teac Datman.
+ Fave audio/video manufacturer: It's a Sony.
+ Fave company: The Coca Cola company (fuck Pepsi).
+ Fave arcade: Super Street Fighter 2 (Lei Fong),
+              Mortal Kombat I & II (Cage and Liu Kwang).
+ Scavy's setup: Atari STE 4 Meg with 1.6/2.6 switchable Tos,
+                Megafile 60 (I donated my ICD 48 Meg, which I won
+                at the Megaleif Convention (Best YM-Music), to BAT),
+                Nec Multisync 3D (50/60/70 Hz Switchable),
+                Qtec Mouse.
+Scavy's favourite utilities:
+               Crackart,
+               Deluxe Paint (For Chipmon II),
+               Turbo Assembler (for those rare moments I actually code
+                something),
+               Trisound (Our patched version, before my own Editor was
+                finished),
+               STOS (Some people use Gfa, I use this instead, it's more
+                intense (?!))
+               Protracker (Best Tracker!),
+               ChipMon II (Did you check it out yet?)
+~f
+ Fave food: Shoarma, Chinese spareribs, roasted bread with peanutbutter,
+            Brinta, any Dim Sum food, Muesli!
+ Worst food: Aubergine (total barf), tomatoes, cheese, mushrooms
+             (arg ulp vomit!).
+ Fave drink: *Coca Cola* (the liquid type), Screwdriver (3 parts Smirnoff,
+             1 part juice).
+ Worst drink: Coffee (lamest drink in the world).
+ Fave recepy: Chili con Cyberfox, served on Nijntje cloth
+              (Dick Bruna rules).
+ Fave candy: Yellow M&M's, Flake!, or just a good old fashioned Snickers bar.
+ Fave snack: Broodje tartaar + ei + ui + zout & peper en mayo.
+ Fave breakfast: Oatmeal or Griesmeel pap (porridge!!), or just some
+                 leftovers from last night's dinner...
+
+~g
+ Haircolor: Black or red.
+ Hairstyle: Very long and curly, till her ass.
+ Eyecolor: Brown or green.
+ Skincolor: Tanned (although brown is okay with me too).
+ Name: Eileen, Tracy, Michelle, Sandy.
+ Cupsize: C.
+ Measurements: 35-22-37.
+ Outfit: Black or red lingerie, grey legging, high heels, aah come....
+ Cunt/butt area: Nice and tight, not too much hair please, I don't want
+                 to have the feeling I'm fucking a friggin' baboon.
+ Legs: Legs that just won't quit, smooth and tanned.
+ Examples: Eva dela Rue, Donna (Carrie Mitchum),
+           Maedchen Amick, Kelly Preston, Mia Sarah, Tia Carrere.
+ Fave girl: Well, let me put it this way: I have this little black book,
+            and every time I feel like it I just pick a number at random et
+            voila! How tight (Thai) can you get?
+
+~i
+ Hobby: Sketching, making music (midi and computer), coding stuff
+        (don't expect too much and you won't be disappointed).
+ Fave expression: The so-called gutteral sounds. these appear when you're
+                  drinking something or when you see a real tight girl..
+                  they're courtesy of me, and are always used when we're all
+                  together. I'll explain them below:
+                  - Nla (say: nnnnnnlllllgggraaaaaaahhhhh!!!!),
+                    when you're drinking,
+                  - Hat (say: h-h-h-h-h-a.a.a.a.a.atttn!!    ),
+                    when you see a nice chick,
+                  - Tna (say: ttnnnnnn (small pause) raaaaargh!),
+                    whenever you feel like it.
+ Fave sentence: 1) Goddamned you're so tight!
+                2) Going wild with a shopping trolly.
+                3) Why would you swing a hockey stick, when you can swing
+                   the stick of luv!
+                4) Pepsi, the noise of a new penetration...
+                5) Coke, you can't feel the beating...
+ Fave activities: Hanging out with the rest of Synergy, sleeping,
+                  computering.
+ Good habits: Always committed to one thing at a time, loyal, being a total nut.
+ Bad habits: Almost missing deadlines.
+ Virtues: Good listener, always happy, turning on all those girls
+          (just can't help it).
+ Vices: Headbutting hard drives (eh Zanac).
+ Ideals: Being a good coder, getting a cool chick, going to College (Music),
+         being able to make a living out of my music....
+         and infinite Inspiration!
+
+~j
+ Fave terrain: I'm an all terrain guy, it doesn't matter where,
+               it matter's how!
+ Fave position: 69, doggie style and of course the chair-tv pose
+                (remember Risky business?).
+ Fave spot: My 45 degree tilted chair, positioned in front of the TV.
+ Fave hemisphere: Neck, then slowly going down...exploring the unexplored.
+ Fave outfit: In full lingerie (the girl, that is...).
+ Average duration: Depends on the no. of girls (x=girls * 4 minutes)= 4x.
+ Maximum pushes/minute: The first minute 86 pushes a minute, the last
+                        minute 162 pushes (173 is my record).
+ Maximum distance attained when ejaculating: Depends on the tightness of the
+                                             girl (which is mostly pretty
+                                             tight!).
+ Fave aphrodisiac: Coke (what else?).
+ Fave anti-conception: The anti birth & AIDS killer pill.
+ Fave sex partner(male/female/animal, why?): Female, last time my turtle
+                                             died.
+ Fave number of sex partners: Unlimited (like our bob screen).
+ Cash or credit: I'll do it for free, Donna.
+ Sado-masochism: I can handle it, but can they?
+ Fave sexual fetish: A 24 Hour Kama Sutra Session with multiple Babes..
+
+~k
+ Underwear: Boxershorts with Nijntje print.
+ Trousers: Black Jeans, ripped on certain places to gain female interest
+           (never works!).
+ Socks: Grey, anarchistic brand (and you thought Fury's socks smelled bad!).
+ Sweater: One that doesn't sweat (har-har sniffle laugh).
+ Footwear: Nike or Adidas, or just regular brown/red shoes.
+ Jacket: Black Jeans jacket with body warmer.
+ Sunglasses: I don't have any (yet).
+ Watch: Swatch.
+ Cap: Goofy cap worn turned around.
+ Special: I used to have a black necklace with a sun-pointer thingy
+          hanging on it.
+ Nocturnal-wear: Depends on who I'm with (some girls like it when you
+                 wear something dominating, like a police suit or something.
+                 I've still got my Burger King clothing though,
+                 so come on girls!!
+
+~l
+ Aftershave: Paco Rabane.
+ Deodorant: Sanex (fresh).
+ Toothpaste: Coolgate blue minty gel, in a circular motion.
+ Shampoo: Denim Musk (ah yeah), preferably rubbed in by a black haired pin-up.
+ Conditioner: With 2 litres of gel you hardly need one.
+ Soap: I'll never let soap near my face again (Clearasil does!).
+ Gel: One that goes per liter, extra extra strong
+      (can also be used for groin hair).
+ Bodylotion: Zwitsal.
+ Fave medicine: Clearasil, try drinking it for a change...
+ Fave condom: Viber-thin wild coconut with chocolate twinkles, rubbed kind..
+ Fave narcotic: Wodka.
+
+~m
+ Fave night out: New year 1992/1993, seeing who would be empty first
+                 (the wodka bottle or me...The bottle won though!),
+                 and then having to work at 12:30 the next morning,
+                 abusing the employee toilets!).
+ Fave concert: Front 242 / Up Evil - I almost had to learn sign language
+               when I came from the concert (in many ways!!!).
+ Fave party: Electra coding convention (beats STNICCC #2).
+ Fave state: Slightly drunk with at least two Thai bitches, going through
+             the pages of my little black book, a buzztone sounding in
+             the background.
+
+~n
+ What does Scavenger think of the other Synergy members?
+
+  Arcade:     Nice guy, but try something more creative than playing games
+              (I don't mean this in a negative way!).
+  B.A.T:      Good coder, great guy (we go back at least 14 years), a bit
+              pushy sometimes. I would not be where I'm now if it hadn't
+              been for you... Partly!
+  Chrome:     It's always nice hanging out with you in A'dam.
+  DJ Mash:    Haven't seen you for a while. Great graphixx, your Synth Music
+              is much better than your computer music..
+  Mandrome:   Great graphixx as well, and a great Street Fighter II/Mortal
+              Kombat session partner! (beat beat!)
+  Mysteria:   Apart from the Pepsi drinking you're a great guy. We've got
+              the same humor, me thinks!
+  Odessa:     Can I have some more Coke?! (slap!)
+  Rapido:     If you would be doing music instead of 3D coding, you would
+              beat me for sure!!
+  Stash:      A woman-wetter who's mind is even sexier than his body.
+              Women flock around him as they don't do with me. Lucky bastard!
+  Wingleader: You've got much more potential than I first realized, keep up
+              the good work!
+  Zanac:      A great friend, and ofcourse the teacher of the Synergy
+              burping technique!
+
+
+ What do the other Synergy members think of Scavenger?
+
+  Arcade:     Like Rapido but then with music (both of these guys can get
+              off on their creations, but then again who can't).
+  B.A.T:      Great musician, bit discardfull sometimes.
+  Chrome:     Amazing guy to hang around with, you'll never get bored with all
+              the funny voices he does. He's also fuckin' creative.
+  DJ Mash:    Good musician, strange face, super weird, thank God no nerd.
+  Mandrome:   Nja.nja.nja.nj.... mrrrr.. <vibrato> N A T !
+  Mysteria:   Coca cola, you can feel the beating.
+  Odessa:     Keep on making music, you're the best.
+  Rapido:     Scheisse mache kunne! I just love the way he puts his fingers
+              across to make another great heavenly tune (Just do not think,
+              but listen. This is beyond repair!!).
+  Stash:      Kinda creative, cooks a mean-bean. For the professional fart
+              Scavy packs the right stuff. I mean, if you consider my
+              bumburps to be sonic, wait for Scavy to add some tremolo.
+  Wingleader: You are almost as good as Eve (hint hint!!!!) and very funny
+              to be around with.
+  Zanac:      An engine, who stirrs souls for a living, turning matter
+              into (e)motion along the way.
+
+~o
+ -All other Synergy members (all 30 of them, eh Jan?).
+ -All Electra guys (Esp. Icaruz, Kasper and his brother and ofcourse
+  Carl (Achtung achtung Spitfire!!), too bad you're doing Archimedes stuff
+  now....
+ -Oxygene.
+ -Big Alec (Nice drums! Show me your editor sometime, and write me..).
+ -Count Zero (You made the greatest impact on me as a soundchip musician,
+  I really hope to meet you some time).
+ -The rest of Electronic Images (esp. Phantom and Griff, really nice guys,
+  thanks for my lost music, cheers!).
+ -Omega (great vectors,great microwave), esp. to Haq for being one of
+  the most non-verbal people ever (with some of the strangest facial
+  expressions!).
+ -Sync (remember making a Wodka/Coke mix in the woods near the disco
+  (International ST News Coding Convention).
+ -Delta Force (I'm looking forward to your forthcoming demo, hi Flix!).
+ -Overlanders (Ventura was..well..erm..a bit crappy...will we ever see
+  Ziggy again?)
+ -TCB (Nick, I don't like your leg fucking Dachshund!), An Cool (To quote
+  Dolly Parton: 'You are my inspare-he-he-tion etc.) well, let's Runkbulle
+  sometime (Only if you eat the bun, he he!).
+ -Two Life Crew (Greenie, lella flicka!): Megacribb (Thanks very much for
+  staying at your place during summer vacation a few years ago..).
+ -Fury (Nice haircut (coup hiroshima!)).
+ -Mcoder.
+ -Zuul (burp contest!).
+ -Vector (ZHZ, where are you?).
+ -Ghost (dito).
+ -Lost Boys (will we ever see more from you?).
+ -Agression (tight graphics, tight design, thanks for using my music!).
+ -Sentry (Hi Iso, keep going..).
+ -Tex (Hi Es, talking 'bout weightwatchers..).
+ -The Thalion Team (Nice meeting you, I hope I can work for you sometime..).
+ -ST Format (such great and unbiased Demo reviews, raah baaaaaarfff!!!!).
+ -Evil Dead (What's more difficult, criticism or production?).
+ -ACF (Tao, you're pretty good).
+ -Tracer (what are you up to?).
+ -Respectables (I'm a professional too!).
+ -Anal Fine, eh I mean, Animal Mine
+  I don't really mind the fact that you nicked my voiceset and our
+  SID Soundroutine (up till then the only one which had all frequencies
+  instead of a Frequency Table), our T-Shirt Icons, and the concept for an
+  intro (your intro for Amazine looked and sounded pretty much like the
+  one we did for DBA, except that one was released about half a year
+  earlier!)
+  I cannot understand that you can gain any pleasure from making something
+  which uses somebody elses concept. Get a Life!
+ -Hemoroids (Sink, introduce me to your (girl)friends some time..yum!).
+ -Duri 17 (Ain't it hard,getting those stains out of your Nilfisk?).
+ -ULM (obligational greet).
+ -SOD (Especially Cthulhu for getting me into business, you know what I
+       mean...And greetings to the 'Blond God', your thoughts are even
+       filthier than mine!!!) 
+ -Insignia (not fair! we've got one skincream, you've got complete shower
+            and deo series).
+
+Personal (non-computer) greetings go to:
+ -Martijn & Geer.
+ -My parents.
+ -My Taurus from Babylon (talking about platonic...).
+ -Hanneke (my favourite girly roommate).
+ -The Sweelinck Gang: Emile (Let's finish that housesong sometime!).
+                      Jan Kees (Bob Dylan revisited).
+                      Jettie (Mother Goose).
+ -Loets (I would really like to shove your guitar+amplifier system up
+  your anal input sometime...).
+ -Humungus Fuckings and Barfs to the HTM (Dutch public transport company):
+                      1) The Drivers have an attitude bigger than my dick
+                         (which is quite big).
+                      2) The price is up to date with the Eastblock rates,
+                         if you know what I mean...
+                      3) They have those so-called Vicks (which has got
+                         nothing to do with your throat),who come up
+                         to you and check your just-not-purchased ticket.
+                         Stupid friggin' Twats!!
+
+
+To all the guys who think it's necessary to write funny BBS messages
+about us (you know exactly who you are!) and generally wank about the
+release date of the demo and us as a group: It's very easy to put
+somebody down, but it takes a lot more to be creative and actually
+do something (be it sound, graphics or code). People respect you a lot
+more for who you are than for who you're talking about....
+
+Ok, those were the slaggings..
+
+
+
+
+
+
+
+Special girlie message:
+Well girls, I'm currently single and more than willing to fulfill your
+wildest and most erotic (wet) dreams.. If you ever feel the need for an
+extreme physical workout (lingerie allowed) then don't hesitate to contact
+me.. It's a tight fit (my diary, that is), but I'm sure I can squeeze you
+(in) somewhere.. Goodbra, eh bye!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- How many Thaipops does it take to screw in a lightbulb?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- With Scavy around they'll probably get to the screwing bit, but
+  whether that has anything to do with a lightbulb, I don't know!!!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- Gee, that wasn't funny at all.........

@@ -1,0 +1,109 @@
+movie3init:
+	move.w	#325,movietimer
+	lea	movieblock,a0
+
+	move.w	#20,(a0)
+	move.w	#160*100+16*8,2(a0)
+	move.l	#act3dat,4(a0)
+	move.w	#17,8(a0)
+	move.w	#2,10(a0)
+	move.w	#50,12(a0)
+	move.w	#94,16(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#0,(a0)		; soort
+	move.w	#1,2(a0)	; x
+	move.w	#101,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie3data0,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	lea	movieblockl(a0),a0
+
+	move.w	#20,(a0)
+	move.w	#160*70+16*8,2(a0)
+	move.l	#act3dat+288,4(a0)
+	move.w	#25,8(a0)
+	move.w	#2,10(a0)
+	move.w	#161,12(a0)
+	move.w	#38,16(a0)
+
+	rts
+
+act3texttaal:
+	dc.l	act3ned
+	dc.w	6
+	dc.l	act3eng
+	dc.w	4
+	dc.l	act3fra
+	dc.w	6
+	dc.l	act3dui
+	dc.w	7
+	dc.l	act3jiv
+	dc.w	7
+
+act3titletaal:
+	dc.l	tit3ned
+	dc.w	16
+	dc.l	tit3eng
+	dc.w	13
+	dc.l	tit3fra
+	dc.w	8
+	dc.l	tit3dui
+	dc.w	18
+	dc.l	tit3jiv
+	dc.w	11
+
+act3text:	dc.l	text3ned,text3eng,text3fra,text3ger,text3jiv
+
+act3dat:	incbin	"movies\act3.bin"
+
+act3ned:	dc.b	03,14,-1,10,12,29,14
+act3dui:	dc.b	03,14,-1,21,14,31,14,21
+act3fra:	dc.b	28,12,14,23,14,-1,03
+act3eng:	dc.b	10,12,29,-1,03
+act3jiv:	dc.b	03,27,13,-1,28,17,24,32
+
+tit3ned:	dc.b	14,14,23,-1,13,27,24,24,22,31,10,20,10,23,29,18,14
+tit3fra:	dc.b	14,23,-1,15,27,10,23,12,14
+tit3dui:	dc.b	30,23,29,14,23,-1,18,23,-1,15,27,10,23,20,27,14,18,12,17
+tit3eng:	dc.b	13,24,32,23,-1,18,23,-1,15,27,10,23,12,14
+tit3jiv:	dc.b	15,27,24,16,-1,12,24,30,23,29,27,34
+
+text3eng:	incbin	"movies\eng3text.bin"
+text3ger:	incbin	"movies\ger3text.bin"
+text3fra:	incbin	"movies\fra3text.bin"
+text3jiv:	incbin	"movies\jiv3text.bin"
+text3ned:	incbin	"movies\ned3text.bin"
+	even
+
+movie3data0:
+	dc.w	m+%01000000011000,60
+	dc.w	m+%00000001010000,6
+	dc.w	m+%00000010010000,7
+	dc.w	m+%00000011010000,15
+	dc.w	m+%01001000011000,65
+	dc.w	m+%01000000010000,15
+	dc.w	m+%01000000000000,10
+	dc.w	m+%01000000100000,10
+	dc.w	m+%01000000110000,10
+	dc.w	m+%00000001000000,15
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,3
+	dc.w	m+%00000001110100,3
+	dc.w	m+%00000010110100,2000

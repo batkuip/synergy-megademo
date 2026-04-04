@@ -1,0 +1,250 @@
+
+Data on this textfile:
+ Last update: 30 Dec 1993.
+ Size: 9351 bytes.
+ Number of lines: 250.
+
+~a
+ Name: Tjeerd.
+ Function: Programmer.
+ Former groups: Aenigmatica, Sewersoft.
+ Other groups: The Nutty Ones, Pervertica.
+ Former computer(s): Commodore 64, Vic 20.
+ Real name: Mysteria.
+ Age: Too old.
+ Sexe: Male.
+ Birthdate: Somewhere in time.
+ Birthplace: On the planet Earth.
+ Domicile: A difficult word.
+ Astrologic sign: Sun in Pisces, ascendant (conjunct Mercurius and conjunct
+                  Venus) Pisces. And proud of it.
+ Study: Well...
+ Sport: Hahaha.
+ Religion: N/A.
+ Blood-type: A-.
+ HIV infected: N.
+ Hairstyle: Blondish.
+
+~b
+ Best demo: Cuddly demos.
+ Most viewed demo: The match-it screen in the Delta Force demo.
+ Best design: The intro for this demo.
+ Best coding: Someone else.
+ Best graphics: Gogo.
+ Best music: The Mind.
+ Best group: TCB.
+ Worst coding: They're all doing the best they can.
+ Worst graphics: They're all doing the best they can.
+ Worst music: Forgot the name of that Amiga lamer.
+ Worst group: They're all doing the best they can.
+
+~c
+ Best game: Dungeon master.
+ Worst game: Send a large sae and you will receive the list.
+ Most played game: Dungeon master.
+ Best design: Elite, Uridium (C64), Paradroid, Lemmings.
+ Best coding: Andrew Braybrook.
+ Best graphics: Mark Coleman.
+ Best music: Chris Huelsbeck.
+ Best softwarehouse: Renegade.
+ Fave joystick-port: The one where the mouse fits in.
+ Fave arcade: Galaga.
+
+~d
+ Best book: Lord of the Rings, Illuminatus Trilogy, 2001 ASO, G”del Escher,
+            Bach, Dragonlance, The world according to Garp.
+ Best magazine: Zero.
+ Best video: Panasonic NV-65.
+ Best movie: Thermometer II, Batman returns, Akira, The little mermaid,
+             The rescuers down under, Basic instinct, Thelma & Louise,
+             Top secret, Star-trek VI, Dead again, Loaded weapon I,
+             Aladdin, Delicatessen.
+ Best stage-play: I'm afraid I never attended one.
+ Best music: Fish, Marillion, Alan Parsons, Frank Zappa (RIP), Joe
+             Jackson, Beethoven, Mozart, Yes, Vangelis, Metallica,
+             Sisters of Mercy, Propaganda and much more.
+ Best clip: Nineteen forever by Joe Jackson.
+ Best author: Tolkien, Some SF-authors, John Irving and more.
+ Best artist: Keith Haring.
+ Best musician: The ones belonging to the groups mentioned under 'Best
+                music'.
+ Best tv-program: Star Trek - the next generation, Have I got news for
+                  you, Mary Whitehouse experience, Red Dwarf, ST:DS9.
+
+~e
+ Fave car: One that wastes the environment as little as possible.
+ Fave toy: Atari 1040 ST.
+ Fave weapon: I don't believe in them.
+ Fave refrigerator: Marynen.
+ Fave microwave: Braun.
+ Fave computer: The Newton.
+ Worst computer: MSX (I & II).
+ Fave walk/cd-man: Sony D-66.
+ Fave audio/video manufacturer: Audio-Sony/Video-Panasonic.
+ Fave company: None.
+
+~f
+ Fave food: Big Mac, patat met, lasagna, soup the way my mother makes it,
+            jachtschotel.
+ Worst food: Chicken, mushrooms.
+ Fave drink: Plantiac, Pepsi Cola, wodka, rum.
+ Worst drink: Appelsientje.
+ Fave recepy: Many, I like cooking.
+ Fave candy: Candy Dulfer.
+ Fave snack: Kroketje, Big Mac.
+ Fave breakfast: In bed.
+
+~g
+ Haircolor: Red, blond, brown, black, and everything in between.
+ Hairstyle: Clean.
+ Eyecolor: Blue, brown, green, anything.
+ Skincolor: Doesn't matter.
+ Name: Yes.
+ Cupsize: Doesn't matter.
+ Measurements: Don't matter.
+ Outfit: Depends on the occasion.
+ Cunt/butt area: What am I supposed to say here? Size? Existence? The
+                 accent here seems to be on physical appearance. I like
+                 smart girls especially if they also have a sense of humour
+                 (Though the latter implies the former).
+ Legs: 2
+ Examples: You know what you like.
+
+~i
+ Hobby: Computers, music, reading, watching TV.
+ Fave expression: Ah yeah.
+ Fave sentence: - I'm not under the alkafluence of inkahol that some thinkle
+                  peep I am, it's just the drunker I sit here the longer I
+                  get.
+                - I sync, therefore I am.
+ Fave activities: Programming, drinking, listening to music.
+ Good habits: Being optimistic.
+ Bad habits: Being too nice to people sometimes.
+ Virtues: Some people seem to like me.
+ Vices: Indecisiveness.
+ Ideals: To have a relaxed job, somewhere in a relaxed place with lotsa
+         relaxed people, sharing my life with a woman who knows me
+         intimately and still likes and loves me.
+
+~j
+ Fave terrain: Off the road.
+ Fave position: Under.
+ Fave spot: G-spot.
+ Fave hemisphere: Upper.
+ Fave outfit: None.
+ Average duration: Don't have a stopwatch ready.
+ Maximum pushes/minute: Don't have a stopwatch ready.
+ Maximum distance attained when ejaculating: Again no stopwatch.
+ Fave aphrodisiac: Please tell me, I need it.
+ Fave anti-conception: None.
+ Fave sex partner(male/female/animal,why?): Female, they're the only ones
+                                            interesting enough to turn me on.
+ Fave number of sex partners: 1.
+ Cash or credit: Love and money don't go together.
+ Sado-masochism: Sure, if both want it, why not?
+ Fave sexual fetish: A bed.
+
+~k
+ Underwear: Hema.
+ Trousers: Jeans.
+ Socks: Sweaty.
+ Sweater: Socky.
+ Footwear: Tanaka.
+ Jacket: Green.
+ Sunglasses: Ray Ban.
+ Watch: Seiko.
+ Cap: None.
+ Special: I'm delighted to say that there's absolutely nothing special
+          about me, in any sense.
+ Nocturnal-wear: Something.
+
+~l
+ Aftershave: None.
+ Deodorant: Gucci.
+ Toothpaste: Prodent.
+ Shampoo: L'Oreal.
+ Conditioner: You should see my hair... no conditioner can take it.
+ Soap: Fa.
+ Gel: Studio-Line.
+ Bodylotion: None.
+ Fave medicine: None.
+ Fave condom: Durex green.
+ Fave narcotic: Alcohol.
+
+~m
+ Fave night out: I don't really care as long as there are some funny
+                 people around.
+ Fave concert: Yes, 23/6/91.
+ Fave party: Housewarming party, Delft, 25/5/90.
+ Fave state: Abnormal.
+
+~n
+ What does Mysteria think of the other Synergy members?
+
+  Arcade:     Why do you buy about 1000 firecrackers?
+  B.A.T:      I like the house, when is the next time your parents are gone?
+  Chrome:     Telephone conversations with him seem to last forever,
+              probably because they do.
+  DJ Mash:    Finally someone who likes good music.
+  Mandrome:   There's more to him then meets the eye.
+  Odessa:     A poisonous flower.
+  Rapido:     Good coding, nice guy.
+  Scavenger:  Coca cola, you can feel the beating.
+  Stash:      The filosophic filosopher.
+  Wingleader: Hi big guy.
+  Zanac:      You always feel welcome in his home.
+
+
+ What do the other Synergy members think of Mysteria?
+
+  Arcade:     Personality with a good sense of humor, which is remarkable
+              for somebody who's brain has the average capacity of an SS
+              formatted disk, a clocking frequency of 15 * (10 to the power
+              of -200): little joke, actually -5000.
+              P.S. DON'T TAKE THIS TOO PERSONAL.
+  B.A.T:      Like your eyeballs!
+  Chrome:     A nice bloke, but don't get him drunk as he will be more annoying
+              than your 5 year old nephew.
+  DJ Mash:    Nice boy when he sleeps.
+  Mandrome:   Perfect to laugh at when he's drunk, complete weirdo.
+  Odessa:     Do you have some Plantiac left?
+  Rapido:     Drunk? He's never drunk this mysterious capman. He steals from
+              the poor and...
+  Scavenger:  Apart from the Pepsi drinking you're a great guy. We've got
+              the same humor, me thinks!
+  Stash:      Sometimes it is a shame that people live so far away...
+              On the other hand, a spoonful of Mysteria Extra is too
+              much for anyone to handle. Major Aural Spinoff...
+  Wingleader: Nothing to say about him, if you meet him you know why.
+  Zanac:      Choosing to grasp at none or nothing, he prefers to remain
+              neutral and unprejudiced at any cost. Emotion should never
+              be personified, which is remarkable, for he's so special in
+              his own way.
+
+~o
+ Esther (A relationship doesn't always work out as one wants it to. I'm
+         happy that we're still good friends).
+ Michiel (My best friend).
+ Belinda (His wife, also good friend).
+ Jan (He also likes good music).
+ Alex (Good luck with the new study).
+ Marc (Hiya, I hope everything is going as it should do).
+ Taco (The telephone conversations are memorable).
+ Jurie (Too bad you're so far away).
+ Laurens (Dr. Nibblebrain houdt niet van half werk!).
+ Rob (When will you finish college?))
+
+ Pa, Ma, Arjan, Henk, Peter, Marjolein, Gertrude, Eloy, Saskia, Patrick,
+ Marga, Freddy H, Lion, Ed, Arjan, Wouter, Thom, Erik, Mireille, Esther,
+ Librarian, (Inspecteur) Hjv, Kasparov, Bert R, GFAGG, Dax, Helena
+ Stoeipoes, Wendy Willig, Frank, Zorbas, Harrykoop, Louisg, and all
+ other people from STer BBS (Holland +31 (0)1880 40035), my electronic
+ clubhouse :-).
+
+ All people at 'Sweelies', especially: Susanne, Ilse, Peter, Hans, Eduard,
+ Petra, Alco, Rob, all VVAA members
+
+ And last, but certainly not least, hi to all Synergy members, I love you all!
+
+ In case I've forgotten you, greetings to you too!
+

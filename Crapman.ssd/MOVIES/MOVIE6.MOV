@@ -1,0 +1,146 @@
+movie6init:
+	move.w	#297,movietimer
+	lea	movieblock,a0
+
+	move.w	#4,(a0)
+	move.w	#160*48,2(a0)
+	move.l	#act6dat,4(a0)
+	move.w	#84,8(a0)
+	move.w	#20,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#400,2(a0)
+	move.w	#90,4(a0)
+	move.l	#act6dat+13600,6(a0)
+	move.w	#19,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track6a,14(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#400,2(a0)
+	move.w	#93,4(a0)
+	move.l	#act6dat+13920,6(a0)
+	move.w	#16,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track6b,14(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#400,2(a0)
+	move.w	#90,4(a0)
+	move.l	#act6dat+14192,6(a0)
+	move.w	#19,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track6a1,14(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#400,2(a0)
+	move.w	#93,4(a0)
+	move.l	#act6dat+14512,6(a0)
+	move.w	#16,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track6b1,14(a0)
+
+	rts
+
+track6a:
+	dc.w	400,50
+pos:	set	301
+	rept	44
+pos:	set	pos-7
+	dc.w	pos,1
+	endr
+	dc.w	pos,2000
+
+track6a1:
+	dc.w	400,120
+	rept	44
+pos:	set	pos+7
+	dc.w	pos,1
+	endr
+	dc.w	pos,2000
+
+track6b:
+	dc.w	400,51
+pos:	set	306
+	rept	52
+pos:	set	pos-6
+	dc.w	pos,1
+	endr
+	dc.w	pos,2000
+
+track6b1:
+	dc.w	400,130
+	rept	30
+pos:	set	pos+4
+	dc.w	pos,1
+	endr
+
+	rept	30
+pos:	set	pos+3
+	dc.w	pos,1
+	endr
+
+	rept	25
+pos:	set	pos+2
+	dc.w	pos,1
+	endr
+
+	rept	20
+pos:	set	pos+1
+	dc.w	pos,1
+	endr
+
+	dc.w	pos,2000
+
+
+act6texttaal:
+	dc.l	act6ned
+	dc.w	6
+	dc.l	act6eng
+	dc.w	4
+	dc.l	act6fra
+	dc.w	0
+	dc.l	act6dui
+	dc.w	7
+	dc.l	act6jiv
+	dc.w	13
+
+act6titletaal:
+	dc.l	tit6ned
+	dc.w	17
+	dc.l	tit6eng
+	dc.w	13
+	dc.l	tit6fra
+	dc.w	0
+	dc.l	tit6ger
+	dc.w	0
+	dc.l	tit6jiv
+	dc.w	15
+
+act6text:	dc.l	text6ned,text6eng,text6fra,text6ger,text6jiv
+
+act6dat:	incbin	"movies\act6.bin"
+
+act6ned:	dc.b	06,14,-1,10,12,29,14
+act6eng:	dc.b	10,12,29,-1,06
+act6fra:	dc.b	28,12,14,23,14,-1,06
+act6dui:	dc.b	06,14,-1,21,14,31,14,21
+act6jiv:	dc.b	06,28,17,-1,28,17,24,32,-1,34,10,-1,23,24
+
+tit6ned:	dc.b	14,14,23,-1,28,25,24,27,29,18,14,31,14,-1,31,14,23,29
+tit6fra:
+tit6ger:
+tit6eng:	dc.b	10,-1,28,25,24,27,29,18,23,16,-1,16,30,34
+tit6jiv:	dc.b	16,24,-1,32,18,29,17,-1,29,17,14,-1,28,23,24,32
+
+text6eng:	incbin	"movies\eng6text.bin"
+text6ger:
+text6fra:	incbin	"movies\fra6text.bin"
+text6jiv:	incbin	"movies\jiv6text.bin"
+text6ned:	incbin	"movies\ned6text.bin"
+	even
+

@@ -1,0 +1,6 @@
+.DS_Store
+build/
+tools/
+scripts/
+Justfile
+Tos_104.img

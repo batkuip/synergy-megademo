@@ -1,0 +1,9 @@
+{
+  "[m68k]": {
+    "editor.rulers": [],
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false
+  },
+  "m68k.vasm.provideDiagnostics": false
+}

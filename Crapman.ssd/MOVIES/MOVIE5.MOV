@@ -1,0 +1,185 @@
+tmp:	equ	160*124+11*8
+movie5init:
+	move.w	#250,movietimer
+	lea	movieblock,a0
+
+	move.w	#4,(a0)
+	move.w	#160*20+8,2(a0)
+	move.l	#act5dat,4(a0)
+	move.w	#37,8(a0)
+	move.w	#18,10(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#0,(a0)		; soort
+	move.w	#40,2(a0)	; x
+	move.w	#104,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie5data,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	lea	movieblockl(a0),a0
+	move.w	#4,(a0)
+	move.w	#160*137+13*8,2(a0)
+	move.l	#act5dat+8192,4(a0)
+	move.w	#7,8(a0)
+	move.w	#1,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#4,(a0)
+	move.w	#160*137+14*8,2(a0)
+	move.l	#act5dat+8192,4(a0)
+	move.w	#7,8(a0)
+	move.w	#1,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#4,(a0)
+	move.w	#160*137+15*8,2(a0)
+	move.l	#act5dat+8192,4(a0)
+	move.w	#7,8(a0)
+	move.w	#1,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#4,(a0)
+	move.w	#160*137+16*8,2(a0)
+	move.l	#act5dat+8192,4(a0)
+	move.w	#7,8(a0)
+	move.w	#1,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#24,(a0)
+	move.w	#160*107+7*8,2(a0)
+	move.l	#act5dat+4992,4(a0)
+	move.w	#41,8(a0)
+	move.w	#8,10(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#20,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744+112,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#23,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744+224,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#26,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744+336,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#29,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744+224,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#32,12(a0)
+
+	lea	movieblockl(a0),a0
+
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744+112,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#35,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#28,(a0)
+	move.w	#tmp,2(a0)
+	move.l	#act5dat+7744,4(a0)
+	move.w	#6,8(a0)
+	move.w	#2,10(a0)
+	move.w	#38,12(a0)
+
+	rts
+
+act5texttaal:
+	dc.l	act5ned
+	dc.w	6
+	dc.l	act5eng
+	dc.w	4
+	dc.l	act5fra
+	dc.w	6
+	dc.l	act5dui
+	dc.w	7
+	dc.l	act5jiv
+	dc.w	13
+
+act5titletaal:
+	dc.l	tit5ned
+	dc.w	19
+	dc.l	tit5eng
+	dc.w	18
+	dc.l	tit5fra
+	dc.w	0
+	dc.l	tit5ger
+	dc.w	0
+	dc.l	tit5jiv
+	dc.w	15
+
+movie5data:
+	dc.w	m+%01000000011000,30	;loop
+	dc.w	m+%00000010010000,10	;wacht
+	dc.w	m+%00010010010000,1	;wacht
+	include	"movies\track5.trk"
+	dc.w	m+%00000010100000,1	;drijf
+	include	"movies\track5a.trk"
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010100000,1
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010100000,1
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010100000,1
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010100000,1
+	dc.w	m+%00000010101000,1
+	dc.w	m+%00000010100000,2000
+
+act5text:	dc.l	text5ned,text5eng,text5fra,text5ger,text5jiv
+
+act5dat:	incbin	"movies\act5.bin"
+
+act5ned:	dc.b	05,14,-1,10,12,29,14
+act5eng:	dc.b	10,12,29,-1,05
+act5fra:	dc.b	28,12,14,23,14,-1,05
+act5dui:	dc.b	05,14,-1,21,14,31,14,21
+act5jiv:	dc.b	05,28,17,-1,28,17,24,32,-1,34,10,-1,23,24
+
+tit5ned:	dc.b	14,14,23,-1,24,23,16,14,21,30,20,-1,11,34,-1,16,14,21,30,20
+tit5fra:
+tit5ger:
+tit5eng:	dc.b	29,17,14,-1,31,14,23,14,29,18,10,23,-1,14,15,15,14,12,29
+tit5jiv:	dc.b	18,29,28,-1,32,14,29,28,30,18,29,-1,29,18,22,14
+
+text5eng:	incbin	"movies\eng5text.bin"
+text5ger:
+text5fra:
+text5jiv:	incbin	"movies\jiv5text.bin"
+text5ned:	incbin	"movies\ned5text.bin"
+	even
+

@@ -1,0 +1,2 @@
+brew "hatari"
+brew "just"

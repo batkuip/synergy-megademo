@@ -1,0 +1,199 @@
+movie9init:
+	move.w	#420,movietimer
+
+	lea	movieblock,a0
+	move.w	#4,(a0)
+	move.w	#160*59,2(a0)
+	move.l	#act9dat,4(a0)
+	move.w	#69,8(a0)
+	move.w	#20,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#0,2(a0)
+	move.w	#110,4(a0)
+	move.l	#act9dat+14044,6(a0)
+	move.w	#8,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track9b,14(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#0,(a0)		; soort
+	move.w	#175,2(a0)	; x
+	move.w	#110,4(a0)	; y
+	move.w	#0,6(a0)	; stat
+	move.l	#movie9data0,8(a0)	; sequencepointer
+	move.w	#0,12(a0)	; timer
+
+	lea	movieblockl(a0),a0
+	move.w	#44,(a0)
+	move.w	#207,2(a0)
+	move.w	#108,4(a0)
+	move.l	#act9dat+14188,6(a0)
+	move.w	#19,10(a0)
+	move.w	#1,12(a0)
+	move.l	#track9a,14(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14508,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#44,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14828,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#45,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14508,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#46,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14828,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#48,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14508,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#49,12(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#40,(a0)
+	move.w	#160*108+13*8,2(a0)
+	move.l	#act9dat+14828,4(a0)
+	move.w	#19,8(a0)
+	move.w	#2,10(a0)
+	move.w	#50,12(a0)
+
+	;lea	movieblockl(a0),a0
+	;move.w	#36,(a0)
+	;move.w	#160*80+3*8,2(a0)
+	;move.l	#act9dat+11200,4(a0)
+	;move.w	#46,8(a0)
+	;move.w	#6,10(a0)
+
+	lea	movieblockl(a0),a0
+	move.w	#48,(a0)
+	move.w	#160*81+3*8,2(a0)
+	move.l	#act9dat+11788,4(a0)
+	move.w	#45,8(a0)
+	move.w	#6,10(a0)
+
+	rts
+track9a:
+	dc.w	207,50
+
+pos:	set	207
+	rept	100
+	dc.w	pos,1
+pos:	set	pos-1
+	endr
+
+	dc.w	-1,250
+track9b:
+pos	set	0
+	rept	80
+	dc.w	pos,3
+	dc.w	pos+1,2
+pos	set	pos+2
+	endr
+
+movie9data0:
+	dc.w	m+%00000001010000,100	;wacht
+	dc.w	m+%00000001000000,60	;wacht
+	dc.w	m+%00001001000100,20	;loop
+	dc.w	m+%00000001010000,130	;wacht
+	dc.w	m+%00000001011000,3
+	dc.w	m+%00000010011000,2
+	dc.w	m+%00000001011000,2
+	dc.w	m+%00000001011000,1
+	dc.w	m+%00000010011000,1
+	dc.w	m+%00000001011000,2
+	dc.w	m+%00000010011000,1
+	dc.w	m+%00000000011000,3
+	dc.w	m+%00000001010000,1
+	dc.w	m+%00000110011000,1
+	dc.w	m+%00000010011000,1
+	dc.w	m+%00000000011000,3
+	dc.w	m+%00000001111000,1
+	dc.w	m+%00000110011000,1
+	dc.w	m+%00000000011000,3
+	dc.w	m+%00000001011000,1
+	dc.w	m+%00000110011000,1
+	dc.w	m+%00000010011000,1
+	dc.w	m+%00000000011000,3
+	dc.w	m+%00000001111000,1
+	dc.w	m+%00000110011000,1
+
+	dc.w	m+%00000001110000,1
+	dc.w	m+%00000110011000,1
+	dc.w	m+%00000100011000,3
+	dc.w	m+%00000001011000,1
+	dc.w	m+%00000110011000,1
+	dc.w	m+%00000010011000,1
+	dc.w	m+%00000000001000,3
+	dc.w	m+%00000001111000,1
+	dc.w	m+%00000110011000,1
+
+	dc.w	m,2000
+
+act9texttaal:
+	dc.l	act9ned
+	dc.w	6
+	dc.l	act9eng
+	dc.w	4
+	dc.l	act9fra
+	dc.w	6
+	dc.l	act9dui
+	dc.w	7
+	dc.l	act9jiv
+	dc.w	13
+
+act9titletaal:
+	dc.l	tit9ned
+	dc.w	7
+	dc.l	tit9ned
+	dc.w	7
+	dc.l	tit9ned
+	dc.w	7
+	dc.l	tit9ned
+	dc.w	7
+	dc.l	tit9ned
+	dc.w	7
+
+act9text:	dc.l	text9ned,text9eng,text9fra,text9ger,text9jiv
+
+act9dat:	incbin	"movies\act9.bin"
+
+act9ned:	dc.b	09,14,-1,10,12,29,14
+act9eng:	dc.b	10,12,29,-1,09
+act9fra:	dc.b	28,12,14,23,14,-1,09
+act9dui:	dc.b	09,14,-1,21,14,31,14,21
+act9jiv:	dc.b	09,28,17,-1,28,17,24,32,-1,34,10,-1,23,24
+
+tit9ned:	dc.b	29,17,10,18,21,10,23,13
+
+text9fra:	incbin	"movies\fra9text.bin"
+text9ger:
+text9jiv:	incbin	"movies\jiv9text.bin"
+text9ned:	incbin	"movies\ned9text.bin"
+text9eng:	incbin	"movies\eng9text.bin"
+	even
+
