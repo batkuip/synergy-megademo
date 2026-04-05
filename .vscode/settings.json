@@ -1,9 +1,21 @@
 {
+  "files.associations": {
+    "*.converted.S": "m68k",
+    "*.original.S": "plaintext"
+  },
   "[m68k]": {
     "editor.rulers": [],
     "editor.formatOnSave": false,
     "editor.formatOnPaste": false,
     "editor.formatOnType": false
   },
+  "m68k.processors": [
+    "mc68000"
+  ],
+  "m68k.vasm.exclude": [
+    "**/*.original.S",
+    "**/*.system0.build.converted.S",
+    "**/*.system1.build.converted.S"
+  ],
   "m68k.vasm.provideDiagnostics": false
 }

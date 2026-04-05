@@ -1,7 +1,7 @@
 ********************************************************************************
 ********************************************************************************
 *****                                                                      *****
-*****                         Pajaro¿                                      *****
+*****                         Pajaroï¿½                                      *****
 *****                                                                      *****
 *****                                                                      *****
 *****    Features:                                                         *****
@@ -25,26 +25,26 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Assembler Statements
 
-debug_mode        equ 0
-system            equ 1
+debug_mode equ 0
+system equ 1
 
-                  path 'D:\PAJARO.SSD\'
+                  ; PATH /Users/thomas/Projects/Atari/Megademo/Pajaro.ssd
 
-                  ifeq system
-                  default 2
-                  output 'D:\PAJARO.SYN'
+                  if (system)=0
+                  ; default 2
+                  ; output 'D:\PAJARO.SYN'
                   else
-                  default 1
-                  output 'D:\PAJARO.PRG'
-                  endc
+                  ; default 1
+                  ; output 'D:\PAJARO.PRG'
+                  endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Shell Program
 
-                  >PART 'base'
-screen_size       equ 200*320
+                  ; >PART 'base'
+screen_size equ 200*320
 
-                  ifne system
+                  if system
                     bsr.s   go_super
                     bsr     clear_bss
                     lea     stack,sp
@@ -59,7 +59,7 @@ exit2:              bsr     clear_regs
                     bsr     flush_keyboard
                     bra.s   go_user
 
-                  opt O-
+                  .opt "~oall"
 
 go_super:           clr.l   -(sp)
                     move.w  #32,-(sp)
@@ -76,7 +76,7 @@ user_stack:         pea     0
                     clr.w   -(sp)
                     trap    #1
 
-                  opt O+
+                  .opt "+oall"
 
 save_regs:          lea     old_regs,a0
                     lea     $fffffa00.w,a1
@@ -167,7 +167,7 @@ exit2:              move    #$2700,sr
                     jmp     (a0)
 
 return_adr:       ds.l 1
-                  endc
+                  endif
 
 clear_bss:          lea     start_bss,a0
                     move.l  #end_bss-start_bss-1,d0
@@ -192,7 +192,7 @@ flush_keyboard:     btst    #0,$fffffc00.w
                     bra.s   flush_keyboard
 no_flush:           rts
 
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Main Program
@@ -219,7 +219,7 @@ mainmenu_loop:      bsr     wvbl
                     move.w  #$0003,$ffff8240.w
 no_time:            bra.s   mainmenu_loop
 
-exit:             >PART
+exit: ; >PART
                     st      sound_fader
                     lea     start_up_pal,a0
                     lea     current_pal,a1
@@ -260,8 +260,8 @@ exit_block2:      dc.l start_up_pal+8
                   dc.w 0
                   dc.w 4-1
 
-                  endpart
-fade_out:         >PART
+                  ; endpart
+fade_out: ; >PART
                     movem.l $ffff8240.w,d0-d7
                     movem.l d0-d7,start_up_pal
 
@@ -289,12 +289,12 @@ start_up_block:   dc.l start_up_pal
                   dc.w 0
                   dc.w 16-1
 
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Interrupt routines
 
-vbl_rout:         >PART
+vbl_rout: ; >PART
                     movem.l d0-a6,-(sp)
                     move.b  #1,$ffff8260.w
                     bsr     request_mouse
@@ -336,9 +336,9 @@ timer1_active:    ds.b 1
 sound_fader:      ds.b 1
 sound_delay:      ds.b 1
 volume:           dc.w 15
-                  endpart
-keyboard_rout:    >PART
-                  opt O-
+                  ; endpart
+keyboard_rout: ; >PART
+                  .opt "~oall"
 
                     movem.l d0-d1/a0,-(sp)
 key_int:            lea     $fffffc04.w,a0
@@ -394,22 +394,22 @@ mouse_int5:         move.l  #dummy_int,go_acia1+2
                     move.w  mouse_y,rmouse_y
                     bra     go_acia2
 
-                  opt O+
-                  endpart
-trap0_rout:       >PART
+                  .opt "+oall"
+                  ; endpart
+trap0_rout: ; >PART
                     rtr
-                  endpart
-timer1:           >PART
+                  ; endpart
+timer1: ; >PART
                     move.l  current_pal2,$ffff8240.w
                     move.l  current_pal2+4,$ffff8244.w
                     clr.b   $fffffa1b.w
                     rte
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; VBL routines
 
-do_fade:          >PART
+do_fade: ; >PART
 
 * Gradient Fader
 * Allways fades in 16 parts
@@ -502,19 +502,19 @@ no_fader:           rts
 do_fade2:           movea.l fade_block+4,a6
                     bra     do_fader
 
-                  endpart
-request_mouse:    >PART
+                  ; endpart
+request_mouse: ; >PART
                     btst    #1,$fffffc00.w
                     beq.s   no_mouse_request
                     move.b  #13,$fffffc02.w
 no_mouse_request:
                     rts
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Init routines
 
-init_screens:     >PART
+init_screens: ; >PART
                     move.l  #raw_screen1+256,d0
                     move.l  #raw_screen2+256,d1
                     clr.b   d0
@@ -528,8 +528,8 @@ init_screens:     >PART
                     movem.l zero_pal,d0-d7
                     movem.l d0-d7,$ffff8240.w
                     rts
-                  endpart
-init_mfp:         >PART
+                  ; endpart
+init_mfp: ; >PART
                     bsr     flush_keyboard
                     move    #$2700,sr
                     bset    #6,$fffffa09.w
@@ -539,9 +539,9 @@ init_mfp:         >PART
                     move.l  #keyboard_rout,$00000118.w
                     move    #$2300,sr
                     rts
-                  endpart
+                  ; endpart
 
-init_all:         >PART
+init_all: ; >PART
                     bsr.s   init_xy_tab
                     bsr.s   init_speed_tab
                     bsr.s   init_mouse
@@ -550,8 +550,8 @@ init_all:         >PART
                     jsr     replayer
                     st      music_active
                     rts
-                  endpart
-init_xy_tab:      >PART
+                  ; endpart
+init_xy_tab: ; >PART
                     lea     xconv_table,a0
                     moveq   #0,d0
                     moveq   #0,d1
@@ -573,8 +573,8 @@ iy_1:               move.w  d1,(a0)+
                     dbra    d0,iy_1
 
                     rts
-                  endpart
-init_speed_tab:   >PART
+                  ; endpart
+init_speed_tab: ; >PART
                     lea     speed_table,a0
 ist_1:              moveq   #0,d0
                     move.w  (a0),d0
@@ -583,8 +583,8 @@ ist_1:              moveq   #0,d0
                     tst.w   (a0)
                     bpl.s   ist_1
                     rts
-                  endpart
-init_mouse:       >PART
+                  ; endpart
+init_mouse: ; >PART
                     lea     raw_mouse(pc),a0
                     lea     raw_mouse_mask(pc),a1
                     lea     new_mouse,a2
@@ -629,8 +629,8 @@ im5_loop:           not.w   (a0)
                     dbra    d1,im5_loop
 
                     rts
-                  endpart
-init_keychip:     >PART
+                  ; endpart
+init_keychip: ; >PART
                     move.b  #3,$fffffc00.w
                     move.b  #$96,$fffffc00.w
                     move.b  #3,$fffffc04.w
@@ -647,8 +647,8 @@ wk2:                bsr.s   wk
                     dbra    d0,wait_send
 wk:                 rts
 
-                  endpart
-init_fader:       >PART
+                  ; endpart
+init_fader: ; >PART
 
                     move.l  #fade_ptr1,fade_block
                     move.l  #fade_ptr2,fade_block+4
@@ -661,8 +661,8 @@ init_fader:       >PART
 
                     rts
 
-                  endpart
-init_mainmenu:    >PART
+                  ; endpart
+init_mainmenu: ; >PART
                     move.l  #mainmenu_coords,coords_ptr
                     bsr.s   draw_mouse
                     move.l  current_pal,current_pal2
@@ -672,21 +672,21 @@ init_mainmenu:    >PART
                     bset    #0,$fffffa13.w
                     st      timer1_active
                     rts
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Exit routines
 
-exit_keychip:     >PART
+exit_keychip: ; >PART
                     lea     exitkey_tab(pc),a0
                     moveq   #eexitkey_tab-exitkey_tab-1,d0
                     bra     wait_send
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Mouse routines
 
-draw_mouse:       >PART
+draw_mouse: ; >PART
 
                     movea.l screen1,a0
                     lea     new_mouse,a1
@@ -736,8 +736,8 @@ dm2_loop:           move.l  (a0),(a2)+
                     dbra    d6,dm2_loop
                     rts
 
-                  endpart
-erase_mouse:      >PART
+                  ; endpart
+erase_mouse: ; >PART
 
                     movea.l mouse_save_ptr1(pc),a1
                     tst.l   (a1)
@@ -757,8 +757,8 @@ do_clip_erase:      move.l  (a1)+,(a0)
                     dbra    d4,do_clip_erase
                     rts
 
-                  endpart
-draw_coords:      >PART
+                  ; endpart
+draw_coords: ; >PART
                     movea.l screen1,a0
                     addq.l  #4,a0
 
@@ -796,11 +796,11 @@ draw_coords:      >PART
 
 draw_charx:         lea     font,a1
                     move.w  d0,d7
-                    add.b   #"0",d7
+                    add.b   #48,d7
                     and.w   #$00ff,d7
                     lsl.w   #3,d7
                     lea     0(a1,d7.w),a1
-.offset           set 0
+.offset set 0
                   rept 8
                     move.b  (a1)+,d7
                     not.b   d7
@@ -812,15 +812,15 @@ draw_charx:         lea     font,a1
                     move.b  #0,.offset+2(a0) ;********************
 
                     or.b    d7,.offset(a0)
-.offset           set .offset+160
+.offset set .offset+160
                   endr
                     rts
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Menu routines
 
-check_coords:     >PART
+check_coords: ; >PART
                     move.b  rmouse_buttons,d0
                     btst    #0,d0
                     bne.s   check_backup
@@ -855,8 +855,8 @@ check_backup:       cmpi.l  #mainmenu_coords,coords_ptr
                     move.l  #mainmenu_coords,coords_ptr
                     rts
 
-                  endpart
-do_switch:        >PART
+                  ; endpart
+do_switch: ; >PART
                     move.l  a0,-(sp)
                     bsr     draw_mouse
                     movea.l (sp)+,a0
@@ -875,25 +875,25 @@ bm_loop:            move.l  (a0)+,(a1)+
                     dbra    d0,bm_loop
                     move.l  #temp_buffer+2,fade_ptr2+4
                     rts
-                  endpart
-fade_out_all:     >PART
+                  ; endpart
+fade_out_all: ; >PART
                     move.l  #zero_pal2,fade_ptr1+4
                     move.l  #zero_pal2,fade_ptr2+4
                     rts
-                  endpart
-return_mainmenu:  >PART
+                  ; endpart
+return_mainmenu: ; >PART
                     lea     mainmenu,a0
                     bsr.s   return_menu
                     move.l  #mainmenu_coords,coords_ptr
                     rts
-                  endpart
-return_namemenu:  >PART
+                  ; endpart
+return_namemenu: ; >PART
                     lea     namemenu,a0
                     bsr.s   return_menu
                     move.l  #namemenu_coords,coords_ptr
                     rts
-                  endpart
-return_menu:      >PART
+                  ; endpart
+return_menu: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr.s   fade_out_all
@@ -912,12 +912,12 @@ rmm_loop:           move.l  (a0)+,(a1)+
                     move.l  #temp_buffer+2,fade_ptr2+4
                     st      timer1_active
                     rts
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Text routines
 
-do_text:          >PART
+do_text: ; >PART
                     move.l  a0,text_adr
                     bsr     clr_text_buffer
                     bsr     init_text_buffer
@@ -976,9 +976,9 @@ no_time22:          btst    #0,rmouse_buttons
                     bsr     draw_mouse
                     bra     d2t_loop
 
-                  endpart
+                  ; endpart
 
-init_text_buffer: >PART
+init_text_buffer: ; >PART
                     move.l  a1,d0
 
                     lea     text_buffer,a1
@@ -997,7 +997,7 @@ next_char:          moveq   #0,d0
                     beq.s   do_lf
                     cmp.b   #13,d0
                     beq.s   do_cr
-                    cmp.b   #"~",d0
+                    cmp.b   #126,d0
                     beq.s   do_kop
                     bsr     draw_char
                     addq.l  #1,d6
@@ -1014,7 +1014,7 @@ do_kop:             add.l   #4,d7
                     tst.b   editorial_active
                     bne.s   next_char
                     move.b  (a0)+,d0
-                    sub.b   #"a",d0
+                    sub.b   #97,d0
                     bsr     draw_kop
                     moveq   #0,d6
                     add.l   #21,d7
@@ -1037,8 +1037,8 @@ text_length_ok:     sub.l   #200,d7
                     clr.w   text_direction
                     rts
 
-                  endpart
-clr_text_buffer:  >PART
+                  ; endpart
+clr_text_buffer: ; >PART
                     movem.l d0-d1/a0,-(sp)
                     lea     text_buffer,a0
                     moveq   #0,d1
@@ -1050,8 +1050,8 @@ clr_loop:           move.l  d1,(a0)+
                     dbra    d0,clr_loop
                     movem.l (sp)+,d0-d1/a0
                     rts
-                  endpart
-text_handler:     >PART
+                  ; endpart
+text_handler: ; >PART
                     cmpi.w  #199,rmouse_y
                     beq     move_text_down
                     cmpi.b  #80,current_key
@@ -1184,9 +1184,9 @@ slow_down_up:       movea.l speed_ptr,a0
                     move.l  a0,speed_ptr
                     bra     move_done
 
-                  endpart
+                  ; endpart
 
-check_search:     >PART
+check_search: ; >PART
                     tst.b   info_active
                     bne.s   no_search
                     tst.b   is_active
@@ -1204,8 +1204,8 @@ go_is:              tst.l   fade_ptr1+4
                     sf      is_active
                     move.l  #d2t_loop2,(sp)
                     rts
-                  endpart
-search_menu:      >PART
+                  ; endpart
+search_menu: ; >PART
                     bsr     draw_search
 
                     st      sm_active
@@ -1240,9 +1240,9 @@ check_for_odd1:     cmpi.l  #odessa_text,text_adr
                     bne.s   fetch_list
                     rts
 
-                  endpart
+                  ; endpart
 
-draw_char:        >PART
+draw_char: ; >PART
                     lsl.w   #3,d0
                     lea     0(a2,d0.w),a3
 
@@ -1260,8 +1260,8 @@ draw_char:        >PART
                     move.b  (a3)+,80*6(a4)
                     move.b  (a3)+,80*7(a4)
                     rts
-                  endpart
-draw_name:        >PART
+                  ; endpart
+draw_name: ; >PART
                     movea.l a1,a4
                     move.w  #(27*160)/8-1,d0
 dn_l:               move.w  (a3),(a4)+
@@ -1269,8 +1269,8 @@ dn_l:               move.w  (a3),(a4)+
                     addq.l  #8,a3
                     dbra    d0,dn_l
                     rts
-                  endpart
-draw_kop:         >PART
+                  ; endpart
+draw_kop: ; >PART
                     lea     koppen+34,a3
                     cmp.b   #9,d0
                     blt.s   use_koppen1
@@ -1288,8 +1288,8 @@ dk_loop:            move.w  (a3),(a4)+
                     addq.l  #8,a3
                     dbra    d0,dk_loop
                     rts
-                  endpart
-draw_text:        >PART
+                  ; endpart
+draw_text: ; >PART
                     movea.l screen1,a1
                     move.w  #200-1,d0
 dt_loop:            movea.l d0,a2
@@ -1320,8 +1320,8 @@ dt_loop:            movea.l d0,a2
                     move.l  a2,d0
                     dbra    d0,dt_loop
                     rts
-                  endpart
-draw_text2:       >PART
+                  ; endpart
+draw_text2: ; >PART
                     movea.l screen1,a1
                     move.w  #68-1,d0
 dt_loop2:           movea.l d0,a2
@@ -1403,8 +1403,8 @@ dt_loop4:           movea.l d0,a2
                     dbra    d0,dt_loop4
 
                     rts
-                  endpart
-draw_search:      >PART
+                  ; endpart
+draw_search: ; >PART
                     tst.b   editorial_active
                     bne     draw_search2
                     lea     jump_to+34,a0
@@ -1413,14 +1413,14 @@ draw_search:      >PART
                     lea     14*4+68*160(a1),a1
                     lea     14*4+68*160(a2),a2
 
-.offset           set 0
+.offset set 0
                   rept 63
                     movem.l .offset(a0),d0-d7/a3-a6
                     movem.l d0-d7/a3-a6,.offset(a1)
                     movem.l d0-d7/a3-a6,.offset(a2)
                     move.l  .offset+12*4(a0),.offset+12*4(a1)
                     move.l  .offset+12*4(a0),.offset+12*4(a2)
-.offset           set .offset+40*4
+.offset set .offset+40*4
                   endr
 
                     rts
@@ -1431,20 +1431,20 @@ draw_search2:       lea     jump_to+34+63*160,a0
                     lea     14*4+68*160(a1),a1
                     lea     14*4+68*160(a2),a2
 
-.offset           set 0
+.offset set 0
                   rept 63
                     movem.l .offset(a0),d0-d7/a3-a6
                     movem.l d0-d7/a3-a6,.offset(a1)
                     movem.l d0-d7/a3-a6,.offset(a2)
-.offset           set .offset+40*4
+.offset set .offset+40*4
                   endr
 
                     rts
 
 
-                  endpart
+                  ; endpart
 
-clear_search:     >PART
+clear_search: ; >PART
                     movea.l screen1,a0
                     movea.l screen2,a1
                     lea     14*4+68*160(a0),a0
@@ -1464,19 +1464,19 @@ clear_search:     >PART
                     suba.l  a5,a5
                     suba.l  a6,a6
 
-.offset           set 0
+.offset set 0
                   rept 63
                     movem.l d0-d7/a2-a6,.offset(a0)
                     movem.l d0-d7/a2-a6,.offset(a1)
-.offset           set .offset+40*4
+.offset set .offset+40*4
                   endr
                     rts
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Intro routines
 
-run_intro:        >PART
+run_intro: ; >PART
 
                     lea     intro_list(pc),a6
 intro_loop:         movea.l 4(a6),a0
@@ -1509,8 +1509,8 @@ wri2:               tst.l   fade_ptr1+4
                     tst.w   (a6)
                     bpl.s   intro_loop
                     rts
-                  endpart
-init_pic:         >PART
+                  ; endpart
+init_pic: ; >PART
                     movea.l a0,a2
                     lea     temp_buffer,a1
                     move.w  #32034/8-1,d0
@@ -1520,16 +1520,16 @@ ip1:                move.l  (a2)+,(a1)+
                     move.w  (a2)+,(a1)+
                     clr.w   (a0)
                     rts
-                  endpart
-wait_music:       >PART
+                  ; endpart
+wait_music: ; >PART
                     cmp.l   ex_timer,d0
                     bne.s   wait_music
                     rts
 
 ex_timer:         ds.l 1
-                  endpart
-intro_list:       >PART
-                  ifeq debug_mode
+                  ; endpart
+intro_list: ; >PART
+                  if (debug_mode)=0
                   dc.l $0000015d
                   dc.l pajjigs
                   dc.l $000002e3
@@ -1543,13 +1543,13 @@ intro_list:       >PART
                   dc.l $00000010
                   dc.l mainmenu
                   dc.w -1
-                  endc
-                  endpart
+                  endif
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Buttons
 
-button_editorial: >PART
+button_editorial: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1560,14 +1560,14 @@ button_editorial: >PART
                     bsr     do_text
                     sf      editorial_active
                     bra     return_mainmenu
-                  endpart
-button_members:   >PART
+                  ; endpart
+button_members: ; >PART
                     lea     namemenu,a0
                     bsr     do_switch
                     move.l  #namemenu_coords,coords_ptr
                     rts
-                  endpart
-button_info:      >PART
+                  ; endpart
+button_info: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1578,12 +1578,12 @@ button_info:      >PART
                     bsr     do_text
                     sf      info_active
                     bra     return_mainmenu
-                  endpart
-button_exit:      >PART
+                  ; endpart
+button_exit: ; >PART
                     addq.l  #4,sp
                     bra     exit
-                  endpart
-button_arcade:    >PART
+                  ; endpart
+button_arcade: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1593,8 +1593,8 @@ button_arcade:    >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_bat:       >PART
+                  ; endpart
+button_bat: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1604,8 +1604,8 @@ button_bat:       >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_chrome:    >PART
+                  ; endpart
+button_chrome: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1615,8 +1615,8 @@ button_chrome:    >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_djmash:    >PART
+                  ; endpart
+button_djmash: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1626,8 +1626,8 @@ button_djmash:    >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_mandrome:  >PART
+                  ; endpart
+button_mandrome: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1637,8 +1637,8 @@ button_mandrome:  >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_mysteria:  >PART
+                  ; endpart
+button_mysteria: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1648,8 +1648,8 @@ button_mysteria:  >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_odessa:    >PART
+                  ; endpart
+button_odessa: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1659,8 +1659,8 @@ button_odessa:    >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_rapido:    >PART
+                  ; endpart
+button_rapido: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1670,8 +1670,8 @@ button_rapido:    >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_scavenger: >PART
+                  ; endpart
+button_scavenger: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1681,8 +1681,8 @@ button_scavenger: >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_stash:     >PART
+                  ; endpart
+button_stash: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1692,8 +1692,8 @@ button_stash:     >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_wingleader:>PART
+                  ; endpart
+button_wingleader: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1703,8 +1703,8 @@ button_wingleader:>PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
-button_zanac:     >PART
+                  ; endpart
+button_zanac: ; >PART
                     bsr     wait_fade1
                     bsr     wait_fade2
                     bsr     fade_out_all
@@ -1714,94 +1714,94 @@ button_zanac:     >PART
                     bsr     do_text
                     bra     return_namemenu
                     rts
-                  endpart
+                  ; endpart
 
-button_personalia:>PART
+button_personalia: ; >PART
                     moveq   #0,d0
                     rts
-                  endpart
-button_demos:     >PART
+                  ; endpart
+button_demos: ; >PART
                     moveq   #1,d0
                     rts
-                  endpart
-button_games:     >PART
+                  ; endpart
+button_games: ; >PART
                     moveq   #2,d0
                     rts
-                  endpart
-button_art:       >PART
+                  ; endpart
+button_art: ; >PART
                     moveq   #3,d0
                     rts
-                  endpart
-button_techno:    >PART
+                  ; endpart
+button_techno: ; >PART
                     moveq   #4,d0
                     rts
-                  endpart
-button_food:      >PART
+                  ; endpart
+button_food: ; >PART
                     moveq   #5,d0
                     rts
-                  endpart
-button_girls:     >PART
+                  ; endpart
+button_girls: ; >PART
                     moveq   #6,d0
                     moveq   #0,d1
                     rts
-                  endpart
-button_boys:      >PART
+                  ; endpart
+button_boys: ; >PART
                     moveq   #6,d0
                     moveq   #1,d1
                     rts
-                  endpart
-button_psycho:    >PART
+                  ; endpart
+button_psycho: ; >PART
                     moveq   #7,d0
                     rts
-                  endpart
-button_sex:       >PART
+                  ; endpart
+button_sex: ; >PART
                     moveq   #8,d0
                     rts
-                  endpart
-button_clothes:   >PART
+                  ; endpart
+button_clothes: ; >PART
                     moveq   #9,d0
                     rts
-                  endpart
-button_drugs:     >PART
+                  ; endpart
+button_drugs: ; >PART
                     moveq   #10,d0
                     rts
-                  endpart
-button_events:    >PART
+                  ; endpart
+button_events: ; >PART
                     moveq   #11,d0
                     rts
-                  endpart
-button_feelings:  >PART
+                  ; endpart
+button_feelings: ; >PART
                     moveq   #12,d0
                     rts
-                  endpart
-button_greetings: >PART
+                  ; endpart
+button_greetings: ; >PART
                     moveq   #13,d0
                     rts
-                  endpart
+                  ; endpart
 
-button_aries      equ button_personalia
-button_taurus     equ button_demos
-button_gemini     equ button_games
-button_cancer     equ button_art
-button_leo        equ button_techno
-button_virgo      equ button_food
-button_libra      equ button_girls
-button_scorpio    equ button_psycho
+button_aries equ button_personalia
+button_taurus equ button_demos
+button_gemini equ button_games
+button_cancer equ button_art
+button_leo equ button_techno
+button_virgo equ button_food
+button_libra equ button_girls
+button_scorpio equ button_psycho
 button_sagittarius equ button_sex
-button_capricorn  equ button_clothes
-button_aquarius   equ button_drugs
-button_pisces     equ button_events
+button_capricorn equ button_clothes
+button_aquarius equ button_drugs
+button_pisces equ button_events
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Universal Routines
 
-wvbl:             >PART
+wvbl: ; >PART
                     move.w  vbl_ctr,d0
 wvbl_l:             cmp.w   vbl_ctr,d0
                     beq.s   wvbl_l
                     rts
-                  endpart
-cls:              >PART
+                  ; endpart
+cls: ; >PART
                     movea.l screen1,a0
                     movea.l screen2,a1
                     moveq   #0,d1
@@ -1812,8 +1812,8 @@ cls_loop:           move.l  d1,(a0)+
                     move.l  d1,(a1)+
                     dbra    d0,cls_loop
                     rts
-                  endpart
-switch_screens:   >PART
+                  ; endpart
+switch_screens: ; >PART
                     move.l  screen2,d0
                     move.l  screen1,screen2
                     move.l  d0,screen1
@@ -1824,17 +1824,17 @@ switch_screens:   >PART
                     move.l  mouse_save_ptr2(pc),mouse_save_ptr1
                     move.l  d0,mouse_save_ptr2
                     rts
-                  endpart
-wait_fade1:       >PART
+                  ; endpart
+wait_fade1: ; >PART
                     tst.l   fade_ptr1+4
                     bne.s   wait_fade1
                     rts
-                  endpart
-wait_fade2:       >PART
+                  ; endpart
+wait_fade2: ; >PART
                     tst.l   fade_ptr2+4
                     bne.s   wait_fade2
                     rts
-                  endpart
+                  ; endpart
 
                   ds.b 1024
 ustack:           ds.l 1
@@ -1845,17 +1845,17 @@ stack:            ds.l 1
 ;;; Data Segment
 
                   data
-                  >PART 'keyboard'
-initkey_tab:      dc.b $09,$02,$7f,$00,$c7
+                  ; >PART 'keyboard'
+initkey_tab: dc.b $09, $02, $7f, $00, -57
                   dc.b $10
-start_coos:       dc.b $0e,0,$01,$96,$00,$90
+start_coos: dc.b $0e, 0, $01, -106, $00, -112
 einitkey_tab:
 exitkey_tab:      dc.b 8
 eexitkey_tab:
                   even
 
-                  endpart
-                  >PART 'mouse'
+                  ; endpart
+                  ; >PART 'mouse'
 mouse_save_ptr1:  dc.l mouse_save_buffer1
 mouse_save_ptr2:  dc.l mouse_save_buffer2
 
@@ -1882,8 +1882,8 @@ raw_mouse_mask:   dc.w %1110000000000000
                   dc.w %0000000000000011
 
 
-                  endpart
-                  >PART 'coords'
+                  ; endpart
+                  ; >PART 'coords'
 
 mainmenu_coords:
                   dc.w 92,46,156,78         ;x1,y1,x2,y2
@@ -2026,48 +2026,48 @@ search_coords2:
 
                   dc.w -1
 
-                  endpart
-                  PART 'texts'
+                  ; endpart
+                  ; PART 'texts'
 
-                  path 'D:\PAJARO.SSD\TEXTS.SSD\'
+                  ; PATH /Users/thomas/Projects/Atari/Megademo/Pajaro.ssd/texts.ssd
 
-editorial_text:   ibytes 'EDTORIAL.TXT'
+editorial_text: incbin "texts.ssd/EDTORIAL.TXT"
                   dc.b 0
-info_text:        ibytes 'INFO.TXT'
-                  dc.b 0
-
-bat_text:         ibytes 'BAT.TXT'
+info_text: incbin "texts.ssd/INFO.TXT"
                   dc.b 0
 
-                  path 'FINISHED.TXT\'
-arcade_text:      ibytes 'ARCADE.TXT'
+bat_text: incbin "texts.ssd/BAT.TXT"
                   dc.b 0
-chrome_text:      ibytes 'CHROME.TXT'
+
+                  ; PATH FINISHED.TXT\
+arcade_text: incbin "texts.ssd/ARCADE.TXT"
                   dc.b 0
-djmash_text:      ibytes 'DJMASH.TXT'
+chrome_text: incbin "texts.ssd/CHROME.TXT"
                   dc.b 0
-mandrome_text:    ibytes 'MANDROME.TXT'
+djmash_text: incbin "texts.ssd/DJMASH.TXT"
                   dc.b 0
-mysteria_text:    ibytes 'MYSTERIA.TXT'
+mandrome_text: incbin "texts.ssd/MANDROME.TXT"
                   dc.b 0
-odessa_text:      ibytes 'ODESSA.TXT'
+mysteria_text: incbin "texts.ssd/MYSTERIA.TXT"
                   dc.b 0
-rapido_text:      ibytes 'RAPIDO.TXT'
+odessa_text: incbin "texts.ssd/ODESSA.TXT"
                   dc.b 0
-scavenger_text:   ibytes 'SCAVY.TXT'
+rapido_text: incbin "texts.ssd/RAPIDO.TXT"
                   dc.b 0
-stash_text:       ibytes 'STASH.TXT'
+scavenger_text: incbin "texts.ssd/SCAVY.TXT"
                   dc.b 0
-wingleader_text:  ibytes 'WINGLEADER.TXT'
+stash_text: incbin "texts.ssd/STASH.TXT"
                   dc.b 0
-zanac_text:       ibytes 'ZANAC.TXT'
+wingleader_text: incbin "texts.ssd/WINGLEADER.TXT"
+                  dc.b 0
+zanac_text: incbin "texts.ssd/ZANAC.TXT"
                   dc.b 0
                   even
-                  endpart
-                  >PART 'font'
-                  path 'D:\PAJARO.SSD\TABLES.SSD\'
+                  ; endpart
+                  ; >PART 'font'
+                  ; PATH D:\PAJARO.SSD\TABLES.SSD\
 font:             ds.b 32*8
-                  ibytes 'MEDFONT.BIN'
+                  incbin "MEDFONT.BIN"
                   ds.b 8
                   dc.b %00010000
                   dc.b %00010000
@@ -2087,72 +2087,72 @@ font:             ds.b 32*8
                   dc.b %00000000
                   dc.b %00000000
                   even
-                  endpart
-                  >PART 'tables'
-                  path 'D:\PAJARO.SSD\TABLES.SSD\'
+                  ; endpart
+                  ; >PART 'tables'
+                  ; PATH D:\PAJARO.SSD\TABLES.SSD\
 
-speed_table:      ibytes 'TOKIO.TAB'
+speed_table: incbin "TOKIO.TAB"
                   dc.w -1
                   even
-                  endpart
-                  >PART 'files music'
+                  ; endpart
+                  ; >PART 'files music'
 
-                  path 'E:\SCAVENGE.MUS\SONGS.CM2\'
-song:             ibytes 'AVENGER.SNG'
+                  ; PATH E:\SCAVENGE.MUS\SONGS.CM2\
+song: incbin "AVENGER.SNG"
                   even
-                  path 'D:\PAJARO.SSD\MUSIC.SSD\'
-replayer:         ibytes 'CM2_PLAY.BIN'
+                  ; PATH D:\PAJARO.SSD\MUSIC.SSD\
+replayer: incbin "CM2_PLAY.BIN"
                   even
 
-                  endpart
-                  >PART 'screens'
+                  ; endpart
+                  ; >PART 'screens'
 
 zero_pal2:        dc.w $0001,$0001,$0001,$0001
 text_pal:         dc.w $0001,$0777,$0777,$0777
 search_pal:       dc.w $0001,$0002,$0002,$0777
 
-                  path 'D:\PAJARO.SSD\PICTURES.SSD\'
+                  ; PATH D:\PAJARO.SSD\PICTURES.SSD\
 
-mainmenu:         ibytes 'MAINMENU.PI2'
-namemenu:         ibytes 'NAMEMENU.PI2'
-koppen:           ibytes 'KOPPEN.PI2'
-koppen2:          ibytes 'KOPPEN2.PI2'
-pjnames:          ibytes 'PJNAMES.PI2'
-pjnames2:         ibytes 'PJNAMES2.PI2'
-jump_to:          ibytes 'JUMP_TO.PI2'
+mainmenu: incbin "MAINMENU.PI2"
+namemenu: incbin "NAMEMENU.PI2"
+koppen: incbin "KOPPEN.PI2"
+koppen2: incbin "KOPPEN2.PI2"
+pjnames: incbin "PJNAMES.PI2"
+pjnames2: incbin "PJNAMES2.PI2"
+jump_to: incbin "JUMP_TO.PI2"
 
 text_buffer:
 
-pajjigs:          ibytes 'PAJJIGS.PI2'
-pajtitle:         ibytes 'PAJTITLE.PI2'
-credits:          ibytes 'CREDITS.PI2'
+pajjigs: incbin "PAJJIGS.PI2"
+pajtitle: incbin "PAJTITLE.PI2"
+credits: incbin "CREDITS.PI2"
 
 text_buffer2:
-                  endpart
+                  ; endpart
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Bss Segment
 
                   bss
 start_bss:
-                  >PART 'temp'
+                  ; >PART 'temp'
                   ds.b (410000)-(text_buffer2-text_buffer)
 
 temp_buffer:      ds.b 33000
-                  endpart
-                  >PART 'base'
+                  ; endpart
+                  ; >PART 'base'
 
-                  ifne system
+                  if system
 old_regs:         ds.l 1
                   ds.b 2
                   ds.w 16
                   ds.w 1
                   ds.l 2
                   ds.l 9
-                  endc
+                  endif
 
-                  endpart
-                  >PART 'music'
+                  ; endpart
+                  ; >PART 'music'
 note_count:       ds.w 1                    ;voordeler voor noot-snelheid (ALTIJD beginnen met 1)
 pos_now:          ds.w 1                    ;huidige POSITION
 pat_now:          ds.w 1                    ;huidige PATTERN
@@ -2164,48 +2164,48 @@ env_0:            ds.b 10                   ;10 lege bytes als valse envelope
 sam_tab:          ds.l 32                   ;pointers naar samples (laatste 16 zijn loze pointers)
 sam_tot:          ds.l 1                    ;totale lengte samples
 
-psgfreq           equ 0                     ;frequentie die uiteindelijk in PSG moet
-g_freq            equ 2                     ;globale (noot-) frequentie (waarom long? -upper word gaat naar PSG, lower word is achter de komma)
-p_freq            equ 4                     ;huidige frequentie zonder tremolo(bij TIE belangrijk)
-tie_stp           equ 6                     ;stap van tie
-trem_offs         equ 8                     ;offset in tremolo tabel
-vibr_speed        equ 10                    ;snelheid van tremolo
-vibr_depth        equ 12                    ;diepte van tremolo
-psgvol            equ 14                    ;volume dat uiteindelijk in PSG moet
-g_vol             equ 15                    ;globaal volume
-env_ptr           equ 16                    ;pointer naar envelope tabel
-env_offs          equ 20                    ;offset in die tabel
-env_att           equ 22                    ;offset einde attack
-env_sus           equ 24                    ;offset einde sustain
-env_rel           equ 26                    ;offset einde release
-pit_ptr           equ 28                    ;pointer naar pitch envelope tabel
-pit_offs          equ 32                    ;offset in pitch envelope tabel
-pit_att           equ 34                    ;offset einde pitch attack
-pit_sus           equ 36                    ;offset einde pitch sustain
-pit_rel           equ 38                    ;offset einde pitch release
-pit_mode          equ 40                    ;<>0 : pitch staat aan
-noise_freq        equ 42                    ;frequentie ruis voor PSG
-sound_mode        equ 44                    ;masker voor reg #7
-h_env_type        equ 45                    ;type hardware envelope
-h_env_freq        equ 46                    ;frequentie hardware envelope
-interval1         equ 48                    ;interval #1 in aantal noten
-interval2         equ 50                    ;interval #2 in aantal noten
-int_freq1         equ 52                    ;interval #1 in relatieve frequency
-int_freq2         equ 54                    ;interval #2 in relatieve frequency
-int_now           equ 56                    ;welke interval zijn we? (0=normaal, 1=interval #1, 2=interval #2)
-instr_no          equ 57                    ;nummer huidige instrument (om te vergelijken)
-silent            equ 58                    ;als byte<>0 moeten we stil zijn
+psgfreq equ 0;frequentie die uiteindelijk in PSG moet
+g_freq equ 2;globale (noot-) frequentie (waarom long? -upper word gaat naar PSG, lower word is achter de komma)
+p_freq equ 4;huidige frequentie zonder tremolo(bij TIE belangrijk)
+tie_stp equ 6;stap van tie
+trem_offs equ 8;offset in tremolo tabel
+vibr_speed equ 10;snelheid van tremolo
+vibr_depth equ 12;diepte van tremolo
+psgvol equ 14;volume dat uiteindelijk in PSG moet
+g_vol equ 15;globaal volume
+env_ptr equ 16;pointer naar envelope tabel
+env_offs equ 20;offset in die tabel
+env_att equ 22;offset einde attack
+env_sus equ 24;offset einde sustain
+env_rel equ 26;offset einde release
+pit_ptr equ 28;pointer naar pitch envelope tabel
+pit_offs equ 32;offset in pitch envelope tabel
+pit_att equ 34;offset einde pitch attack
+pit_sus equ 36;offset einde pitch sustain
+pit_rel equ 38;offset einde pitch release
+pit_mode equ 40;<>0 : pitch staat aan
+noise_freq equ 42;frequentie ruis voor PSG
+sound_mode equ 44;masker voor reg #7
+h_env_type equ 45;type hardware envelope
+h_env_freq equ 46;frequentie hardware envelope
+interval1 equ 48;interval #1 in aantal noten
+interval2 equ 50;interval #2 in aantal noten
+int_freq1 equ 52;interval #1 in relatieve frequency
+int_freq2 equ 54;interval #2 in relatieve frequency
+int_now equ 56;welke interval zijn we? (0=normaal, 1=interval #1, 2=interval #2)
+instr_no equ 57;nummer huidige instrument (om te vergelijken)
+silent equ 58;als byte<>0 moeten we stil zijn
 
-specials          equ 60
-nois_ctrl         equ 64
-tone_ctrl         equ 68
-wave_ctrl         equ 72
-db_flag           equ 76
-da_flag           equ 77
-nois_flag         equ 78
-tone_flag         equ 79
-wave_flag         equ 80
-cur_note          equ 81
+specials equ 60
+nois_ctrl equ 64
+tone_ctrl equ 68
+wave_ctrl equ 72
+db_flag equ 76
+da_flag equ 77
+nois_flag equ 78
+tone_flag equ 79
+wave_flag equ 80
+cur_note equ 81
 
 bdata:            ds.w 1                    ;frequentie die uiteindelijk in PSG moet
                   ds.w 1                    ;globale (noot-) frequentie (waarom long? -upper word gaat naar PSG, lower word is achter de komma)
@@ -2253,13 +2253,13 @@ bdata:            ds.w 1                    ;frequentie die uiteindelijk in PSG 
                   ds.b 1
                   even
 
-v_s_s_len         equ *-bdata               ;lengte hele tabel om zo in 1 keer voice status structure voor channel C te definieren
+v_s_s_len equ *-bdata;lengte hele tabel om zo in 1 keer voice status structure voor channel C te definieren
 
 cdata:            ds.b v_s_s_len            ;zelfde tabel als boven voor kanaal C
 adata:            ds.b v_s_s_len            ;en nog een keer voor kanaal A
 
-                  endpart
-                  >PART 'params'
+                  ; endpart
+                  ; >PART 'params'
 
 coords_ptr:       ds.l 1
 text_length:      ds.l 1
@@ -2280,8 +2280,8 @@ vbl_ctr:          ds.w 1
 screen1:          ds.l 1
 screen2:          ds.l 1
 
-                  endpart
-                  >PART 'palette'
+                  ; endpart
+                  ; >PART 'palette'
 
 zero_pal:         ds.w 16
 current_pal:      ds.w 16
@@ -2299,8 +2299,8 @@ fade_ptr1:        ds.l 1                    ;offset 0  = source pal
 
 fade_ptr2:        ds.l 4
 
-                  endpart
-                  >PART 'keyboard'
+                  ; endpart
+                  ; >PART 'keyboard'
 
 current_key:      ds.b 1
 mouse_buttons:    ds.b 1
@@ -2311,28 +2311,28 @@ mouse_y:          ds.w 1
 rmouse_x:         ds.w 1
 rmouse_y:         ds.w 1
 
-                  endpart
-                  >PART 'mouse'
+                  ; endpart
+                  ; >PART 'mouse'
 
 new_mouse:        ds.b 10*16*16
 
 mouse_save_buffer1:ds.b 8*10+6
 mouse_save_buffer2:ds.b 8*10+6
 
-                  endpart
-                  >PART 'x & y tables'
+                  ; endpart
+                  ; >PART 'x & y tables'
 xconv_table:      ds.l 640
 yconv_table:      ds.w 200
-                  endpart
-                  >PART 'font'
+                  ; endpart
+                  ; >PART 'font'
 ;font:             ds.b 256*8
-                  endpart
-                  >PART 'screens'
+                  ; endpart
+                  ; >PART 'screens'
 
 raw_screen1:      ds.b screen_size+256
 raw_screen2:      ds.b screen_size+256
 
 end_bss:
-                  endpart
+                  ; endpart
 
                   end

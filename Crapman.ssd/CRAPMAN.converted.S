@@ -11,32 +11,32 @@
 **                                                      **
 **********************************************************
 
-              path 'D:\CRAPMAN\'
+              ; PATH D:\CRAPMAN\
 
-showp         equ 0
-gvar          equ 0
-showxy        equ 0
-bonusxy       equ 0
-showc         equ 0                     ;1=cheat on, 0=cheat off
-nlives        equ 2
+showp equ 0
+gvar equ 0
+showxy equ 0
+bonusxy equ 0
+showc equ 0;1=cheat on, 0=cheat off
+nlives equ 2
 
-              opt O+
+              .opt "+oall"
 
-              PART 'constants'
-system        equ 0
+              ; PART 'constants'
+system equ 0
 
-              ifne system
-              default 1
-              output 'D:\CRAPMAN.PRG'
+              if system
+              ; default 1
+              ; output 'D:\CRAPMAN.PRG'
               else
-              default 2
-              output 'D:\CRAPMAN.SYN'
-              endc
+              ; default 2
+              ; output 'D:\CRAPMAN.SYN'
+              endif
 
-              endpart
-              >PART 'base'
+              ; endpart
+              ; >PART 'base'
 
-              ifne system
+              if system
                 bsr.s   go_super
                 bsr     clear_bss
                 lea     stack,sp
@@ -51,7 +51,7 @@ system        equ 0
                 bsr     flush_keyboard
                 bra.s   go_user
 
-              opt O-
+              .opt "~oall"
 
 go_super:       clr.l   -(sp)
                 move.w  #32,-(sp)
@@ -74,7 +74,7 @@ user_stack:     pea     0
                 clr.w   -(sp)
                 trap    #1
 
-              opt O+
+              .opt "+oall"
 
 save_regs:      lea     old_regs,a0
                 lea     $fffffa00.w,a1
@@ -165,7 +165,7 @@ exit2:          move    #$2700,sr
                 jmp     (a0)
 
 return_adr:   ds.l 1
-              endc
+              endif
 
 clear_bss:      lea     start_bss,a0
                 move.l  #end_bss-start_bss-1,d0
@@ -191,10 +191,10 @@ flush_keyboard: btst    #0,$fffffc00.w
 no_flush:       rts
 
 rte_rout:       rte
-              endpart
+              ; endpart
 
 main:
-              ifne system
+              if system
                 moveq   #-1,d0
                 move.l  d0,-(sp)
                 move.l  d0,-(sp)
@@ -207,7 +207,7 @@ main:
                 clr.b   $00000300.w
               else
                 move.l  $00000222.w,keyboardtabelptr ;voor alle keyboards
-              endc
+              endif
 
                 move.b  $ffff8209.w,random1+3 ;extra randommerigheid
                 bsr     fade_away
@@ -316,7 +316,7 @@ loop:
 .lkj:
                 cmpi.b  #$70,key
                 bne.s   noshow
-cheatie:                                ;move.w  #$0444,$ffff8240.w
+cheatie: ;move.w  #$0444,$ffff8240.w
                 move.w  #0,aantalpuntjes
                 move.w  #8,movietimer
 noshow:
@@ -364,7 +364,7 @@ clrcol:         clr.l   (a0)+
                 jsr     sendikbd
                 rts
 
-fade_away:    >PART ''
+fade_away: ; >PART ''
                 movem.l $ffff8240.w,d0-d7
                 movem.l d0-d7,start_up_pal
                 lea     start_up_pal,a0
@@ -384,8 +384,8 @@ colxc:          clr.w   (a0)+
 
 start_up_pal: ds.w 16
 
-              endpart
-              >PART 'Musiek sjaggie'
+              ; endpart
+              ; >PART 'Musiek sjaggie'
 checkie:        tst.b   startmusinactive
                 bne.s   sjaggie
                 moveq   #cm2_check_fade_out,d0
@@ -401,8 +401,8 @@ sjaggie:        rts
 startmusinactive:dc.w -1
 new_song:     dc.w 6
 
-              endpart
-              >PART 'Keyboard emulation'
+              ; endpart
+              ; >PART 'Keyboard emulation'
 key_emulate:    lea     keyboardblock,a0
                 moveq   #0,d0
                 move.b  $0048(a0),d1    ;up
@@ -437,8 +437,8 @@ yes_repeat2:    move.b  d0,joykey
 
 old_joykey:   ds.w 1
 joykeydelay:  ds.w 1
-              endpart
-              >PART 'Screenscroller'
+              ; endpart
+              ; >PART 'Screenscroller'
 scroller:       cmpi.w  #attractmode,gamestate
                 bge.s   scroller1
                 rts
@@ -531,11 +531,11 @@ buildscreen:    movea.l bgp1(pc),a0
                 movea.l screen,a1
                 moveq   #32,d0
 fl0:
-ofs           set 0
+ofs set 0
               rept 10
                 movem.l (a0)+,d1-d7/a2-a6
                 movem.l d1-d7/a2-a6,ofs(a1)
-ofs           set ofs+12*4
+ofs set ofs+12*4
               endr
                 lea     12*4*10(a1),a1
                 dbra    d0,fl0
@@ -573,25 +573,25 @@ fl4:            move.l  d1,(a0)+
 fl3:
                 rts
 
-playerylim    equ 50
+playerylim equ 50
 playerdistlim equ 100
 
 bgp1:         dc.l scherm1
 bgp2:         dc.l scherm1+200*160
-              endpart
-              >PART 'Text output'
-aantalchars   equ 41
-bspatie       equ 40
-charlen       equ 80
+              ; endpart
+              ; >PART 'Text output'
+aantalchars equ 41
+bspatie equ 40
+charlen equ 80
 ;       a0=begin string
 ;       a1=pos op scherm
 ;       d0=lengte
 ;       schermlengte:   equ     20
-pos           set 0
-printtabel:                             ; bss?
+pos set 0
+printtabel: ; bss?
               rept aantalchars*2
               dc.w pos
-pos           set pos+charlen
+pos set pos+charlen
               endr
 
 sprint:         movea.l screen,a2       ; Scherm in a2
@@ -916,8 +916,8 @@ pps1:           move.w  (a0)+,d1
                 lea     charlen(a1),a1
                 dbra    d0,pps0
                 rts
-              endpart
-              >PART 'Check collision'
+              ; endpart
+              ; >PART 'Check collision'
 gotcha:         cmpi.w  #playmode,gamestate
                 beq.s   gotcha0
                 rts
@@ -966,15 +966,15 @@ gotcha_el:
                 dbra    d0,gotcha1
                 rts
 
-collisiontable:                         ; begint bij -12 loopt tot +12
+collisiontable: ; begint bij -12 loopt tot +12
               dc.w 11,12,12,13
               dc.w 13,13,13,13,13,13,13,13
               dc.w 13
               dc.w 13,13,13,13,12,12,11,11
               dc.w 10,9,8,7
 
-              endpart
-              >PART 'Score updating & printing' ;**B**
+              ; endpart
+              ; >PART 'Score updating & printing'
 
 addscore:       movem.l d0-d1/d4-a0,-(sp)
                 lea     player1x,a0
@@ -1304,17 +1304,17 @@ li20:           rts
 scaft0:       ds.w 1                    ;bss
 scaft1:       ds.w 1                    ;bss
 
-              endpart
-              >PART 'Attract'           ;**BZ:Heavily updated-Don't delete!**
+              ; endpart
+              ; >PART 'Attract'
 
 ; aanpassingen -> veel(!) text veranderd.
 ;              -> introductie van cap&crapman toegevoegd.
 ;              -> by ghost introductie wordt gstat gecleared. (soms oogjes)
 
-tijd1         equ 80                    ;120
-tijd2         equ 50                    ;90
-tijd3         equ 15                    ;25
-logolengte    equ 31
+tijd1 equ 80;120
+tijd2 equ 50;90
+tijd3 equ 15;25
+logolengte equ 31
 
 attract:        cmpi.w  #attractmode,gamestate
                 beq.s   att1
@@ -1352,7 +1352,7 @@ att1:           bsr     buildlogo
               dc.l atinsp2              ; 88 text: inspiratie2
               dc.l atinsp3              ; 92 text: inspiratie3
 
-              dc.b 'Winona''s yummy'
+              dc.b "Winona's yummy"
               even
 
 attptr:       dc.l attlist
@@ -1506,7 +1506,7 @@ adctaal:      dc.l adcned
               dc.w 15
               dc.l adceng
               dc.w 16
-              dc.l adceng               *
+              dc.l adceng               ;
               dc.w 16
               dc.l adcdui
               dc.w 15
@@ -1517,7 +1517,7 @@ fnttaal:      dc.l fntned
               dc.w 4
               dc.l fnteng
               dc.w 7
-              dc.l fnteng               *
+              dc.l fnteng               ;
               dc.w 7
               dc.l fntdui
               dc.w 12
@@ -1528,7 +1528,7 @@ addtaal:      dc.l addned
               dc.w 18
               dc.l addeng
               dc.w 16
-              dc.l addeng               *
+              dc.l addeng               ;
               dc.w 16
               dc.l adddui
               dc.w 19
@@ -1539,7 +1539,7 @@ muspltaal:    dc.l musplned
               dc.w 13
               dc.l muspleng
               dc.w 11
-              dc.l muspleng             *
+              dc.l muspleng             ;
               dc.w 11
               dc.l muspldui
               dc.w 12
@@ -1939,9 +1939,9 @@ a_not:          rts
 * Show highscores
 **********************************************************************************
 athi:           subq.w  #1,attteller
-                beq.s   .next
+                beq.s   athi_next
 
-.more:          lea     hitaal(pc),a1
+athi_more:          lea     hitaal(pc),a1
                 move.w  taalkeuze(pc),d0
                 add.w   d0,d0
                 adda.w  d0,a1
@@ -1953,44 +1953,44 @@ athi:           subq.w  #1,attteller
                 bsr     print
 
                 cmpi.w  #tijd2,attteller
-                bhi.s   .rt
+                bhi.s   athi_rt
 
                 movea.l attm6ptr0,a6
                 lea     1(a6),a0        ; score
                 moveq   #8,d0
                 lea     160*145.w,a1
 
-.back:          tst.b   (a0)
-                bne.s   .yep
+athi_back:          tst.b   (a0)
+                bne.s   athi_yep
 
                 subq.w  #1,d0
                 addq.l  #1,a0
-                bra.s   .back
+                bra.s   athi_back
 
-.yep:           bsr     print
+athi_yep:           bsr     print
 
                 lea     10(a6),a0       ; namen
                 moveq   #9,d0
                 lea     160*157.w,a1
 
 a_loop:         tst.b   (a0)
-                bpl.s   .tja
+                bpl.s   athi_tja
                 tst.w   d0
-                beq.s   .tja
+                beq.s   athi_tja
                 subq.w  #1,d0
                 addq.l  #1,a0
                 bra.s   a_loop
 
-.tja:           bsr     print
+athi_tja:           bsr     print
 
                 movea.l attm6ptr1,a0
                 lea     160*133.w,a1
                 moveq   #0,d0
                 bsr     print
 
-.rt:            rts
+athi_rt:            rts
 
-.next:          clr.w   at7tel
+athi_next:          clr.w   at7tel
                 addi.l  #hitot,attm6ptr0
                 movea.l attm6ptr1,a0
                 addq.w  #1,a0
@@ -1999,14 +1999,14 @@ a_loop:         tst.b   (a0)
                 beq     incattptr
                 move.l  a0,attm6ptr1
                 move.w  #tijd1,attteller
-                bra     .more
+                bra     athi_more
 
 **********************************************************************************
 * Introduce players
 **********************************************************************************
 atwho:          subq.w  #1,attteller
-                beq     .nextone
-.ok:
+                beq     atwho_nextone
+atwho_ok:
                 cmpi.w  #0,at7tel
                 beq     show_crap
                 cmpi.w  #2,at7tel
@@ -2024,7 +2024,7 @@ f_not:          lea     ghostcols(pc),a1
                 move.w  at7tel,d0
                 move.w  hussel(pc,d0.w),d0
                 move.w  0(a1,d0.w),gcolor(a0)
-                move.w  .tabeld(pc,d0.w),gdir(a0)
+                move.w  atwho_tabeld(pc,d0.w),gdir(a0)
                 move.w  #1,gplays(a0)
                 clr.w   gblue(a0)
                 clr.w   gstat(a0)
@@ -2033,16 +2033,16 @@ f_not:          lea     ghostcols(pc),a1
                 move.l  a6,abgp
 
 gogo:           move.w  at7tel,d1
-                move.w  .tabell(pc,d1.w),d0
+                move.w  atwho_tabell(pc,d1.w),d0
                 add.w   d1,d1
                 movea.l a_tabel(pc,d1.w),a0
                 lea     133*160.w,a1
                 bsr     print
                 rts
 
-.tabeld:      dc.w 0,2,1,3,4
+atwho_tabeld:      dc.w 0,2,1,3,4
 a_tabel:      dc.l crapmann,capman,mysty,zany,scavy,batty,fiona
-.tabell:      dc.w 6,5,4,3,4,4,4
+atwho_tabell:      dc.w 6,5,4,3,4,4,4
 hussel:       dc.w 0,2,4,0,2,8,6
 
 show_crap:      lea     player1x,a0
@@ -2067,11 +2067,11 @@ show_cap:       lea     player1x,a0
                 move.l  a6,abgp
                 bra     gogo
 
-.nextone:       addq.w  #2,at7tel
+atwho_nextone:       addq.w  #2,at7tel
                 cmpi.w  #14,at7tel
                 beq     incattptr
                 move.w  #tijd1,attteller
-                bra     .ok
+                bra     atwho_ok
 
 
 atgrt:          subq.w  #1,attteller
@@ -2252,7 +2252,7 @@ bl0:            lea     logo,a0
                 movea.l screen,a1
                 lea     160*50+8*2(a1),a1
                 move.w  logoteller,d0
-                bmi     .nolob
+                bmi     bl0_nolob
                 move.w  d0,d1
                 and.w   #$fffe,d1
                 lsl.w   #4,d1
@@ -2262,7 +2262,7 @@ bl0:            lea     logo,a0
 b_loop:         bsr     blbl
                 lea     8*4(a1),a1
                 dbra    d0,b_loop
-.nolob:         move.w  logoteller,d0
+bl0_nolob:         move.w  logoteller,d0
                 tst.w   logodir
                 bmi.s   .telop
                 tst.w   d0
@@ -2318,14 +2318,14 @@ bl2:            move.w  logoteller,d0
                 tst.w   logodir
                 bmi.s   .aac
                 tst.w   d0
-                bmi.s   .exitc
+                bmi.s   bl2_exitc
                 subq.w  #2,d0
                 bra.s   .bbc
 .aac:           cmp.w   #logolengte,d0
                 beq.s   .bbc
                 addq.w  #1,d0
 .bbc:           move.w  d0,logoteller
-                bmi.s   .exitc
+                bmi.s   bl2_exitc
                 lea     logo,a0
                 movea.l screen,a1
                 lea     160*7+8*2(a1),a1
@@ -2353,7 +2353,7 @@ bl2:            move.w  logoteller,d0
                 lea     8*4(a1),a1
                 dbra    d0,.loop1c
 .nolo1c:        move.l  a2,bl2trptr
-.exitc:         rts
+bl2_exitc:         rts
 
 blbl:         rept 5
                 movem.l (a1)+,d2-d7
@@ -2423,8 +2423,8 @@ bl2tra:       dc.w 0*160,1*160,3*160,6*160,10*160,15*160,21*160
               dc.w 64*160,73*160,83*160,94*160,106*160,119*160,133*160
               dc.w 158*160,174*160
 
-              endpart
-              >PART 'Select start options' ; **ZM*
+              ; endpart
+              ; >PART 'Select start options'
 
 ; aanpassingen -> text veranderd.
 
@@ -2627,8 +2627,8 @@ opctr3:       dc.w 0
 slower:       dc.w 0
 lock:         dc.w 0
 
-              endpart
-              >PART 'Start the game'    ; **BZ**
+              ; endpart
+              ; >PART 'Start the game'
 
 ; aanpassingen -> text veranderd
 ;              -> double speed & score worden behouden tot volgende movie.
@@ -2955,7 +2955,7 @@ bfgc:
                 lea     buildbss,a3
                 adda.w  d1,a3
 
-pos           set 0
+pos set 0
               rept 8
                 move.l  (a3)+,d1
 
@@ -2964,7 +2964,7 @@ pos           set 0
                 or.l    (a2)+,d3
                 movep.l d3,pos(a1)
 
-pos           set pos+160
+pos set pos+160
               endr
 
                 adda.w  d7,a1
@@ -2981,9 +2981,9 @@ bfg2:           dbra    d0,bfg0
                 move.l  a0,levelptr
                 rts
 
-              endpart
-              >PART 'Weghalen als klaar'
-checknumber:                            ; Test programma, verwijderen als klaar
+              ; endpart
+              ; >PART 'Weghalen als klaar'
+checknumber: ; Test programma, verwijderen als klaar
 
 ;a1=pos op scherm
 ;d0=value (word)
@@ -3040,14 +3040,14 @@ l10:          dc.b 0
 l1:           dc.b 0
               dc.b 0
 
-              endpart
-              >PART 'Zet crapman op scherm' **b**
+              ; endpart
+              ; >PART 'Zet crapman op scherm' **b**
 
 ; aanpassingen -> teken routine veranderd. (sneller)
 ;              -> y spiegel routine toegevoegd. (scheelt een hele hoop kbytes)
 
-print0        equ 360
-print1        equ 5760
+print0 equ 360
+print1 equ 5760
 printcm:
                 cmpi.w  #playmode,gamestate
                 beq.s   printcm0
@@ -3065,7 +3065,7 @@ rzoveel:        rts
 printit:
                 tst.w   plays(a0)       ; Leeftie nog?
                 beq.s   rzoveel         ; nee
-printatt:                               ; speciaal voor attmode
+printatt: ; speciaal voor attmode
                 cmpi.w  #8,stat(a0)     ; status = terug naar home?
                 beq.s   rzoveel         ; yep
                 tst.w   aftel(a0)       ; Onkwetsbaar?
@@ -3131,8 +3131,8 @@ spiegel_y:      suba.l  #4*print1,a2
                 movea.l #6*4*2,a3
                 bra     draw_cm
 
-              endpart
-              >PART 'Beweeg Crappie'    ; ****maybehigh zit hier!
+              ; endpart
+              ; >PART 'Beweeg Crappie'
 movecm:
                 cmpi.w  #playmode,gamestate
                 beq.s   mcm0
@@ -3150,7 +3150,7 @@ mcm1:           exg     a0,a4
 moveit:
                 tst.w   plays(a0)       ;plays?
                 bne.s   cml
-gameoverspecial:                        ;wordt ook aangeroepen door gameover!
+gameoverspecial: ;wordt ook aangeroepen door gameover!
                 movea.l curlevelptr,a2
                 move.w  34(a2),d7       ; snelheid
                 add.w   speed(a4),d7    ; evt extra snelheid
@@ -3170,7 +3170,7 @@ cml:
                 bsr.s   animatecm
                 bsr.s   playermove
                 rts
-animatecm:                              ; Zorg dat CM 'hapt'
+animatecm: ; Zorg dat CM 'hapt'
                 tst.w   stat(a0)        ; status
                 bne.s   mide1           ; niet 0, niet happen
                 cmpi.w  #300,block(a0)
@@ -3232,7 +3232,7 @@ btb1:           move.w  (a3),xpos(a0)   ; x moet ook op startpos
                 subq.w  #1,lives(a0)    ; 1 leven minder...
 btbr:           rts
 
-kindly_die:                             ; CM draait rond alstie doodgaat
+kindly_die: ; CM draait rond alstie doodgaat
                 btst    #0,block+1(a0)
                 beq.s   kd0
                 move.w  fase1(a0),d7    ; 8(a0) wordt misbruikt als teller
@@ -3360,7 +3360,7 @@ geenpuntje:
                 and.w   #7,d0
                 bne     justmovealong
 
-boundary:                               ; Happie zit op een 8 bij 8 grens. What next?
+boundary: ; Happie zit op een 8 bij 8 grens. What next?
                 move.w  d5,d1
                 lea     dirlayout,a1
                 move.b  0(a1,d1.w),d2   ; d2 bevat mogelijke richtingen (hopelijk)
@@ -3431,7 +3431,7 @@ joyt9:          tst.w   d5
                 moveq   #1,d0
 jmae:           move.w  d0,4(a0)        ; Joepie
 
-maxxpos       equ 296
+maxxpos equ 296
 realmove:
                 tst.w   block(a0)       ; Blocked?
                 bne.s   rme
@@ -3462,8 +3462,8 @@ dirtab:
               dc.b 0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1
               dc.b 0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1
 
-              endpart
-              >PART 'Gooi rotzooi weg'
+              ; endpart
+              ; >PART 'Gooi rotzooi weg'
 
 erasetabel:   dc.l erase2,erase3,erase4,erase5,erase6,erase7
 
@@ -3518,8 +3518,8 @@ erase7:         lea     -160(a0),a0
 
 abgp:         dc.l alienbackground
 
-              endpart
-              >PART 'Verwijder opgegeten puntjes'
+              ; endpart
+              ; >PART 'Verwijder opgegeten puntjes'
 ;       Verwijder puntjes die worden opgegeten.
 
 deletepuntje:
@@ -3573,13 +3573,13 @@ dpe:            rts
 del1:         dc.w -1,0
 del2:         dc.w -1,0
 
-              endpart
-              >PART 'Beweeg bonus cijfers & letters' ;**B**
+              ; endpart
+              ; >PART 'Beweeg bonus cijfers & letters'
 
 ; aanpassingen -> reverse IT
 
-maxbonus      equ 22
-bonusvars     equ 10
+maxbonus equ 22
+bonusvars equ 10
 
 bonus:          cmpi.w  #pausemode,gamestate
                 bne.s   bonusw
@@ -3754,7 +3754,7 @@ tr4:
                 move.l  a0,-(a5)
                 bra     bret
 
-trspecial:                              ; voor 301-304...
+trspecial: ; voor 301-304...
                 and.w   #$7ff0,d0
                 lsr.w   #1,d0
                 adda.w  d0,a0
@@ -3799,7 +3799,7 @@ trspecial:                              ; voor 301-304...
                 move.l  a0,-(a5)
                 bra     bret
 
-createbonusscore:                       ; in d0 moet speler staan
+createbonusscore: ; in d0 moet speler staan
                 lea     player1x,a3
                 tst.w   d0
                 beq.s   cbsa
@@ -3827,7 +3827,7 @@ check_it0:      cmpi.w  #1,whosit
 
 reverse_it:     move.w  d0,d2
                 lea     ghostdata,a1
-                bra.s   .yes1
+                bra.s   it_yes1
 
 it_ok0:         move.w  d0,whosit
                 addq.w  #1,whosit
@@ -3835,18 +3835,18 @@ it_ok0:         move.w  d0,whosit
 it_rev0:        moveq   #1,d2
                 lea     ghostdata,a1
                 cmpa.l  #player1x,a3    ;it
-                beq.s   .yes
+                beq.s   it_yes
                 moveq   #0,d2
                 tst.w   player1plays    ; Leeft andere speler nog
-                beq.s   .yes2
+                beq.s   it_yes2
                 lea     player1x,a3     ; Ja? 'IT' komt bij hem
-                bra.s   .yes1
-.yes:           tst.w   player2plays
-                beq.s   .yes2
+                bra.s   it_yes1
+it_yes:           tst.w   player2plays
+                beq.s   it_yes2
                 lea     player2x,a3
-                bra.s   .yes1
-.yes2:          lea     s2000,a2
-.yes1:          move.w  d2,ggetwho(a1)
+                bra.s   it_yes1
+it_yes2:          lea     s2000,a2
+it_yes1:          move.w  d2,ggetwho(a1)
                 move.w  d2,ggetwho+ngvar(a1)
                 move.w  d2,ggetwho+ngvar*2(a1)
                 move.w  d2,ggetwho+ngvar*3(a1)
@@ -3882,7 +3882,7 @@ cbs3:           adda.w  #bonusvars,a1
                 dbra    d1,cbs2
 cbs4:           rts
 
-s2000:                                  ;dc.l   2000
+s2000: ;dc.l   2000
               dc.l bpr
               dc.w 2
               dc.l bps
@@ -3893,17 +3893,17 @@ s2000:                                  ;dc.l   2000
               dc.w 0
               dc.w -1
 
-              endpart
-              >PART 'Bestuur spookjes'  ;**B**
+              ; endpart
+              ; >PART 'Bestuur spookjes'
 
 ; aanpassingen -> 'clr.w whosit' toegevoegd -> voor reverse IT
 
-aantalghosts  equ 5
-ghoogte       equ 15
-gbytes        equ 12
-aantaleyes    equ 6
-ehoogte       equ 5
-ebytes        equ 24
+aantalghosts equ 5
+ghoogte equ 15
+gbytes equ 12
+aantaleyes equ 6
+ehoogte equ 5
+ebytes equ 24
 
 ghostpreshift:  lea     ghostbdy,a0
                 lea     ghostbdybss,a1
@@ -3997,7 +3997,7 @@ gpl5:           move.w  (a1),d3
                 move.w  d4,4(a2)
                 move.w  d4,6(a2)
 
-offset        set 8
+offset set 8
               rept 4
                 move.w  offset(a1),d3
                 swap    d3
@@ -4006,7 +4006,7 @@ offset        set 8
                 move.w  d3,offset+8(a2)
                 swap    d3
                 move.w  d3,offset(a2)
-offset        set offset+2
+offset set offset+2
               endr
 
                 lea     (ehoogte*ebytes)(a1),a1
@@ -4112,27 +4112,27 @@ zoekpattern:  dc.b %00000011            ;p1
 
 ghostcols:    dc.w %0000000000000010,%0000000000000011,%0000000000000100,%0000000000000101,%0000000000001101
 
-ngvar         equ 32
+ngvar equ 32
 
-gxpos         equ 0
-gypos         equ 2
-gdir          equ 4
-gfase         equ 6
-gcolor        equ 8
-gplays        equ 10
-gstat         equ 12
-gaftel        equ 14
-gspeed        equ 16
-gblue         equ 18
-gkans         equ 20
-gaftel2       equ 22
-ggetwho       equ 24
-ghokx         equ 26
-ghoky         equ 28
-ghokd         equ 30
+gxpos equ 0
+gypos equ 2
+gdir equ 4
+gfase equ 6
+gcolor equ 8
+gplays equ 10
+gstat equ 12
+gaftel equ 14
+gspeed equ 16
+gblue equ 18
+gkans equ 20
+gaftel2 equ 22
+ggetwho equ 24
+ghokx equ 26
+ghoky equ 28
+ghokd equ 30
 
-              endpart
-              >PART 'Check of spookje word gehapt'
+              ; endpart
+              ; >PART 'Check of spookje word gehapt'
 
 checkcollision: cmpi.w  #playmode,gamestate
                 beq.s   chkcol
@@ -4254,8 +4254,8 @@ ghostscore:   dc.l 200                  ; score 0
               dc.w 3
               dc.w -1
 
-              endpart
-              >PART 'Beweeg spookjes'
+              ; endpart
+              ; >PART 'Beweeg spookjes'
 
 movegsts:       cmpi.w  #playmode,gamestate
                 beq.s   movegsts1
@@ -4445,7 +4445,7 @@ gstcontx:
                 dbra    d7,mgst0
                 rts
 
-turnblue:                               ;Als spookjes blauw worden...
+turnblue: ;Als spookjes blauw worden...
                 clr.w   ghostvalue      ; score is 200, 400, 800, 1600, 3200
                 move.l  a0,-(sp)
                 move.l  d0,-(sp)
@@ -4662,7 +4662,7 @@ gdlr:           moveq   #1,d2           ; down, left or right
                 moveq   #3,d1
                 bra     newdir
 
-searchthem:                             ; de zoekmethode
+searchthem: ; de zoekmethode
                 tst.w   d3
                 bne.s   searchthem1
                 rts
@@ -4751,7 +4751,7 @@ stabel:       dc.l gu,gl,gr,sgul,sgur,sglr,sgulr,0
               dc.l gu,gd,gl,sgud,sgul,sgdl,sgudl,0
               dc.l gu,gd,gr,sgud,sgur,sgdr,sgudr,0
 
-sgulr:                                  ; zoek up, left or right
+sgulr: ; zoek up, left or right
                 tst.w   d2
                 bmi.s   sgulr0
                 bne.s   sgulr1
@@ -4774,7 +4774,7 @@ sgulr1:         tst.w   d5
                 moveq   #0,d1           ; d2= 1, d5= 0 -> up
                 bra     newdir1
 
-sgdlr:                                  ; zoek up, left or right
+sgdlr: ; zoek up, left or right
                 tst.w   d2
                 bmi.s   sgdlr0
                 bne.s   sgdlr1
@@ -4798,7 +4798,7 @@ sgdlr3:         moveq   #3,d1           ; d2= 1, d5=-1 -> right
                 bra.s   newdir1
 
 
-sgul:                                   ; zoek up or left
+sgul: ; zoek up or left
                 tst.w   d2
                 bmi.s   sgul0
                 bne.s   sgul1
@@ -4817,7 +4817,7 @@ sgul1:          tst.w   d5
                 moveq   #0,d1           ; d2=1, d5<=0 -> up
                 bra.s   newdir1
 
-sgdl:                                   ; zoek down or left
+sgdl: ; zoek down or left
                 tst.w   d2
                 bmi.s   sgdl0
                 bne.s   sgdl1
@@ -4836,7 +4836,7 @@ sgdl1:          tst.w   d5
                 moveq   #2,d1           ; d2=1, d5<=0 -> left
                 bra.s   newdir1
 
-sglr:                                   ; zoek left or right
+sglr: ; zoek left or right
                 tst.w   d5
                 beq     glr             ; xpos gelijk, maakt niet uit.
                 bmi.s   sglr0
@@ -4852,7 +4852,7 @@ newdir1:
                 move.b  d1,0(a1,d4.w)
                 rts
 
-sgur:                                   ; zoek up or right
+sgur: ; zoek up or right
                 tst.w   d2
                 bmi.s   sgur0
                 bne.s   sgur1
@@ -4871,7 +4871,7 @@ sgur1:          tst.w   d5
                 moveq   #0,d1           ; d2=1, d5<=0 -> up
                 bra.s   newdir1
 
-sgdr:                                   ; zoek down or right
+sgdr: ; zoek down or right
                 tst.w   d2
                 bmi.s   sgdr0
                 bne.s   sgdr1
@@ -4890,7 +4890,7 @@ sgdr1:          tst.w   d5
                 moveq   #3,d1           ; d2=1, d5<=0 -> right
                 bra.s   newdir1
 
-sgud:                                   ; zoek up or down
+sgud: ; zoek up or down
                 tst.w   d2
                 beq     gud
                 bmi.s   sgud0
@@ -4899,7 +4899,7 @@ sgud:                                   ; zoek up or down
 sgud0:          moveq   #1,d1           ; d2=-1 -> down
                 bra.s   newdir1
 
-sgudl:                                  ; zoek up, down or left
+sgudl: ; zoek up, down or left
                 tst.w   d2
                 bmi.s   sgudl0
                 bne.s   sgudl1
@@ -4916,7 +4916,7 @@ sgudl1:         cmp.w   #1,d5
                 moveq   #0,d1           ; d2= 1, d5<=0 -> up
                 bra     newdir1
 
-sgudr:                                  ; zoek up, down or right
+sgudr: ; zoek up, down or right
                 tst.w   d2
                 bmi.s   sgudr0
                 bne.s   sgudr1
@@ -4943,8 +4943,8 @@ sgudr4:         cmpi.b  #1,0(a1,d4.w)
                 moveq   #0,d1
                 bra     newdir1
 
-              endpart
-              >PART 'Tijd voor volgend level?'
+              ; endpart
+              ; >PART 'Tijd voor volgend level?'
 
 checknext:      cmpi.w  #playmode,gamestate
                 bne.s   nlr
@@ -4978,8 +4978,8 @@ cnc:            tst.w   lives(a0)
 nlr:            rts
 cnca:           bra     maybehigh       ; heeft 'n rts
 
-              endpart
-              >PART 'Maak volgend level' ;**B**
+              ; endpart
+              ; >PART 'Maak volgend level'
 
 ; aanpassingen -> end scherm check.
 ;              -> bij movies geen specials meer.
@@ -5077,12 +5077,12 @@ nlmap:          move.w  #mapmode,gamestate
                 rts
 
 
-              endpart
-              >PART 'Gameover message'  ; **Z**
+              ; endpart
+              ; >PART 'Gameover message'
 
 ; aanpassingen -> text veranderd
 
-gotime        equ 120
+gotime equ 120
 gameover:       cmpi.w  #gameovermode,gamestate
                 beq.s   go_yep
                 move.w  #gotime,gameovertimer
@@ -5183,8 +5183,8 @@ godui:        dc.b 28,25,18,14,21,14,23,13,14
 gojiv:        dc.b 17,10,28,29,10,-1,21,10,-1,31,18,28,29,10,-1,11,10,11,34
               even
 
-              endpart
-              >PART 'Check voor bonus player'
+              ; endpart
+              ; >PART 'Check voor bonus player'
 
 extra:          cmpi.w  #playmode,gamestate
                 beq.s   extra0
@@ -5211,8 +5211,8 @@ extravalues:  dc.l 10000
               dc.l 200000
               dc.l 500000
 
-              endpart
-              >PART 'Wil de andere speler meedoen?'
+              ; endpart
+              ; >PART 'Wil de andere speler meedoen?'
 join:           cmpi.w  #playmode,gamestate
                 beq.s   join0
                 rts
@@ -5241,8 +5241,8 @@ jt0:            lea     joy0,a1
                 move.w  #1,ghostdata+4*ngvar+gplays ; start 5e spookje
 jtr:            rts
 
-              endpart
-              >PART 'Pause'             ; **Z**
+              ; endpart
+              ; >PART 'Pause'
 
 ; aanpassingen -> text veranderd
 
@@ -5258,7 +5258,7 @@ pause:          cmpi.w  #pausemode,gamestate
                 bmi.s   pausee          ; Negatief = return
                 movea.l keyboardtabelptr,a0
                 move.b  0(a0,d0.w),d0   ; Haal toets uit tabel
-                cmp.b   #'p',d0         ; Is het een P?
+                cmp.b   #112,d0         ; Is het een P?
                 bne.s   pausee
                 move.w  #pausemode,gamestate ; Ok, pauze
 pausee:         rts
@@ -5269,7 +5269,7 @@ aantalgoed:   dc.w 0
 
 pause0:         bsr     getkey
                 tst.b   d7
-                bmi.s   .ex
+                bmi.s   pause0_ex
                 movea.l keyboardtabelptr,a0
                 move.b  0(a0,d7.w),d7
 
@@ -5278,10 +5278,10 @@ pause0:         bsr     getkey
                 bne.s   pnot
                 addq.w  #1,aantalgoed
                 cmpi.w  #6,aantalgoed
-                bne.s   .ex
+                bne.s   pause0_ex
                 move.w  #1,cheatmode
 pnot:           clr.w   aantalgoed
-.ex:
+pause0_ex:
 
                 move.w  #44,newx        ; Pause colors
                 move.w  pausestat,d0
@@ -5457,8 +5457,8 @@ pausetext1d:  dc.b 15,14,30,14,27,-1,35,30,22,-1,15,24,27,29,15,10,17,27,14,23
 pausetext2d:  dc.b 14,28,12,-1,35,30,22,-1,11,14,14,23,13,14,23
               even
 
-              endpart
-              >PART 'Beweeg de bonus'   ; **ZB**
+              ; endpart
+              ; >PART 'Beweeg de bonus'
 
 ; aanpassingen -> text veranderd
 ;              -> geen IT in 1 player mode
@@ -6153,8 +6153,8 @@ bonussoort:   ds.w 1                    ; welke is het
 bonustijd:    ds.w 1                    ; hoe lang tot bonus verdwijnt
 bonuswaarde:  ds.l 1                    ; pointer naar score
 
-              endpart
-              >PART 'Print bonus'
+              ; endpart
+              ; >PART 'Print bonus'
 printbonus:
                 cmpi.w  #playmode,gamestate
                 beq.s   pbonus0
@@ -6234,7 +6234,7 @@ bjump0:         move.w  d2,bonusjump
 bonussymbolslijn equ 24
 bonussymbolshoogte equ 15
 bonussymbolspreshifts equ 16
-bonusaantal   equ 12
+bonusaantal equ 12
 bonuspreshifts:
                 lea     bonuspic,a0
                 lea     bonusmsk,a4
@@ -6298,8 +6298,8 @@ bpsb:
                 dbra    d7,bpsaa
                 rts
 
-              endpart
-              >PART 'Vul hiscores in'   ; **Z**
+              ; endpart
+              ; >PART 'Vul hiscores in'
 
 ; aanpassingen -> alleen text aangepast.
 
@@ -6431,21 +6431,21 @@ hs1k0:          cmp.b   #8,d7           ; BS
                 bne.s   hs1k1
                 moveq   #$70,d7         ; zomaar een code
                 bra.s   hs1ke
-hs1k1:          cmp.b   #' ',d7         ; spatie
+hs1k1:          cmp.b   #32,d7         ; spatie
                 bne.s   hs1k2
                 moveq   #-1,d7
                 bra.s   hs1ke
-hs1k2:          cmp.b   #'0',d7
+hs1k2:          cmp.b   #48,d7
                 blt.s   hs1a            ;0-9
-                cmp.b   #'9',d7
+                cmp.b   #57,d7
                 bgt.s   hs1k3
-                sub.b   #'0',d7
+                sub.b   #48,d7
                 bra.s   hs1ke
-hs1k3:          cmp.b   #'a',d7         ; a-z
+hs1k3:          cmp.b   #97,d7         ; a-z
                 blt.s   hs1a
-                cmp.b   #'z',d7
+                cmp.b   #122,d7
                 bgt.s   hs1a
-                sub.b   #'a'-10,d7
+                sub.b   #97-10,d7
 hs1ke:          move.w  hslengte(pc),d0
                 lea     highbuffer(pc),a0
                 cmp.b   #$70,d7         ;BS?
@@ -6502,7 +6502,7 @@ hsr02:          tst.w   d1
                 addq.l  #1,a2
                 subq.w  #1,d1           ; verlaag lengte
                 bra.s   hsr02
-hsr03:                                  ; a2 is start, d1 is lengte
+hsr03: ; a2 is start, d1 is lengte
                 moveq   #9,d2
 hsr03c:         cmp.w   d1,d2
                 ble.s   hsr03a
@@ -6560,8 +6560,8 @@ chse:           rts
 hsmode:       ds.w 1                    ;bss
 highfader:    ds.w 1
 hslengte:     ds.w 1                    ;bss
-hitot         equ 20                    ;aantal tekens per entry
-sluitteken    equ 36
+hitot equ 20;aantal tekens per entry
+sluitteken equ 36
 hiscores:
 ; 0 player (0=Crap, 1=Cap, neg=moet nog invullen)
 ; 1 9*scorebyte
@@ -6645,8 +6645,8 @@ highbuffer:   ds.b 12
 tempscore:    ds.b 9
               even
 
-              endpart
-              >PART 'Pakt 1 v/d spelers een bonus?'
+              ; endpart
+              ; >PART 'Pakt 1 v/d spelers een bonus?'
 
 bonuscollision: cmpi.w  #playmode,gamestate
                 beq.s   bcol0
@@ -6706,15 +6706,15 @@ createbonus:    movea.l bonuswaarde,a2
                 move.w  #-1,(a0)        ; bonus verdwijnt
 bcole:          rts
 
-bcollisiontable:                        ; begint bij -14 loopt tot +14
+bcollisiontable: ; begint bij -14 loopt tot +14
               dc.w 8,10,11,12,12,13
               dc.w 13,13,13,13,13,13,13,13
               dc.w 13
               dc.w 13,13,13,13,12,12,11,11
               dc.w 10,9,8,7,4,3
 
-              endpart
-              >PART 'Na game-over lvl1 op scherm'
+              ; endpart
+              ; >PART 'Na game-over lvl1 op scherm'
 
 stct:           cmpi.w  #endmode2,gamestate
                 beq.s   stct0
@@ -6766,8 +6766,8 @@ nono:           rts
 
 stctcntr:     ds.w 1
 
-              endpart
-              >PART 'Bonuslevel'
+              ; endpart
+              ; >PART 'Bonuslevel'
 
 bonuslevel:     cmpi.w  #playmode,gamestate
                 beq.s   blv0
@@ -6801,8 +6801,8 @@ blv3:           move.l  a1,bonus_col_ptr
 bonusmode:    dc.w 0
 bonus_col_ptr:dc.l 0
 
-              endpart
-              >PART 'Intropicture'
+              ; endpart
+              ; >PART 'Intropicture'
 
 intropiccie:    cmpi.w  #intropicture,gamestate
                 beq.s   intropiccie_yes
@@ -6856,14 +6856,14 @@ if_rt:          rts
 
 itel:         ds.w 1                    ; bss
 
-              endpart
-              >PART 'Titel van filmpje' ;**B**
+              ; endpart
+              ; >PART 'Titel van filmpje'
 
 ; aanpassingen -> joystick skip routine toegevoegd.
 ;              -> fade in verplaats naar movieplay (ofzoiets), vanwege
 ;                 depack tijd van movie graphics data.
 
-leestijd      equ 45
+leestijd equ 45
 
 moviet:         cmpi.w  #movietitle,gamestate
                 beq.s   moviet0
@@ -6955,14 +6955,14 @@ movieprint:     move.w  #56,newx        ; timerb...
 
 movietimer:   ds.w 1                    ;bss
 
-              endpart
-              >PART 'Afspelen van filmpje' ;**B**
+              ; endpart
+              ; >PART 'Afspelen van filmpje'
 
 ; aanpassingen -> veel
 ;              -> aantal movie routines toegevoegd en veranderd.
 
-maxobjects    equ 22
-m             equ $00008000
+maxobjects equ 22
+m equ $00008000
 
 movieplay:      cmpi.w  #moviemode,gamestate
                 beq.s   mp0
@@ -7209,7 +7209,7 @@ cmc:
                 beq     spiegel_y2
                 suba.l  a3,a3
 spiegel_ret:
-.offset       set 0
+.offset set 0
               rept 15
                 movem.l .offset(a1),d3-d6
                 move.l  (a2)+,d0
@@ -7224,7 +7224,7 @@ spiegel_ret:
                 or.l    (a2)+,d6
                 movem.l d3-d6,.offset(a1)
                 suba.l  a3,a2
-.offset       set .offset+160
+.offset set .offset+160
               endr
 
                 rts
@@ -7257,7 +7257,7 @@ obj_loop0:      move.l  (a2)+,(a1)+
 
 ****** OBJECT TIMED ******************************************************
 
-objecttimed:                            ; 8 zet object een tijdje neer
+objecttimed: ; 8 zet object een tijdje neer
                 subq.w  #1,12(a0)       ; verlaag teller
                 bne.s   object
                 move.w  #-1,(a0)        ; verwijder object
@@ -7265,7 +7265,7 @@ objecttimed:                            ; 8 zet object een tijdje neer
 
 ****** OBJECT TIMED BACKWARDS *********************************************
 
-objecttimedback:                        ; 12 zet object na een tijd neer
+objecttimedback: ; 12 zet object na een tijd neer
                 tst.w   12(a0)
                 beq.s   object
                 subq.w  #1,12(a0)       ; verlaag teller
@@ -7273,7 +7273,7 @@ objecttimedback:                        ; 12 zet object na een tijd neer
 
 ****** OBJECT ANIMATE LOOPED **********************************************
 
-objectanim:                             ; 16 animerend object
+objectanim: ; 16 animerend object
                 move.w  14(a0),d1       ; 14=momentele waarde
                 move.w  18(a0),d0       ; 18=maxvertraging
                 cmp.w   20(a0),d0
@@ -7290,7 +7290,7 @@ oa_not:         move.w  d1,14(a0)
 
 ****** MASKED OBJECT ANIMATE LOOPED ***************************************
 
-objectanim_masked:                      ; 16 animerend object
+objectanim_masked: ; 16 animerend object
                 move.w  14(a0),d1       ; 14=momentele waarde
                 move.w  18(a0),d0       ; 18=maxvertraging
                 cmp.w   20(a0),d0
@@ -7379,7 +7379,7 @@ new_anim2:      move.w  #56,(a0)
 
 ***** OBJECT TIMESLICED ***************************************************
 
-objecttimedforthback:                   ; 20, zet object na een tijdje neer & haal weer weg na een tijd
+objecttimedforthback: ; 20, zet object na een tijdje neer & haal weer weg na een tijd
                 tst.w   12(a0)
                 beq.s   ot_o1
                 subq.w  #1,12(a0)
@@ -7416,7 +7416,7 @@ objscroll:      movea.l screen,a1
 
 ***** OBJECT TIMED & MASKED ***********************************************
 
-objectmaskedtim:                        ; 28 zet object na tijd gemaskeerd neer
+objectmaskedtim: ; 28 zet object na tijd gemaskeerd neer
                 subq.w  #1,12(a0)
                 bmi.s   objectmasked
                 rts
@@ -7499,7 +7499,7 @@ s7_more:        move.w  14(a0),d0
 
 ***** OBJECT MASK ONLY ****************************************************
 
-maskding:                               ;36
+maskding: ;36
                 movea.l screen,a1       ; 4 zet object neer
                 adda.w  2(a0),a1        ; pos op scherm
                 movea.l 4(a0),a2        ; blokdata
@@ -7523,7 +7523,7 @@ md_loop0:       move.w  (a2),d4
 
 ***** DELAYED OBJECT MASK ONLY ********************************************
 
-omtim:                                  ;40
+omtim: ;40
                 subq.w  #1,12(a0)
                 cmpi.w  #2,12(a0)
                 bls     objectmasked
@@ -7575,8 +7575,8 @@ oo_loop0:       move.l  (a2)+,d4
 
 
 movietexttimer:ds.w 1                   ;bss
-movieblockl   equ 22
-movieblock:                             ;bss
+movieblockl equ 22
+movieblock: ;bss
               rept maxobjects
               ds.w 1                    ;0 soort
               ds.w 1                    ;2 x
@@ -7594,8 +7594,8 @@ movieblock:                             ;bss
 ; 10 - CM draait
 ; 11 - Draairichting
 
-              endpart
-              >PART '5 Keuzes aan begin'
+              ; endpart
+              ; >PART '5 Keuzes aan begin'
 
 begin:          cmpi.w  #beginmode,gamestate
                 beq.s   begin0
@@ -7976,8 +7976,8 @@ biconselt:    dc.w 0
 vreemd:       dc.w %0000000000000011    ;default
 
 
-              endpart
-              >PART 'Taalselector'      ;**B**
+              ; endpart
+              ; >PART 'Taalselector'
 
 ; aanpassingen -> music routines vervangen en op andere plek gezet !!!!
 
@@ -8355,8 +8355,8 @@ pf2:            movem.l (a0)+,d1-d7/a2-a6
                 dbra    d0,pf2
                 rts
 
-              endpart
-              >PART 'Terug naar hoofdmenu'
+              ; endpart
+              ; >PART 'Terug naar hoofdmenu'
 
 backtomainmenu: cmpi.w  #btmm,gamestate
                 beq.s   b_yes
@@ -8380,8 +8380,8 @@ b_ok:           move.w  #beginmode,gamestate
                 sf      startmusinactive
 not_6:          rts
 
-              endpart
-              >PART 'Kleur intensiteits berekening'
+              ; endpart
+              ; >PART 'Kleur intensiteits berekening'
 transformcolors0:
                 moveq   #7,d0
                 lea     bsscolors,a1
@@ -8411,8 +8411,8 @@ t_not2:         or.w    d2,d1
                 dbra    d0,t_loop1
                 rts
 
-              endpart
-              >PART 'Saven j/n ?'       ; **Z**
+              ; endpart
+              ; >PART 'Saven j/n ?'
 
 ; aanpassingen -> text veranderd !
 
@@ -8454,10 +8454,10 @@ s_yes:          cmpi.w  #1,saveerror
                 beq.s   writeprot
                 bra.s   write_error
 
-saveyes:      dc.b 'j','y','o','j','y'
+saveyes: dc.b 'j', 'y', 'o', 'j', 'y'
               even
 
-s_next0:        cmp.b   #'n',d0
+s_next0:        cmp.b   #110,d0
                 bne.s   s_next1
                 move.w  #2,exitflag     ; 2=niet saven
 s_next1:        cmp.b   #1,d0
@@ -8584,8 +8584,8 @@ error_3_text: dc.b 18,23,28,14,27,29,-1,13,18,28,20,-1,11
 
 saveerror:    ds.w 1
 
-              endpart
-              >PART 'Data laden en saven'
+              ; endpart
+              ; >PART 'Data laden en saven'
 loaddat:        jsr     load_cake
                 tst.l   d0
                 bmi     l_nogood
@@ -8673,8 +8673,8 @@ c_loop2:        eor.b   d3,0(a6,d1.w)
                 dbra    d0,c_loop2
                 rts
 
-              endpart
-              >PART 'Muziek/SFX aan/uit'
+              ; endpart
+              ; >PART 'Muziek/SFX aan/uit'
 
 muselect:       cmpi.w  #musickeysmenu,gamestate
                 beq.s   myes
@@ -8740,7 +8740,7 @@ bnot2:          bsr     bplaceicon
 bnot3:          bsr     bplaceicon
 
                 tst.w   musteller
-                bne.s   .cn0
+                bne.s   musmenu_cn0
                 lea     begincolors,a0
                 bsr     transformcolors0
                 move.w  #1,musteller
@@ -8750,11 +8750,11 @@ bnot3:          bsr     bplaceicon
                 clr.w   mussel
 mussel_ok:      rts
 
-.cn0:           cmpi.w  #8,musteller
-                beq.s   .cn2
+musmenu_cn0:           cmpi.w  #8,musteller
+                beq.s   musmenu_cn2
                 addq.w  #1,musteller
                 cmpi.w  #15,musteller
-                bne.s   .cn1
+                bne.s   musmenu_cn1
                 cmpi.w  #2,mussel
                 beq     back2
                 cmpi.w  #1,mussel
@@ -8762,12 +8762,12 @@ mussel_ok:      rts
                 move.w  #musiconoffmenu,gamestate
                 rts
 back2:          move.w  #beginmode,gamestate
-.cn1:           rts
+musmenu_cn1:           rts
 
 sksk:           move.w  #input_select,gamestate
                 rts
 
-.cn2:           btst    #7,joy0
+musmenu_cn2:           btst    #7,joy0
                 bne.s   selectmusoo
                 btst    #7,joy1
                 bne.s   selectmusoo
@@ -8832,18 +8832,18 @@ muselect2:      cmp.b   #jdown,d0
 
 musteller:    ds.w 1
 
-              endpart
-              >PART 'Music On/Off'
+              ; endpart
+              ; >PART 'Music On/Off'
 musonoff:       cmpi.w  #musiconoffmenu,gamestate
                 beq.s   musonoff1
                 clr.w   musoteller
                 rts
 
-start_topx    equ 0
-fx_icon0      equ start_topx+14*8*10
-fx_icon1      equ fx_icon0+4*8*29
-fx_icon0_hi   equ fx_icon1+4*8*29
-fx_icon1_hi   equ fx_icon0_hi+4*16*2
+start_topx equ 0
+fx_icon0 equ start_topx+14*8*10
+fx_icon1 equ fx_icon0+4*8*29
+fx_icon0_hi equ fx_icon1+4*8*29
+fx_icon1_hi equ fx_icon0_hi+4*16*2
 
 musonoff1:      tst.w   musoteller
                 bne.s   musonoff2
@@ -9014,8 +9014,8 @@ muslp10:        move.l  (a0),d0
 
 musoteller:   ds.w 1
 
-              endpart
-              >PART 'Input Selection'
+              ; endpart
+              ; >PART 'Input Selection'
 inputsel:       cmpi.w  #input_select,gamestate
                 beq.s   input1
                 clr.w   inputteller
@@ -9243,12 +9243,12 @@ which_player: ds.w 1
 input_sel1:   ds.w 1
 input_sel2:   ds.w 1
 
-              endpart
+              ; endpart
 
-max_x         equ 320
-max_y         equ 200
+max_x equ 320
+max_y equ 200
 
-draw_sprite:  >PART
+draw_sprite: ; >PART
 * in:  d0.w = x-co in pixels
 *      d1.w = y-co in pixels
 *      d2.w = x-size in pixels (op 16 pixel boundaries !!!)
@@ -9490,10 +9490,10 @@ mod2a:          lea     $1234(a1),a1
 
                 movem.l (sp)+,d0-a6
                 rts
-              endpart
-depack:       >PART
+              ; endpart
+depack: ; >PART
 
-dec_space     equ $00000080             ;MAX IS $7FFE (no odd value!)
+dec_space equ $00000080;MAX IS $7FFE (no odd value!)
 
                 movem.l d0-a6,-(sp)
                 cmpi.l  #"ATM5",(a0)+
@@ -9693,9 +9693,9 @@ decod_picture:  move.w  -2(a2),d7
                 bne.s   .next_planes
                 bra.s   .next_picture
 
-              endpart
+              ; endpart
 
-              >PART 'Keyboard interrupt'
+              ; >PART 'Keyboard interrupt'
 
 keyaan:       dc.b $14
 muisaan:      dc.b 8
@@ -9744,7 +9744,7 @@ keyboard4:      move    #$2500,sr
                 move.b  $fffffc02.w,joy0
                 rte
 
-sendikbd:                               ; a0=stringaddress, d0=aantal-1
+sendikbd: ; a0=stringaddress, d0=aantal-1
                 lea     $fffffc00.w,a1
 .tryagain:
                 btst    #1,(a1)
@@ -9769,8 +9769,8 @@ keybp1:       dc.l kbcircbuffer
 keybp2:       dc.l kbcircbuffer
 kbcircbuffer: ds.b 16                   ; BSS
 kbcircbufend:
-              endpart
-              >PART 'Genereert semi-random nummers'
+              ; endpart
+              ; >PART 'Genereert semi-random nummers'
 random:
                 lea     random1,a0      ; get previous value
                 move.l  (a0),d0         ; seed
@@ -9843,8 +9843,8 @@ getrandom:
                 move.w  (sp)+,d0
                 rts
 
-              endpart
-              >PART 'Inits voordat spel begint'
+              ; endpart
+              ; >PART 'Inits voordat spel begint'
 init:
                 moveq   #cm2_initialize,d0
                 bsr     sound_handler
@@ -9896,9 +9896,9 @@ l_col1:         move.w  (a0)+,(a1)+
                 rts
 teller:       ds.w 1                    ;bss
 
-              endpart
-              >PART 'Preshift bblock'
-aantalbblock  equ 10
+              ; endpart
+              ; >PART 'Preshift bblock'
+aantalbblock equ 10
 prebblock:
                 lea     bblock,a0
                 lea     bblockbss,a2
@@ -9916,11 +9916,11 @@ pre_loop0:      move.b  (a1),(a2)+
                 rts
 
 
-              endpart
-              >PART 'Preshift crapman'  ;**B**
-cm1           equ 24
-cm2           equ 15
-cm3           equ 12
+              ; endpart
+              ; >PART 'Preshift crapman'
+cm1 equ 24
+cm2 equ 15
+cm3 equ 12
 
 preshiftcm:
                 lea     crapimg,a0      ; Kopieren naar BSS
@@ -10026,11 +10026,11 @@ pscma4:         move.w  (a2),d3
 
                 rts
 
-              endpart
-              >PART 'Preshift bonus cijfers&letters'
-aantalbonus   equ 74
-bonushoogte   equ 7
-bonuslengte   equ 24
+              ; endpart
+              ; >PART 'Preshift bonus cijfers&letters'
+aantalbonus equ 74
+bonushoogte equ 7
+bonuslengte equ 24
 bonuspreshift:
 
                 lea     smlnum,a0
@@ -10104,8 +10104,8 @@ bpre3b:
                 rts
 
 
-              endpart
-              >PART 'All player variables'
+              ; endpart
+              ; >PART 'All player variables'
 player1x:     dc.w 0                    ; 0  x position player1
 player1y:     dc.w 0                    ; 2  y position player1
 player1dir:   dc.w 0                    ; 4  0=li, 1=re, 2=up, 3=do
@@ -10149,46 +10149,46 @@ player2score: dc.l 0
 player2input: dc.w 1                    ; standaard instelling=1
 score2:       dc.b 0,0,0,0,0,0,0,0,0
               even
-xpos          equ 0
-ypos          equ 2
-dir           equ 4
-fase0         equ 6
-fase1         equ 8
-plays         equ 10
-scol          equ 12
-block         equ 14
-lives         equ 16
-aftel         equ 18
-exptr         equ 20
-stat          equ 24
-cont          equ 26
-double        equ 28
-speed         equ 30
-scorel        equ 32
-input         equ 36
-scores        equ 38
+xpos equ 0
+ypos equ 2
+dir equ 4
+fase0 equ 6
+fase1 equ 8
+plays equ 10
+scol equ 12
+block equ 14
+lives equ 16
+aftel equ 18
+exptr equ 20
+stat equ 24
+cont equ 26
+double equ 28
+speed equ 30
+scorel equ 32
+input equ 36
+scores equ 38
 
-              endpart
-              >PART 'Level parameters'  ;**ZB**
+              ; endpart
+              ; >PART 'Level parameters'
 
 magic_ala_bat equ $10293847
 
-llengte       equ 48                    ;lengte van een gewoon level
-llengtem      equ 24                    ;lengte van een movielevel
-llengtemap    equ 6                     ;lengte van een maplevel
-acttexttaal   equ 4
-acttitletaal  equ 8
-movieinit     equ 12
-moviecolors   equ 16
-teksttaal     equ 20
-whichone      equ 4
+llengte equ 48;lengte van een gewoon level
+llengtem equ 24;lengte van een movielevel
+llengtemap equ 6;lengte van een maplevel
+acttexttaal equ 4
+acttitletaal equ 8
+movieinit equ 12
+moviecolors equ 16
+teksttaal equ 20
+whichone equ 4
 
-levelbegin    equ 98
-ldplayer1xy   equ 2
-ldplayer2xy   equ 8
-ldgvar        equ 14
-ldbonusstart  equ 74
-ldbonustijd   equ 90
+levelbegin equ 98
+ldplayer1xy equ 2
+ldplayer2xy equ 8
+ldgvar equ 14
+ldbonusstart equ 74
+ldbonustijd equ 90
 
 level:
 ***************************************************************************
@@ -10202,7 +10202,7 @@ ghostvars:    dc.w 0,1,1                ; 4  Release-time,speed,intelligence(1-1
               dc.w 360,0,1              ; 28
 speedcm:      dc.w 1                    ; 34 Snelheid van CM
 puntscore:    dc.w 10                   ; 36 Score van de puntjes
-haptijd       equ 38
+haptijd equ 38
               dc.w 250                  ; 38 Tijd dat spookjes 'eetbaar' blijven
 soortlevel:   dc.w 0                    ; 40 0-normaal 1-bonuslevel
 levelcolor:   dc.l cols_nl              ; 42 kleur van level
@@ -10992,60 +10992,60 @@ levelcolor:   dc.l cols_nl              ; 42 kleur van level
 
               dc.l endmagic
 
-              endpart
-              >PART 'All global variables' ;**B**
+              ; endpart
+              ; >PART 'All global variables'
 ;       Global wars... Ehhmmm... vars
 
 onkwetsbaartijd equ 100
-continuetijd  equ 1000
-moviemagic    equ $31415927
-mapmagic      equ $76777879
-endmagic      equ $12345678
+continuetijd equ 1000
+moviemagic equ $31415927
+mapmagic equ $76777879
+endmagic equ $12345678
 
-undo          equ $00000061
-space         equ $00000039
+undo equ $00000061
+space equ $00000039
 
 exitflag:     dc.w 0                    ; als <> 0, exit
 cheatmode:    dc.w showc
 taalkeuze:    dc.w eng
 realmusicoo:  dc.w 1                    ;1=muziek aan, 0=uit
 
-ned           equ 0
-eng           equ 1
-fra           equ 2
-dui           equ 3
-jiv           equ 4
+ned equ 0
+eng equ 1
+fra equ 2
+dui equ 3
+jiv equ 4
 
-jup           equ 1
-jdown         equ 2
-jleft         equ 4
-jright        equ 8
+jup equ 1
+jdown equ 2
+jleft equ 4
+jright equ 8
 
 gamestate:    dc.w intropicture
-beginmode     equ 30
+beginmode equ 30
 instructiemode equ 40
 languageselect equ 50
-input_select  equ 52
+input_select equ 52
 musiconoffmenu equ 53
 musickeysmenu equ 54
 musicsfxselect equ 56
-stopit        equ 57
-intropicture  equ 58
-introfader    equ 59
-endmode       equ 60
-endmode2      equ 61
-mapmode       equ 64
-movietitle    equ 65
-btmm          equ 70
-moviemode     equ 80
-attractmode   equ 90
-selectmode    equ 100
-drawmode      equ 110
-playmode      equ 120
+stopit equ 57
+intropicture equ 58
+introfader equ 59
+endmode equ 60
+endmode2 equ 61
+mapmode equ 64
+movietitle equ 65
+btmm equ 70
+moviemode equ 80
+attractmode equ 90
+selectmode equ 100
+drawmode equ 110
+playmode equ 120
 betweenlevels equ 130
-pausemode     equ 140
-hiscoremode   equ 150
-gameovermode  equ 170
+pausemode equ 140
+hiscoremode equ 150
+gameovermode equ 170
 stopthiscrazything equ 180
 
 aantalpuntjes:ds.w 1                    ; aantal te eten puntjes
@@ -11060,10 +11060,10 @@ ghostvalue:   ds.w 1                    ; Waarde van spookje (0=200, 30=400 enz)
 
 whosit:       ds.w 1                    ; Geeft wie van de spelers it is
 
-veldlengte    equ 39
+veldlengte equ 39
 
-              endpart
-              >PART 'Spookjes op scherm'
+              ; endpart
+              ; >PART 'Spookjes op scherm'
 printgst:
                 cmpi.w  #playmode,gamestate
                 beq.s   printgst0
@@ -11287,9 +11287,9 @@ fts:          rept ghoogte
 currentcolor:
               dc.w 0
 
-              endpart
-              >PART 'Kaart van de wereld (Europa)' ;**B**
-mapthai_offset equ 18048                ;(size 'map.bin')
+              ; endpart
+              ; >PART 'Kaart van de wereld (Europa)'
+mapthai_offset equ 18048;(size 'map.bin')
 
 kaart:          cmpi.w  #mapmode,gamestate
                 beq.s   kaart_yes
@@ -11543,8 +11543,8 @@ maptime:      ds.w 1                    ;bss
 mapteller:    ds.w 1                    ;bss
 mapk:         ds.w 1                    ;bss
 
-              endpart
-              >PART 'Uitleg'            ;**B**
+              ; endpart
+              ; >PART 'Uitleg'
 instructies:    cmpi.w  #instructiemode,gamestate
                 beq.s   inst_yes
                 clr.w   inst
@@ -11897,8 +11897,8 @@ instjiv:      dc.l inst1jiv,inst2jiv,inst3jiv,inst4jiv,inst5jiv,inst6jiv,inst7ji
 instned:      dc.l inst1ned,inst2ned,inst3ned,inst4ned,inst5ned,inst6ned,inst7ned,inst8ned
 mineen:       dc.l -1
 
-              endpart
-              >PART 'Muziek'
+              ; endpart
+              ; >PART 'Muziek'
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
 ; Chipmon2¿ Sound Handler v.1.0ž
@@ -11960,7 +11960,7 @@ cm2_check_fade_in equ 5
 cm2_check_riedel equ 6
 cm2_save_song equ 7
 cm2_restore_song equ 8
-cm2_shutdown  equ 9
+cm2_shutdown equ 9
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; function 0 only to be called once at start up. Never again, wow !
@@ -11989,7 +11989,7 @@ cm2_shutdown  equ 9
 ;- Constants -------------------------------------------------------;
 
 max_functions equ 10
-max_songs     equ 12
+max_songs equ 12
 
 
 ;- Sound Handler ---------------------------------------------------;
@@ -12121,7 +12121,7 @@ save_song:
 
 ;- FUNCTION 8: Restore song registers ------------------------------;
 
-rest_song:                              ;illegal
+rest_song: ;illegal
                 st      cmm2+29         ;disable player
                 st      cmm22+29
                 lea     temp_registers,a0 ;Register storage
@@ -12194,18 +12194,18 @@ sng_list:     dc.l song1,cmm2
               dc.l song11,cmm22
               dc.l song12,cmm22
 
-riedel_list:  dc.b 0*8,0,-65281         ;0 land selection songs
-              dc.b 0*8,1,-65281         ;1
-              dc.b 0*8,2,-65281         ;2
-              dc.b 0*8,3,-65281         ;3
-              dc.b 0*8,4,-65281         ;4
+riedel_list: dc.b 0*8, 0, -1;0 land selection songs
+              dc.b 0*8, 1, -1;1
+              dc.b 0*8, 2, -1;2
+              dc.b 0*8, 3, -1;3
+              dc.b 0*8, 4, -1;4
               dc.b 0*8,5,0              ;5 text song * fin
               dc.b 1*8,0,0              ;6 intro song * fin
               dc.b 2*8,0,0              ;7 crap3 * fin
               dc.b 3*8,0,0              ;8 crap4
               dc.b 4*8,1,0              ;9 end song * fin
               dc.b 5*8,0,0              ;10 last levels *fin
-              dc.b 4*8,0,-65281         ;11 game over * fin
+              dc.b 4*8, 0, -1;11 game over * fin
               dc.b 6*8,0,0              ;12 level2 *fin
               dc.b 7*8,0,0              ;13 level3 *fin
               dc.b 8*8,0,0              ;14 crap1 *fin
@@ -12222,8 +12222,8 @@ fade_delay:   ds.w 1
 temp_registers:ds.b 150                 ;(iets in die richting)
 temp_registers2:ds.b 150                ;(iets in die richting)
 
-              endpart
-              >PART 'End Sequence'
+              ; endpart
+              ; >PART 'End Sequence'
 
 end_sequence:   cmpi.w  #endmode,gamestate
                 beq.s   end_yes
@@ -12357,10 +12357,10 @@ zscrl2:         movea.l zscrn_on(pc),a4
                 lea     20*160(a0),a5
                 move.w  #170-1,d0       ; scroll inactive screen
 zscrl1:
-z             set 0
+z set 0
               rept 20
                 move.l  z+160(a4),z(a5)
-z             set z+8
+z set z+8
               endr
                 lea     160(a4),a4
                 lea     160(a5),a5
@@ -12528,95 +12528,95 @@ end_pal:      dc.w $0000,$0000,$0002,$0003
               dc.w $0046,$0046,$0046,$0046
               dc.w $0077,$0077,$0077,$0077
 
-              path 'D:\CRAPMAN\END\'
-end_pop:      ibytes 'END_POP.ATM'
-end_font:     ibytes 'END_FONT.ATM'
+              ; PATH /Users/thomas/Projects/Atari/Megademo/Crapman.ssd/End
+end_pop: incbin "End/END_POP.ATM"
+end_font: incbin "End/END_FONT.ATM"
               even
-              endpart
+              ; endpart
 
-              >PART 'Music Data'
+              ; >PART 'Music Data'
 
-              path 'D:\CRAPMAN\'
-cmm2:         ibytes 'MUSIC\SCAVYCM2.MUS'
+              ; PATH D:\CRAPMAN\
+cmm2: incbin "MUSIC/Scavycm2.mus"
               even
-cmm22:        ibytes 'MUSIC\CRAPY.MUS'
+cmm22: incbin "MUSIC/Crapy.mus"
               even
-song1:        ibytes 'MUSIC\LANDSEL.SNG' * fin
+song1: incbin "MUSIC/LANDSEL.SNG" ; fin
               even
-song2:        ibytes 'MUSIC\CRAP2.SNG'  * fin
+song2: incbin "MUSIC/CRAP2.SNG"  ; fin
               even
-song3:        ibytes 'MUSIC\CRAP3.SNG'  * fin
+song3: incbin "MUSIC/CRAP3.SNG"  ; fin
               even
-song4:        ibytes 'MUSIC\CRAP4.SNG'
+song4: incbin "MUSIC/CRAP4.SNG"
               even
-song5:        ibytes 'MUSIC\GAME_END.SNG' * fin
+song5: incbin "MUSIC/GAME_END.SNG" ; fin
               even
-song6:        ibytes 'MUSIC\LAST.SNG'   * fin
+song6: incbin "MUSIC/LAST.SNG"   ; fin
               even
-song7:        ibytes 'MUSIC\LEVEL2.SNG' * fin
+song7: incbin "MUSIC/LEVEL2.SNG" ; fin
               even
-song8:        ibytes 'MUSIC\LEVEL3.SNG' * fin
+song8: incbin "MUSIC/LEVEL3.SNG" ; fin
               even
-song9:        ibytes 'MUSIC\CRAP1.NEW'  * fin
+song9: incbin "MUSIC/CRAP1.NEW"  ; fin
               even
-song10:       ibytes 'MUSIC\CRAP2.NEW'  * fin
+song10: incbin "MUSIC/CRAP2.NEW"  ; fin
               even
-song11:       ibytes 'MUSIC\CRAP3.NEW'  * fin
+song11: incbin "MUSIC/CRAP3.NEW"  ; fin
               even
-song12:       ibytes 'MUSIC\CRAP4.NEW'  * fin
+song12: incbin "MUSIC/CRAP4.NEW"  ; fin
               even
 
-              endpart
-              >PART 'Instructions Data'
+              ; endpart
+              ; >PART 'Instructions Data'
 
-              path 'D:\CRAPMAN\INSTTEXT.TXT\'
+              ; PATH /Users/thomas/Projects/Atari/Megademo/Crapman.ssd/INSTTEXT.TXT
 
-inst1ned:     ibytes 'NED1INST.BIN'
-inst2ned:     ibytes 'NED2INST.BIN'
-inst3ned:     ibytes 'NED3INST.BIN'
-inst4ned:     ibytes 'NED4INST.BIN'
-inst5ned:     ibytes 'NED5INST.BIN'
-inst6ned:     ibytes 'NED6INST.BIN'
-inst7ned:     ibytes 'NED7INST.BIN'
-inst8ned:     ibytes 'NED8INST.BIN'
+inst1ned: incbin "INSTTEXT.TXT/NED1INST.BIN"
+inst2ned: incbin "INSTTEXT.TXT/NED2INST.BIN"
+inst3ned: incbin "INSTTEXT.TXT/NED3INST.BIN"
+inst4ned: incbin "INSTTEXT.TXT/NED4INST.BIN"
+inst5ned: incbin "INSTTEXT.TXT/NED5INST.BIN"
+inst6ned: incbin "INSTTEXT.TXT/NED6INST.BIN"
+inst7ned: incbin "INSTTEXT.TXT/NED7INST.BIN"
+inst8ned: incbin "INSTTEXT.TXT/NED8INST.BIN"
 
-inst1ger:     ibytes 'GER1INST.BIN'
-inst2ger:     ibytes 'GER2INST.BIN'
-inst3ger:     ibytes 'GER3INST.BIN'
-inst4ger:     ibytes 'GER4INST.BIN'
-inst5ger:     ibytes 'GER5INST.BIN'
-inst6ger:     ibytes 'GER6INST.BIN'
-inst7ger:     ibytes 'GER7INST.BIN'
+inst1ger: incbin "INSTTEXT.TXT/GER1INST.BIN"
+inst2ger: incbin "INSTTEXT.TXT/GER2INST.BIN"
+inst3ger: incbin "INSTTEXT.TXT/GER3INST.BIN"
+inst4ger: incbin "INSTTEXT.TXT/GER4INST.BIN"
+inst5ger: incbin "INSTTEXT.TXT/GER5INST.BIN"
+inst6ger: incbin "INSTTEXT.TXT/GER6INST.BIN"
+inst7ger: incbin "INSTTEXT.TXT/GER7INST.BIN"
 
-inst1eng:     ibytes 'ENG1INST.BIN'
-inst2eng:     ibytes 'ENG2INST.BIN'
-inst3eng:     ibytes 'ENG3INST.BIN'
-inst4eng:     ibytes 'ENG4INST.BIN'
-inst5eng:     ibytes 'ENG5INST.BIN'
-inst6eng:     ibytes 'ENG6INST.BIN'
-inst7eng:     ibytes 'ENG7INST.BIN'
-inst8eng:     ibytes 'ENG8INST.BIN'
+inst1eng: incbin "INSTTEXT.TXT/ENG1INST.BIN"
+inst2eng: incbin "INSTTEXT.TXT/ENG2INST.BIN"
+inst3eng: incbin "INSTTEXT.TXT/ENG3INST.BIN"
+inst4eng: incbin "INSTTEXT.TXT/ENG4INST.BIN"
+inst5eng: incbin "INSTTEXT.TXT/ENG5INST.BIN"
+inst6eng: incbin "INSTTEXT.TXT/ENG6INST.BIN"
+inst7eng: incbin "INSTTEXT.TXT/ENG7INST.BIN"
+inst8eng: incbin "INSTTEXT.TXT/ENG8INST.BIN"
 
-inst1fra:     ibytes 'FRA1INST.BIN'
-inst2fra:     ibytes 'FRA2INST.BIN'
-inst3fra:     ibytes 'FRA3INST.BIN'
-inst4fra:     ibytes 'FRA4INST.BIN'
-inst5fra:     ibytes 'FRA5INST.BIN'
-inst6fra:     ibytes 'FRA6INST.BIN'
-inst7fra:     ibytes 'FRA7INST.BIN'
+inst1fra: incbin "INSTTEXT.TXT/FRA1INST.BIN"
+inst2fra: incbin "INSTTEXT.TXT/FRA2INST.BIN"
+inst3fra: incbin "INSTTEXT.TXT/FRA3INST.BIN"
+inst4fra: incbin "INSTTEXT.TXT/FRA4INST.BIN"
+inst5fra: incbin "INSTTEXT.TXT/FRA5INST.BIN"
+inst6fra: incbin "INSTTEXT.TXT/FRA6INST.BIN"
+inst7fra: incbin "INSTTEXT.TXT/FRA7INST.BIN"
 
-inst1jiv:     ibytes 'JIV1INST.BIN'
-inst2jiv:     ibytes 'JIV2INST.BIN'
-inst3jiv:     ibytes 'JIV3INST.BIN'
-inst4jiv:     ibytes 'JIV4INST.BIN'
-inst5jiv:     ibytes 'JIV5INST.BIN'
-inst6jiv:     ibytes 'JIV6INST.BIN'
-inst7jiv:     ibytes 'JIV7INST.BIN'
-inst8jiv:     ibytes 'JIV8INST.BIN'
+inst1jiv: incbin "INSTTEXT.TXT/JIV1INST.BIN"
+inst2jiv: incbin "INSTTEXT.TXT/JIV2INST.BIN"
+inst3jiv: incbin "INSTTEXT.TXT/JIV3INST.BIN"
+inst4jiv: incbin "INSTTEXT.TXT/JIV4INST.BIN"
+inst5jiv: incbin "INSTTEXT.TXT/JIV5INST.BIN"
+inst6jiv: incbin "INSTTEXT.TXT/JIV6INST.BIN"
+inst7jiv: incbin "INSTTEXT.TXT/JIV7INST.BIN"
+inst8jiv: incbin "INSTTEXT.TXT/JIV8INST.BIN"
               even
-              endpart
+              ; endpart
 
-              >PART 'music level list'
+              ; >PART 'music level list'
 muslevels:    dc.w 5                    ;1
               dc.w 7                    ;2
               dc.w 12                   ;3
@@ -12672,9 +12672,9 @@ muslevels:    dc.w 5                    ;1
               dc.w 10
               dc.w 10
 
-              endpart
+              ; endpart
 
-              >PART 'Filmpjes commentaar'
+              ; >PART 'Filmpjes commentaar'
 ;mpjump:       dc.l crapman              ;0      ;
 ;              dc.l object               ;4      ; vast object not masked
 ;              dc.l objecttimed          ;8      ; object tijdje actief
@@ -12706,27 +12706,27 @@ muslevels:    dc.w 5                    ;1
 * objectored           ->
 * objectanim2          -> 3.
 
-mv_s          equ %00000000000000000000000000000000
-mv_u          equ %00000000000000000000000000000001
-mv_d          equ %00000000000000000000000000000010
-mv_l          equ %00000000000000000000000000000100
-mv_r          equ %00000000000000000000000000001000
-mv_d_l        equ %00000000000000000000000000000000
-mv_d_r        equ %00000000000000000000000000010000
-mv_d_u        equ %00000000000000000000000000100000
-mv_d_d        equ %00000000000000000000000000110000
-mv_m_0        equ %00000000000000000000000000000000
-mv_m_1        equ %00000000000000000000000001000000
-mv_m_2        equ %00000000000000000000000010000000
-mv_m_3        equ %00000000000000000000000011000000
-mv_s1         equ %00000000000000000000000000000000
-mv_s2         equ %00000000000000000000000100000000
-mv_s3         equ %00000000000000000000001000000000
-mv_s4         equ %00000000000000000000001100000000
-mv_rot        equ %00000000000000000000010000000000
-mv_rotdir     equ %00000000000000000000100000000000
-mv_neat       equ %00000000000000000000000000000000
-mv_deat       equ %00000000000000000001000000000000
+mv_s equ %00000000000000000000000000000000
+mv_u equ %00000000000000000000000000000001
+mv_d equ %00000000000000000000000000000010
+mv_l equ %00000000000000000000000000000100
+mv_r equ %00000000000000000000000000001000
+mv_d_l equ %00000000000000000000000000000000
+mv_d_r equ %00000000000000000000000000010000
+mv_d_u equ %00000000000000000000000000100000
+mv_d_d equ %00000000000000000000000000110000
+mv_m_0 equ %00000000000000000000000000000000
+mv_m_1 equ %00000000000000000000000001000000
+mv_m_2 equ %00000000000000000000000010000000
+mv_m_3 equ %00000000000000000000000011000000
+mv_s1 equ %00000000000000000000000000000000
+mv_s2 equ %00000000000000000000000100000000
+mv_s3 equ %00000000000000000000001000000000
+mv_s4 equ %00000000000000000000001100000000
+mv_rot equ %00000000000000000000010000000000
+mv_rotdir equ %00000000000000000000100000000000
+mv_neat equ %00000000000000000000000000000000
+mv_deat equ %00000000000000000001000000000000
 
 ; 0 - up, 1 - down, 2 - left, 3- right
 ; 4,5 - dir
@@ -12737,16 +12737,16 @@ mv_deat       equ %00000000000000000001000000000000
 ; 12 - vreten aan
 ; 13 - vreet richting
 
-              endpart
+              ; endpart
 
-              path 'D:\CRAPMAN\MOVIES\'
+              ; PATH /Users/thomas/Projects/Atari/Megademo/Crapman.ssd/MOVIES
 
-              >PART 'Eerste filmpje  (Ned)'
+              ; >PART 'Eerste filmpje  (Ned)'
 
-glas1_x       equ 6
-glas2_x       equ 7
-glas1_y       equ 94
-glas2_y       equ 94
+glas1_x equ 6
+glas2_x equ 7
+glas1_y equ 94
+glas2_y equ 94
 
 movie1init:     move.w  #355,movietimer
 
@@ -12857,14 +12857,14 @@ tit1eng:      dc.b 25,10,27,29,34,29,18,22,14
 *                  PAAAAAAARTYYYYY
 tit1jiv:      dc.b 25,10,10,10,10,10,10,10,27,29,34,34,34,34,34
 
-text1eng:     ibytes 'ENG1TEXT.BIN'
-text1dui:     ibytes 'GER1TEXT.BIN'
-text1fra:     ibytes 'FRA1TEXT.BIN'
-text1jiv:     ibytes 'JIV1TEXT.BIN'
-text1ned:     ibytes 'NED1TEXT.BIN'
+text1eng: incbin "MOVIES/ENG1TEXT.BIN"
+text1dui: incbin "MOVIES/GER1TEXT.BIN"
+text1fra: incbin "MOVIES/FRA1TEXT.BIN"
+text1jiv: incbin "MOVIES/JIV1TEXT.BIN"
+text1ned: incbin "MOVIES/NED1TEXT.BIN"
               even
 
-act1dat:      ibytes 'ACT1.ATM'
+act1dat: incbin "MOVIES/ACT1.ATM"
               even
 
 movie1data0:  dc.w m+%0001000000011000,53 ; loop
@@ -12878,7 +12878,7 @@ movie1data0:  dc.w m+%0001000000011000,53 ; loop
 
 *** track1.trk
 
-o             equ 7
+o equ 7
 
               dc.w 145+16,84+o
               dc.w 146+16,85+o
@@ -12994,10 +12994,10 @@ o             equ 7
 ***
               dc.w m+%0000000001110000,1000
 
-              endpart
-              >PART 'Tweede filmpje  (Bel)'
-piss          equ 0
-act2_pic      equ piss+1*8*40*4
+              ; endpart
+              ; >PART 'Tweede filmpje  (Bel)'
+piss equ 0
+act2_pic equ piss+1*8*40*4
 
 movie2init:
                 move.w  #360+32*2,movietimer
@@ -13118,21 +13118,21 @@ tit2eng:      dc.b 28,24,22,14,32,17,14,27,14,-1,18,23,-1,11,14,21,16,18,30,22
 *                  DOWNTOWN BELGIUM
 tit2jiv:      dc.b 13,24,32,23,29,24,32,23,-1,11,14,21,16,18,30,22
 
-text2fra:     ibytes 'FRA2TEXT.BIN'
-text2ger:     ibytes 'GER2TEXT.BIN'
-text2eng:     ibytes 'ENG2TEXT.BIN'
-text2jiv:     ibytes 'JIV2TEXT.BIN'
-text2ned:     ibytes 'NED2TEXT.BIN'
+text2fra: incbin "MOVIES/FRA2TEXT.BIN"
+text2ger: incbin "MOVIES/GER2TEXT.BIN"
+text2eng: incbin "MOVIES/ENG2TEXT.BIN"
+text2jiv: incbin "MOVIES/JIV2TEXT.BIN"
+text2ned: incbin "MOVIES/NED2TEXT.BIN"
               even
 
-act2dat:      ibytes 'ACT2.ATM'
+act2dat: incbin "MOVIES/ACT2.ATM"
 
-              endpart
-              >PART 'Derde filmpje   (Fra)'
+              ; endpart
+              ; >PART 'Derde filmpje   (Fra)'
 
-vraagteken    equ 0
-anim_female   equ vraagteken+29*16
-act3_pic      equ anim_female+16*23*16
+vraagteken equ 0
+anim_female equ vraagteken+29*16
+act3_pic equ anim_female+16*23*16
 
 movie3init:     move.w  #367,movietimer
 
@@ -13210,7 +13210,7 @@ act3titletaal:dc.l tit3ned
 
 act3text:     dc.l text3ned,text3eng,text3fra,text3ger,text3jiv
 
-act3dat:      ibytes 'ACT3.ATM'
+act3dat: incbin "MOVIES/ACT3.ATM"
 
 *                  3E ACTE
 act3ned:      dc.b 3,14,-1,10,12,29,14
@@ -13234,11 +13234,11 @@ tit3eng:      dc.b 18,23,-1,15,27,10,23,12,14
 *                  FROG COUNTRY
 tit3jiv:      dc.b 15,27,24,16,-1,12,24,30,23,29,27,34
 
-text3eng:     ibytes 'ENG3TEXT.BIN'
-text3ger:     ibytes 'GER3TEXT.BIN'
-text3fra:     ibytes 'FRA3TEXT.BIN'
-text3jiv:     ibytes 'JIV3TEXT.BIN'
-text3ned:     ibytes 'NED3TEXT.BIN'
+text3eng: incbin "MOVIES/ENG3TEXT.BIN"
+text3ger: incbin "MOVIES/GER3TEXT.BIN"
+text3fra: incbin "MOVIES/FRA3TEXT.BIN"
+text3jiv: incbin "MOVIES/JIV3TEXT.BIN"
+text3ned: incbin "MOVIES/NED3TEXT.BIN"
               even
 
 movie3data0:  dc.w m|mv_r|mv_d_r|mv_m_0|mv_s1|mv_deat,60
@@ -13256,16 +13256,16 @@ movie3data0:  dc.w m|mv_r|mv_d_r|mv_m_0|mv_s1|mv_deat,60
 
               dc.w m|mv_s|mv_d_l|mv_m_0|mv_s1|mv_neat,2000
 
-              endpart
-              >PART 'Vierde filmpje  (Spa)'
+              ; endpart
+              ; >PART 'Vierde filmpje  (Spa)'
 
-feet          equ 0
-act4_crap     equ feet+3*8*7*2
-honker        equ act4_crap+1*8*15*4
-act4_pic      equ honker+2*8*16*3
+feet equ 0
+act4_crap equ feet+3*8*7*2
+honker equ act4_crap+1*8*15*4
+act4_pic equ honker+2*8*16*3
 
-honk_delay    equ 5
-start_speed   equ 32+honk_delay*3+1
+honk_delay equ 5
+start_speed equ 32+honk_delay*3+1
 
 movie4init:     move.w  #200,movietimer
 
@@ -13401,7 +13401,7 @@ movie4data0:  dc.w m+mv_l|mv_d_l|mv_m_3|mv_s2|mv_deat,32
 
 act4text:     dc.l text4ned,text4eng,text4fra,text4ger,text4jiv
 
-act4dat:      ibytes 'ACT4.ATM'
+act4dat: incbin "MOVIES/ACT4.ATM"
 
 *                  4E ACTE
 act4ned:      dc.b 4,14,-1,10,12,29,14
@@ -13425,20 +13425,20 @@ tit4eng:      dc.b 10,-1,32,14,29,-1,14,33,25,14,27,18,14,23,12,14
 *                  NO BULL
 tit4jiv:      dc.b 23,24,-1,11,30,21,21
 
-text4eng:     ibytes 'ENG4TEXT.BIN'
-text4ger:     ibytes 'GER4TEXT.BIN'
-text4fra:     ibytes 'FRA4TEXT.BIN'
-text4jiv:     ibytes 'JIV4TEXT.BIN'
-text4ned:     ibytes 'NED4TEXT.BIN'
+text4eng: incbin "MOVIES/ENG4TEXT.BIN"
+text4ger: incbin "MOVIES/GER4TEXT.BIN"
+text4fra: incbin "MOVIES/FRA4TEXT.BIN"
+text4jiv: incbin "MOVIES/JIV4TEXT.BIN"
+text4ned: incbin "MOVIES/NED4TEXT.BIN"
               even
 
-              endpart
-              >PART 'Vijfde filmpje  (Ita)'
+              ; endpart
+              ; >PART 'Vijfde filmpje  (Ita)'
 
-anim_oogjes   equ 0
-bootje        equ anim_oogjes+7*7*8
-water         equ bootje+43*9*8
-act5_pic      equ water+6*8*15
+anim_oogjes equ 0
+bootje equ anim_oogjes+7*7*8
+water equ bootje+43*9*8
+act5_pic equ water+6*8*15
 
 movie5init:     move.w  #250,movietimer
 
@@ -13518,7 +13518,7 @@ act5titletaal:dc.l tit5ned
 
 act5text:     dc.l text5ned,text5eng,text5fra,text5ger,text5jiv
 
-act5dat:      ibytes 'ACT5.ATM'
+act5dat: incbin "MOVIES/ACT5.ATM"
 
 *                  5E ACTE
 act5ned:      dc.b 5,14,-1,10,12,29,14
@@ -13542,11 +13542,11 @@ tit5eng:      dc.b 29,17,14,-1,31,14,23,14,29,18,10,23,-1,14,15,15,14,12,29
 *                  IT'S WETSUIT TIME
 tit5jiv:      dc.b 18,29,39,28,-1,32,14,29,28,30,18,29,-1,29,18,22,14
 
-text5eng:     ibytes 'ENG5TEXT.BIN'
-text5ger:     ibytes 'GER5TEXT.BIN'
-text5fra:     ibytes 'FRA5TEXT.BIN'
-text5jiv:     ibytes 'JIV5TEXT.BIN'
-text5ned:     ibytes 'NED5TEXT.BIN'
+text5eng: incbin "MOVIES/ENG5TEXT.BIN"
+text5ger: incbin "MOVIES/GER5TEXT.BIN"
+text5fra: incbin "MOVIES/FRA5TEXT.BIN"
+text5jiv: incbin "MOVIES/JIV5TEXT.BIN"
+text5ned: incbin "MOVIES/NED5TEXT.BIN"
               even
 
 movie5data:   dc.w m+%0001000000011000,30 ;loop
@@ -13555,7 +13555,7 @@ movie5data:   dc.w m+%0001000000011000,30 ;loop
 
 *** Track5.trk
 
-u             equ 11
+u equ 11
 
               dc.w 70,104+u
               dc.w 72,101+u
@@ -13701,16 +13701,16 @@ u             equ 11
               dc.w m+%0000000010101000,1
               dc.w m+%0000000010100000,2000
 
-              endpart
-              >PART 'Zesde filmpje   (Oos)'
+              ; endpart
+              ; >PART 'Zesde filmpje   (Oos)'
 
-boom_gr       equ 0
-bord_gr       equ boom_gr+4*42*10
-ski1_gr       equ bord_gr+3*30*10
-ski2_gr       equ ski1_gr+3*21*10
-ski1_gr2      equ ski2_gr+3*21*10
-ski2_gr2      equ ski1_gr2+3*21*10
-act6_pic      equ ski2_gr2+3*21*10
+boom_gr equ 0
+bord_gr equ boom_gr+4*42*10
+ski1_gr equ bord_gr+3*30*10
+ski2_gr equ ski1_gr+3*21*10
+ski1_gr2 equ ski2_gr+3*21*10
+ski2_gr2 equ ski1_gr2+3*21*10
+act6_pic equ ski2_gr2+3*21*10
 
 movie6init:     move.w  #297,movietimer
 
@@ -13807,49 +13807,49 @@ boom_pos:     dc.w 10*16,2000
 bord_pos:     dc.w 4*16,2000
 
 track6a:      dc.w 400,50               ;x,delay
-pos           set 301
+pos set 301
               rept 66
-pos           set pos-5
+pos set pos-5
               dc.w pos,1
               endr
               dc.w pos,2000
               dc.w -1
 
 track6b:      dc.w 400,66
-pos           set 301
+pos set 301
               rept 66
-pos           set pos-5
+pos set pos-5
               dc.w pos,1
               endr
               dc.w pos,2000
 
 track6a1:     dc.w 400,120
-pos           set -32*2
+pos set -32*2
               rept 66+64/5
-pos           set pos+5
+pos set pos+5
               dc.w pos,1
               endr
               dc.w pos,2000
 
 track6b1:     dc.w 400,130
-pos           set -32*2
+pos set -32*2
               rept 30
-pos           set pos+4
+pos set pos+4
               dc.w pos,1
               endr
 
               rept 30
-pos           set pos+3
+pos set pos+3
               dc.w pos,1
               endr
 
               rept 25
-pos           set pos+2
+pos set pos+2
               dc.w pos,1
               endr
 
               rept 20
-pos           set pos+1
+pos set pos+1
               dc.w pos,1
               endr
 
@@ -13879,7 +13879,7 @@ act6titletaal:dc.l tit6ned
 
 act6text:     dc.l text6ned,text6eng,text6fra,text6ger,text6jiv
 
-act6dat:      ibytes 'ACT6.ATM'
+act6dat: incbin "MOVIES/ACT6.ATM"
 
 *                  6E ACTE
 act6ned:      dc.b 6,14,-1,10,12,29,14
@@ -13903,20 +13903,20 @@ tit6eng:      dc.b 10,-1,28,25,24,27,29,18,23,16,-1,16,30,34
 *                  GO WITH THE SNOW
 tit6jiv:      dc.b 16,24,-1,32,18,29,17,-1,29,17,14,-1,28,23,24,32
 
-text6eng:     ibytes 'ENG6TEXT.BIN'
-text6ger:     ibytes 'GER6TEXT.BIN'
-text6fra:     ibytes 'FRA6TEXT.BIN'
-text6jiv:     ibytes 'JIV6TEXT.BIN'
-text6ned:     ibytes 'NED6TEXT.BIN'
+text6eng: incbin "MOVIES/ENG6TEXT.BIN"
+text6ger: incbin "MOVIES/GER6TEXT.BIN"
+text6fra: incbin "MOVIES/FRA6TEXT.BIN"
+text6jiv: incbin "MOVIES/JIV6TEXT.BIN"
+text6ned: incbin "MOVIES/NED6TEXT.BIN"
               even
 
-              endpart
-              >PART 'Zevende filmpje (Dui)'
+              ; endpart
+              ; >PART 'Zevende filmpje (Dui)'
 
-oog_start     equ 0
-fles1_start   equ oog_start+20*10*6*2
-fles2_start   equ fles1_start+16*9*3
-act7_pic      equ fles2_start+16*9*3
+oog_start equ 0
+fles1_start equ oog_start+20*10*6*2
+fles2_start equ fles1_start+16*9*3
+act7_pic equ fles2_start+16*9*3
 
 movie7init:     move.w  #305,movietimer
 
@@ -14012,7 +14012,7 @@ act7titletaal:dc.l tit7ned
               dc.w 4
 
 act7text:     dc.l text7ned,text7eng,text7fra,text7dui,text7jiv
-act7dat:      ibytes 'ACT7.ATM'
+act7dat: incbin "MOVIES/ACT7.ATM"
 
 movie7data:   dc.w m+%0001000000000100,91 ;loop
               dc.w m+%0000000010000000,10 ;wacht
@@ -14053,23 +14053,23 @@ tit7eng:      dc.b 10,-1,11,18,16,-1,28,30,27,25,27,18,28,14
 *                  HEAVY
 tit7jiv:      dc.b 17,14,10,31,34
 
-text7eng:     ibytes 'ENG7TEXT.BIN'
-text7dui:     ibytes 'GER7TEXT.BIN'
-text7fra:     ibytes 'FRA7TEXT.BIN'
-text7jiv:     ibytes 'JIV7TEXT.BIN'
-text7ned:     ibytes 'NED7TEXT.BIN'
+text7eng: incbin "MOVIES/ENG7TEXT.BIN"
+text7dui: incbin "MOVIES/GER7TEXT.BIN"
+text7fra: incbin "MOVIES/FRA7TEXT.BIN"
+text7jiv: incbin "MOVIES/JIV7TEXT.BIN"
+text7ned: incbin "MOVIES/NED7TEXT.BIN"
               even
 
-              endpart
-              >PART 'Achste filmpje  (Zwe)'
+              ; endpart
+              ; >PART 'Achste filmpje  (Zwe)'
 
-cabin_piece   equ 0
-fountain      equ cabin_piece+8*16
-smoke         equ fountain+8*6*5
-redhot        equ smoke+8*23*5
-act8_pic      equ redhot+8*15*4
+cabin_piece equ 0
+fountain equ cabin_piece+8*16
+smoke equ fountain+8*6*5
+redhot equ smoke+8*23*5
+act8_pic equ redhot+8*15*4
 
-start_redhot  equ 170
+start_redhot equ 170
 
 movie8init:     move.w  #275,movietimer
 
@@ -14208,7 +14208,7 @@ movie8data:   dc.w 320-32,124
               dc.w m|mv_deat|mv_l|mv_d_l|mv_m_0|mv_s2,104
               dc.w m,2000
 
-act8dat:      ibytes 'ACT8.ATM'
+act8dat: incbin "MOVIES/ACT8.ATM"
 
 *                  8E ACTE
 act8ned:      dc.b 8,14,-1,10,12,29,14
@@ -14232,26 +14232,26 @@ tit8eng:      dc.b 17,24,29,-1,28,29,30,15,15
 *                  TOO HOT TO HANDLE
 tit8jiv:      dc.b 29,24,24,-1,17,24,29,-1,29,24,-1,17,10,23,13,21,14
 
-text8eng:     ibytes 'ENG8TEXT.BIN'
-text8ger:     ibytes 'GER8TEXT.BIN'
-text8fra:     ibytes 'FRA8TEXT.BIN'
-text8jiv:     ibytes 'JIV8TEXT.BIN'
-text8ned:     ibytes 'NED8TEXT.BIN'
+text8eng: incbin "MOVIES/ENG8TEXT.BIN"
+text8ger: incbin "MOVIES/GER8TEXT.BIN"
+text8fra: incbin "MOVIES/FRA8TEXT.BIN"
+text8jiv: incbin "MOVIES/JIV8TEXT.BIN"
+text8ned: incbin "MOVIES/NED8TEXT.BIN"
               even
 
-              endpart
-              >PART 'Negende filmpje (Tha)'
+              ; endpart
+              ; >PART 'Negende filmpje (Tha)'
 
-boomstam      equ 0
-crap_smile    equ boomstam+1*8*11
-thaipop_anim  equ crap_smile+1*8*15*9
-thaipop_walk  equ thaipop_anim+2*8*22*3
-boat          equ thaipop_walk+3*10*22
-fisherman     equ boat+2*10*11
-huisje        equ fisherman+2*8*26*2
-act9_pic      equ huisje+5*8*22
+boomstam equ 0
+crap_smile equ boomstam+1*8*11
+thaipop_anim equ crap_smile+1*8*15*9
+thaipop_walk equ thaipop_anim+2*8*22*3
+boat equ thaipop_walk+3*10*22
+fisherman equ boat+2*10*11
+huisje equ fisherman+2*8*26*2
+act9_pic equ huisje+5*8*22
 
-pop_knipper1  equ 30
+pop_knipper1 equ 30
 
 movie9init:     move.w  #500,movietimer
 
@@ -14395,20 +14395,20 @@ smile_track2:
 
 * Boat track
 track9a:
-.offset       set 0
+.offset set 0
               rept 320
               dc.w .offset,5
-.offset       set .offset+1
+.offset set .offset+1
               endr
               dc.w .offset,2000
 
 * Walking Pop
 track9b:
-.offset       set 7*16
+.offset set 7*16
               dc.w 320,pop_knipper1*2+5*5*2+3
               rept 24
               dc.w .offset,1
-.offset       set .offset-1
+.offset set .offset-1
               endr
               dc.w .offset,2000
 
@@ -14470,7 +14470,7 @@ act9titletaal:dc.l tit9ned
 
 act9text:     dc.l text9ned,text9eng,text9fra,text9ger,text9jiv
 
-act9dat:      ibytes 'ACT9.ATM'
+act9dat: incbin "MOVIES/ACT9.ATM"
 
 *                  9E ACTE
 act9ned:      dc.b 9,14,-1,10,12,29,14
@@ -14494,17 +14494,17 @@ tit9dui:      dc.b 29,17,10,18,21,10,23,13
 *                 LET'S GO THAI
 tit9jiv:      dc.b 21,14,29,39,28,-1,16,24,-1,29,17,10,18
 
-text9fra:     ibytes 'FRA9TEXT.BIN'
-text9ger:     ibytes 'GER9TEXT.BIN'
-text9jiv:     ibytes 'JIV9TEXT.BIN'
-text9ned:     ibytes 'NED9TEXT.BIN'
-text9eng:     ibytes 'ENG9TEXT.BIN'
+text9fra: incbin "MOVIES/FRA9TEXT.BIN"
+text9ger: incbin "MOVIES/GER9TEXT.BIN"
+text9jiv: incbin "MOVIES/JIV9TEXT.BIN"
+text9ned: incbin "MOVIES/NED9TEXT.BIN"
+text9eng: incbin "MOVIES/ENG9TEXT.BIN"
               even
-              endpart
-              >PART 'Tiende filmpje  (Hol)'
+              ; endpart
+              ; >PART 'Tiende filmpje  (Hol)'
 
-hartje        equ 0
-act10_pic     equ hartje+16*20
+hartje equ 0
+act10_pic equ hartje+16*20
 
 movie10init:    clr.w   player1lives
                 clr.w   player2lives
@@ -14585,7 +14585,7 @@ act10titletaal:dc.l tit10ned
 
 act10text:    dc.l text10ned,text10eng,text10fra,text10ger,text10jiv
 
-act10dat:     ibytes 'ACT10.ATM'
+act10dat: incbin "MOVIES/ACT10.ATM"
 
 *                  10E ACTE
 act10ned:     dc.b 1,0,14,-1,10,12,29,14
@@ -14610,19 +14610,19 @@ tit10eng:     dc.b 11,10,12,20,-1,29,24,-1,17,24,21,21,10,23,13
 tit10jiv:     dc.b 11,10,12,20,-1,29,24,-1,11,10,28,18,12,28
 
 
-text10eng:    ibytes 'ENGATEXT.BIN'
-text10ger:    ibytes 'GERATEXT.BIN'
-text10fra:    ibytes 'FRAATEXT.BIN'
-text10jiv:    ibytes 'JIVATEXT.BIN'
-text10ned:    ibytes 'NEDATEXT.BIN'
+text10eng: incbin "MOVIES/ENGATEXT.BIN"
+text10ger: incbin "MOVIES/GERATEXT.BIN"
+text10fra: incbin "MOVIES/FRAATEXT.BIN"
+text10jiv: incbin "MOVIES/JIVATEXT.BIN"
+text10ned: incbin "MOVIES/NEDATEXT.BIN"
               even
 
-              endpart
+              ; endpart
 
-              path 'D:\CRAPMAN\LEVELS\'
+              ; PATH /Users/thomas/Projects/Atari/Megademo/Crapman.ssd/LEVELS
 
 * Tjeerd(16): OK
-              >PART 'Layout 0'          ; OK
+              ; >PART 'Layout 0'
 layout0:      dc.w 25
               dc.w 116,140,0
               dc.w 180,140,1
@@ -14639,10 +14639,10 @@ layout0:      dc.w 25
               dc.w 303/5*3
               dc.w 303/5*2
               dc.w 303/5*1
-              ibytes 'LAYOUT0.BIN'
+              incbin "LEVELS/LAYOUT0.BIN"
               even
-              endpart
-              >PART 'Layout 1'          ; OK
+              ; endpart
+              ; >PART 'Layout 1'
 layout1:      dc.w 48
               dc.w 4,4,0
               dc.w 292,364,1
@@ -14659,10 +14659,10 @@ layout1:      dc.w 48
               dc.w 959/5*3
               dc.w 959/5*2
               dc.w 959/5*1
-              ibytes 'LAYOUT1.BIN'
+              incbin "LEVELS/LAYOUT1.BIN"
               even
-              endpart
-              >PART 'Layout 2'          ; OK
+              ; endpart
+              ; >PART 'Layout 2'
 layout2:      dc.w 50
               dc.w 60,364,0
               dc.w 236,364,1
@@ -14679,10 +14679,10 @@ layout2:      dc.w 50
               dc.w 693/5*3
               dc.w 693/5*2
               dc.w 693/5
-              ibytes 'LAYOUT2.BIN'
+              incbin "LEVELS/LAYOUT2.BIN"
               even
-              endpart
-              >PART 'Layout 3'          ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout 3'
 layout3:      dc.w 25
               dc.w 4,100,0
               dc.w 292,100,1
@@ -14707,10 +14707,10 @@ layout3:      dc.w 25
               dc.w 365/5*3
               dc.w 365/5*2
               dc.w 365/5
-              ibytes 'LAYOUT3.BIN'
+              incbin "LEVELS/LAYOUT3.BIN"
               even
-              endpart
-              >PART 'Layout 4'          ; OK
+              ; endpart
+              ; >PART 'Layout 4'
 layout4:      dc.w 31
               dc.w 36,84,0
               dc.w 260,84,1
@@ -14727,10 +14727,10 @@ layout4:      dc.w 31
               dc.w 429/5*3
               dc.w 429/5*2
               dc.w 429/5
-              ibytes 'LAYOUT4.BIN'
+              incbin "LEVELS/LAYOUT4.BIN"
               even
-              endpart
-              >PART 'Layout 5'          ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout 5'
 layout5:      dc.w 25
               dc.w 60,92,0
               dc.w 236,92,1
@@ -14756,10 +14756,10 @@ layout5:      dc.w 25
               dc.w 344/5*3
               dc.w 344/5*2
               dc.w 344/5
-              ibytes 'LAYOUT5.BIN'
+              incbin "LEVELS/LAYOUT5.BIN"
               even
-              endpart
-              >PART 'Layout 6'          ; OK
+              ; endpart
+              ; >PART 'Layout 6'
 layout6:      dc.w 50
               dc.w 4,44,0
               dc.w 292,340,1
@@ -14776,10 +14776,10 @@ layout6:      dc.w 50
               dc.w 954/5*3
               dc.w 954/5*2
               dc.w 954/5
-              ibytes 'LAYOUT6.BIN'
+              incbin "LEVELS/LAYOUT6.BIN"
               even
-              endpart
-              >PART 'Layout 7'          ; OK
+              ; endpart
+              ; >PART 'Layout 7'
 layout7:      dc.w 46
               dc.w 108,300,0
               dc.w 188,300,1
@@ -14796,10 +14796,10 @@ layout7:      dc.w 46
               dc.w 621/5*3
               dc.w 621/5*2
               dc.w 621/5
-              ibytes 'LAYOUT7.BIN'
+              incbin "LEVELS/LAYOUT7.BIN"
               even
-              endpart
-              >PART 'Layout 8'          ; OK
+              ; endpart
+              ; >PART 'Layout 8'
 layout8:      dc.w 50
               dc.w 4,124,0
               dc.w 292,124,1
@@ -14816,10 +14816,10 @@ layout8:      dc.w 50
               dc.w 724/5*3
               dc.w 724/5*2
               dc.w 724/5
-              ibytes 'LAYOUT8.BIN'
+              incbin "LEVELS/LAYOUT8.BIN"
               even
-              endpart
-              >PART 'Layout 9'          ; OK
+              ; endpart
+              ; >PART 'Layout 9'
 layout9:      dc.w 25
               dc.w 4,4,0
               dc.w 292,180,1
@@ -14836,10 +14836,10 @@ layout9:      dc.w 25
               dc.w 368/5*3
               dc.w 368/5*2
               dc.w 368/5
-              ibytes 'LAYOUT9.BIN'
+              incbin "LEVELS/LAYOUT9.BIN"
               even
-              endpart
-              >PART 'Layout 10'         ; OK
+              ; endpart
+              ; >PART 'Layout 10'
 layout10:     dc.w 49
               dc.w 4,188,0
               dc.w 292,188,1
@@ -14856,10 +14856,10 @@ layout10:     dc.w 49
               dc.w 848/5*3
               dc.w 848/5*2
               dc.w 848/5
-              ibytes 'LAYOUT10.BIN'
+              incbin "LEVELS/LAYOUT10.BIN"
               even
-              endpart
-              >PART 'Layout 11'         ; OK
+              ; endpart
+              ; >PART 'Layout 11'
 layout11:     dc.w 25
               dc.w 4,92,0
               dc.w 292,92,1
@@ -14877,10 +14877,10 @@ layout11:     dc.w 25
               dc.w 340/5*3
               dc.w 340/5*2
               dc.w 340/5
-              ibytes 'LAYOUT11.BIN'
+              incbin "LEVELS/LAYOUT11.BIN"
               even
-              endpart
-              >PART 'Layout 12'         ; OK
+              ; endpart
+              ; >PART 'Layout 12'
 layout12:     dc.w 25
               dc.w 4,124,0
               dc.w 292,124,1
@@ -14897,10 +14897,10 @@ layout12:     dc.w 25
               dc.w 457/5*3
               dc.w 457/5*2
               dc.w 457/5
-              ibytes 'LAYOUT12.BIN'
+              incbin "LEVELS/LAYOUT12.BIN"
               even
-              endpart
-              >PART 'Layout 13'         ; OK
+              ; endpart
+              ; >PART 'Layout 13'
 layout13:     dc.w 25
               dc.w 108,156,0
               dc.w 188,156,1
@@ -14917,10 +14917,10 @@ layout13:     dc.w 25
               dc.w 422/5*3
               dc.w 422/5*2
               dc.w 422/5
-              ibytes 'LAYOUT13.BIN'
+              incbin "LEVELS/LAYOUT13.BIN"
               even
-              endpart
-              >PART 'Layout 14'         ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout 14'
 layout14:     dc.w 36
               dc.w 100,148,0
               dc.w 196,124,1
@@ -14945,10 +14945,10 @@ layout14:     dc.w 36
               dc.w 466/5*3
               dc.w 466/5*2
               dc.w 466/5
-              ibytes 'LAYOUT14.BIN'
+              incbin "LEVELS/LAYOUT14.BIN"
               even
-              endpart
-              >PART 'Layout 15'         ; OK
+              ; endpart
+              ; >PART 'Layout 15'
 layout15:     dc.w 25
               dc.w 4,124,0
               dc.w 292,124,1
@@ -14965,12 +14965,12 @@ layout15:     dc.w 25
               dc.w 413/5*3
               dc.w 413/5*2
               dc.w 413/5
-              ibytes 'LAYOUT15.BIN'
+              incbin "LEVELS/LAYOUT15.BIN"
               even
-              endpart
+              ; endpart
 
 * Arnoud(7): OK
-              >PART 'Layout a0'         ; OK
+              ; >PART 'Layout a0'
 layouta0:     dc.w 25
               dc.w 4,28,0
               dc.w 292,28,1
@@ -14987,10 +14987,10 @@ layouta0:     dc.w 25
               dc.w 400/5*3
               dc.w 400/5*2
               dc.w 400/5
-              ibytes 'LAYOUTA0.BIN'
+              incbin "LEVELS/LAYOUTA0.BIN"
               even
-              endpart
-              >PART 'Layout a1'         ; OK
+              ; endpart
+              ; >PART 'Layout a1'
 layouta1:     dc.w 25
               dc.w 4,180,0
               dc.w 292,180,1
@@ -15007,10 +15007,10 @@ layouta1:     dc.w 25
               dc.w 390/5*3
               dc.w 390/5*2
               dc.w 390/5
-              ibytes 'LAYOUTA1.BIN'
+              incbin "LEVELS/LAYOUTA1.BIN"
               even
-              endpart
-              >PART 'Layout a2'         ; OK
+              ; endpart
+              ; >PART 'Layout a2'
 layouta2:     dc.w 25
               dc.w 180,180,0
               dc.w 212,180,1
@@ -15027,10 +15027,10 @@ layouta2:     dc.w 25
               dc.w 423/5*3
               dc.w 423/5*2
               dc.w 423/5
-              ibytes 'LAYOUTA2.BIN'
+              incbin "LEVELS/LAYOUTA2.BIN"
               even
-              endpart
-              >PART 'Layout a3'         ; OK
+              ; endpart
+              ; >PART 'Layout a3'
 layouta3:     dc.w 25
               dc.w 156,4,0
               dc.w 148,180,1
@@ -15047,10 +15047,10 @@ layouta3:     dc.w 25
               dc.w 414/5*3
               dc.w 414/5*2
               dc.w 414/5
-              ibytes 'LAYOUTA3.BIN'
+              incbin "LEVELS/LAYOUTA3.BIN"
               even
-              endpart
-              >PART 'Layout a4'         ; OK
+              ; endpart
+              ; >PART 'Layout a4'
 layouta4:     dc.w 36
               dc.w 4,84,0
               dc.w 292,268,1
@@ -15067,10 +15067,10 @@ layouta4:     dc.w 36
               dc.w 598/5*3
               dc.w 598/5*2
               dc.w 598/5
-              ibytes 'LAYOUTA4.BIN'
+              incbin "LEVELS/LAYOUTA4.BIN"
               even
-              endpart
-              >PART 'Layout a5'         ; OK
+              ; endpart
+              ; >PART 'Layout a5'
 layouta5:     dc.w 50
               dc.w 140,4,0
               dc.w 140,380,1
@@ -15087,10 +15087,10 @@ layouta5:     dc.w 50
               dc.w 638/5*3
               dc.w 638/5*2
               dc.w 638/5
-              ibytes 'LAYOUTA5.BIN'
+              incbin "LEVELS/LAYOUTA5.BIN"
               even
-              endpart
-              >PART 'Layout a6'         ; OK
+              ; endpart
+              ; >PART 'Layout a6'
 layouta6:     dc.w 28
               dc.w 4,180,0
               dc.w 292,180,1
@@ -15107,12 +15107,12 @@ layouta6:     dc.w 28
               dc.w 465/5*3
               dc.w 465/5*2
               dc.w 465/5
-              ibytes 'LAYOUTA6.BIN'
+              incbin "LEVELS/LAYOUTA6.BIN"
               even
-              endpart
+              ; endpart
 
 * Martin(10): OK
-              >PART 'Layout j1'         ; Adjusted houses: OK
+              ; >PART 'Layout j1'
 layoutj1:     dc.w 50
               dc.w 292,4,0
               dc.w 4,4,1
@@ -15137,10 +15137,10 @@ layoutj1:     dc.w 50
               dc.w 608/5*3
               dc.w 608/5*2
               dc.w 608/5
-              ibytes 'LAYOUTJ1.BIN'
+              incbin "LEVELS/LAYOUTJ1.BIN"
               even
-              endpart
-              >PART 'Layout j2'         ; OK
+              ; endpart
+              ; >PART 'Layout j2'
 layoutj2:     dc.w 25
               dc.w 164,28,0
               dc.w 132,28,1
@@ -15157,10 +15157,10 @@ layoutj2:     dc.w 25
               dc.w 682
               dc.w 682
               dc.w 682
-              ibytes 'LAYOUTJ2.BIN'
+              incbin "LEVELS/LAYOUTJ2.BIN"
               even
-              endpart
-              >PART 'Layout j3'         ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout j3'
 layoutj3:     dc.w 28
               dc.w 292,132,0
               dc.w 4,148,1
@@ -15185,10 +15185,10 @@ layoutj3:     dc.w 28
               dc.w 446/5*3
               dc.w 446/5*2
               dc.w 446/5
-              ibytes 'LAYOUTJ3.BIN'
+              incbin "LEVELS/LAYOUTJ3.BIN"
               even
-              endpart
-              >PART 'Layout j4'         ; Adjusted points: OK, secret passage?
+              ; endpart
+              ; >PART 'Layout j4'
 layoutj4:     dc.w 26
               dc.w 4,4,0
               dc.w 204,132,1
@@ -15205,10 +15205,10 @@ layoutj4:     dc.w 26
               dc.w 144/5*3
               dc.w 144/5*2
               dc.w 144/5
-              ibytes 'LAYOUTJ4.BIN'
+              incbin "LEVELS/LAYOUTJ4.BIN"
               even
-              endpart
-              >PART 'Layout j5'         ; OK
+              ; endpart
+              ; >PART 'Layout j5'
 layoutj5:     dc.w 50
               dc.w 116,156,0
               dc.w 172,156,1
@@ -15225,10 +15225,10 @@ layoutj5:     dc.w 50
               dc.w 753/5*3
               dc.w 753/5*2
               dc.w 753/5
-              ibytes 'LAYOUTJ5.BIN'
+              incbin "LEVELS/LAYOUTJ5.BIN"
               even
-              endpart
-              >PART 'Layout j6'         ; OK
+              ; endpart
+              ; >PART 'Layout j6'
 layoutj6:     dc.w 27
               dc.w 132,4,0
               dc.w 148,4,1
@@ -15245,10 +15245,10 @@ layoutj6:     dc.w 27
               dc.w 310/5*3
               dc.w 310/5*2
               dc.w 310/5
-              ibytes 'LAYOUTJ6.BIN'
+              incbin "LEVELS/LAYOUTJ6.BIN"
               even
-              endpart
-              >PART 'Layout j7'         ; OK
+              ; endpart
+              ; >PART 'Layout j7'
 layoutj7:     dc.w 50
               dc.w 148,12,0
               dc.w 148,372,1
@@ -15265,10 +15265,10 @@ layoutj7:     dc.w 50
               dc.w 682/5*3
               dc.w 682/5*2
               dc.w 682/5
-              ibytes 'LAYOUTJ7.BIN'
+              incbin "LEVELS/LAYOUTJ7.BIN"
               even
-              endpart
-              >PART 'Layout j8'         ; OK
+              ; endpart
+              ; >PART 'Layout j8'
 layoutj8:     dc.w 25
               dc.w 148,4,0
               dc.w 148,180,1
@@ -15285,10 +15285,10 @@ layoutj8:     dc.w 25
               dc.w 425/5*3
               dc.w 425/5*2
               dc.w 425/5
-              ibytes 'LAYOUTJ8.BIN'
+              incbin "LEVELS/LAYOUTJ8.BIN"
               even
-              endpart
-              >PART 'Layout j9'         ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout j9'
 layoutj9:     dc.w 43
               dc.w 132,164,0
               dc.w 164,164,1
@@ -15307,10 +15307,10 @@ layoutj9:     dc.w 43
               dc.w 539/5*3
               dc.w 539/5*2
               dc.w 539/5
-              ibytes 'LAYOUTJ9.BIN'
+              incbin "LEVELS/LAYOUTJ9.BIN"
               even
-              endpart
-              >PART 'Layout jA'         ; OK
+              ; endpart
+              ; >PART 'Layout jA'
 layoutja:     dc.w 28
               dc.w 292,4,0
               dc.w 4,180,1
@@ -15327,12 +15327,12 @@ layoutja:     dc.w 28
               dc.w 464/5*3
               dc.w 464/5*2
               dc.w 464/5
-              ibytes 'LAYOUTJA.BIN'
+              incbin "LEVELS/LAYOUTJA.BIN"
               even
-              endpart
+              ; endpart
 
 * Eric(6)
-              >PART 'Layout z1'         ; OK
+              ; >PART 'Layout z1'
 layoutz1:     dc.w 25
               dc.w 140,92,0
               dc.w 156,92,1
@@ -15349,10 +15349,10 @@ layoutz1:     dc.w 25
               dc.w 331/5*3
               dc.w 331/5*2
               dc.w 331/5
-              ibytes 'LAYOUTZ1.BIN'
+              incbin "LEVELS/LAYOUTZ1.BIN"
               even
-              endpart
-              >PART 'Layout z2'         ; OK
+              ; endpart
+              ; >PART 'Layout z2'
 layoutz2:     dc.w 25
               dc.w 124,124,0
               dc.w 156,124,1
@@ -15369,10 +15369,10 @@ layoutz2:     dc.w 25
               dc.w 272/5*3
               dc.w 272/5*2
               dc.w 272/5
-              ibytes 'LAYOUTZ2.BIN'
+              incbin "LEVELS/LAYOUTZ2.BIN"
               even
-              endpart
-              >PART 'Layout z3'         ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout z3'
 layoutz3:     dc.w 27
               dc.w 36,92,0
               dc.w 260,92,1
@@ -15397,10 +15397,10 @@ layoutz3:     dc.w 27
               dc.w 73/5*3
               dc.w 73/5*2
               dc.w 73/5
-              ibytes 'LAYOUTZ3.BIN'
+              incbin "LEVELS/LAYOUTZ3.BIN"
               even
-              endpart
-              >PART 'Layout z4'         ; Adjusted houses: OK
+              ; endpart
+              ; >PART 'Layout z4'
 layoutz4:     dc.w 25
               dc.w 164,4,0
               dc.w 132,4,1
@@ -15425,10 +15425,10 @@ layoutz4:     dc.w 25
               dc.w 219/5*3
               dc.w 219/5*2
               dc.w 219/5
-              ibytes 'LAYOUTZ4.BIN'
+              incbin "LEVELS/LAYOUTZ4.BIN"
               even
-              endpart
-              >PART 'Layout z5'         ; OK
+              ; endpart
+              ; >PART 'Layout z5'
 layoutz5:     dc.w 25
               dc.w 20,28,0
               dc.w 268,180,1
@@ -15445,10 +15445,10 @@ layoutz5:     dc.w 25
               dc.w 374/5*3
               dc.w 374/5*2
               dc.w 374/5
-              ibytes 'LAYOUTZ5.BIN'
+              incbin "LEVELS/LAYOUTZ5.BIN"
               even
-              endpart
-              >PART 'Layout z6'         ; OK
+              ; endpart
+              ; >PART 'Layout z6'
 layoutz6:     dc.w 25
               dc.w 60,140,0
               dc.w 236,140,1
@@ -15465,12 +15465,12 @@ layoutz6:     dc.w 25
               dc.w 6
               dc.w 6
               dc.w 6
-              ibytes 'LAYOUTZ6.BIN'
+              incbin "LEVELS/LAYOUTZ6.BIN"
               even
-              endpart
+              ; endpart
 
 * Joris(1): OK
-              >PART 'Layout s1'         ; OK
+              ; >PART 'Layout s1'
 layouts1:     dc.w 50
               dc.w 148,372,0
               dc.w 140,372,1
@@ -15487,12 +15487,12 @@ layouts1:     dc.w 50
               dc.w 540/5*3
               dc.w 540/5*2
               dc.w 540/5
-              ibytes 'LAYOUTS1.BIN'
+              incbin "LEVELS/LAYOUTS1.BIN"
               even
-              endpart
+              ; endpart
 
 * Erik(10)
-              >PART 'Layout m1'         ; OK
+              ; >PART 'Layout m1'
 layoutm1:     dc.w 49
               dc.w 292,372,0
               dc.w 4,12,1
@@ -15509,10 +15509,10 @@ layoutm1:     dc.w 49
               dc.w 367/5*3
               dc.w 367/5*2
               dc.w 367/5
-              ibytes 'LAYOUTM1.BIN'
+              incbin "LEVELS/LAYOUTM1.BIN"
               even
-              endpart
-              >PART 'Layout m2'         ; OK
+              ; endpart
+              ; >PART 'Layout m2'
 layoutm2:     dc.w 38
               dc.w 140,132,0
               dc.w 156,132,1
@@ -15529,10 +15529,10 @@ layoutm2:     dc.w 38
               dc.w 372/5*3
               dc.w 372/5*2
               dc.w 372/5
-              ibytes 'LAYOUTM2.BIN'
+              incbin "LEVELS/LAYOUTM2.BIN"
               even
-              endpart
-              >PART 'Layout m3'         ; Adjusted points: OK
+              ; endpart
+              ; >PART 'Layout m3'
 layoutm3:     dc.w 49
               dc.w 4,12,0
               dc.w 292,12,1
@@ -15549,10 +15549,10 @@ layoutm3:     dc.w 49
               dc.w 6
               dc.w 4
               dc.w 3
-              ibytes 'LAYOUTM3.BIN'
+              incbin "LEVELS/LAYOUTM3.BIN"
               even
-              endpart
-              >PART 'Layout m4'         ; OK
+              ; endpart
+              ; >PART 'Layout m4'
 layoutm4:     dc.w 49
               dc.w 12,12,0
               dc.w 284,172,1
@@ -15569,10 +15569,10 @@ layoutm4:     dc.w 49
               dc.w 431/5*3
               dc.w 431/5*2
               dc.w 431/5
-              ibytes 'LAYOUTM4.BIN'
+              incbin "LEVELS/LAYOUTM4.BIN"
               even
-              endpart
-              >PART 'Layout m5'         ; Adjusted houses: OK, secret passage?
+              ; endpart
+              ; >PART 'Layout m5'
 layoutm5:     dc.w 35
               dc.w 276,12,0
               dc.w 20,12,1
@@ -15597,10 +15597,10 @@ layoutm5:     dc.w 35
               dc.w 472/5*3
               dc.w 472/5*2
               dc.w 472/5
-              ibytes 'LAYOUTM5.BIN'
+              incbin "LEVELS/LAYOUTM5.BIN"
               even
-              endpart
-              >PART 'Layout m6'         ; OK
+              ; endpart
+              ; >PART 'Layout m6'
 layoutm6:     dc.w 26
               dc.w 252,156,0
               dc.w 44,44,1
@@ -15617,10 +15617,10 @@ layoutm6:     dc.w 26
               dc.w 322/5*3
               dc.w 322/5*2
               dc.w 322/5
-              ibytes 'LAYOUTM6.BIN'
+              incbin "LEVELS/LAYOUTM6.BIN"
               even
-              endpart
-              >PART 'Layout m7'         ; OK
+              ; endpart
+              ; >PART 'Layout m7'
 layoutm7:     dc.w 39
               dc.w 276,292,0
               dc.w 4,292,1
@@ -15637,10 +15637,10 @@ layoutm7:     dc.w 39
               dc.w 480/5*3
               dc.w 480/5*2
               dc.w 480/5
-              ibytes 'LAYOUTM7.BIN'
+              incbin "LEVELS/LAYOUTM7.BIN"
               even
-              endpart
-              >PART 'Layout m8'         ; OK
+              ; endpart
+              ; >PART 'Layout m8'
 layoutm8:     dc.w 29
               dc.w 140,164,0
               dc.w 156,164,1
@@ -15657,10 +15657,10 @@ layoutm8:     dc.w 29
               dc.w 390/5*3
               dc.w 390/5*2
               dc.w 390/5
-              ibytes 'LAYOUTM8.BIN'
+              incbin "LEVELS/LAYOUTM8.BIN"
               even
-              endpart
-              >PART 'Layout m9'         ; OK
+              ; endpart
+              ; >PART 'Layout m9'
 layoutm9:     dc.w 30
               dc.w 140,172,0
               dc.w 156,172,1
@@ -15677,10 +15677,10 @@ layoutm9:     dc.w 30
               dc.w 367/5*3
               dc.w 367/5*2
               dc.w 367/5
-              ibytes 'LAYOUTM9.BIN'
+              incbin "LEVELS/LAYOUTM9.BIN"
               even
-              endpart
-              >PART 'Layout mA'         ; OK
+              ; endpart
+              ; >PART 'Layout mA'
 layoutma:     dc.w 29
               dc.w 140,164,0
               dc.w 156,164,1
@@ -15697,11 +15697,11 @@ layoutma:     dc.w 29
               dc.w 345/5*3
               dc.w 345/5*2
               dc.w 345/5
-              ibytes 'LAYOUTMA.BIN'
+              incbin "LEVELS/LAYOUTMA.BIN"
               even
-              endpart
+              ; endpart
 
-              >PART 'Tracks van scores'
+              ; >PART 'Tracks van scores'
 
 bp0:          dc.w 0,0
               dc.w -1,-1
@@ -16197,10 +16197,10 @@ bp14:         dc.w 0,0
               rept 30
               dc.w -20,-20
               endr
-ofs           set -20
+ofs set -20
               rept 10
               dc.w ofs,-20
-ofs           set ofs+2
+ofs set ofs+2
               endr
               dc.w 127,0
 
@@ -16227,10 +16227,10 @@ bp15:         dc.w 0,0
               rept 30
               dc.w -10,-20
               endr
-ofs           set -10
+ofs set -10
               rept 10
               dc.w ofs,-20
-ofs           set ofs+1
+ofs set ofs+1
               endr
               dc.w 127,0
 
@@ -16282,10 +16282,10 @@ bp17:         dc.w 0,0
               rept 30
               dc.w 10,-20
               endr
-ofs           set 10
+ofs set 10
               rept 10
               dc.w ofs,-20
-ofs           set ofs-1
+ofs set ofs-1
               endr
               dc.w 127,0
 
@@ -16312,10 +16312,10 @@ bp18:         dc.w 0,0
               rept 30
               dc.w 20,-20
               endr
-ofs           set 20
+ofs set 20
               rept 10
               dc.w ofs,-20
-ofs           set ofs-2
+ofs set ofs-2
               endr
               dc.w 127,0
 
@@ -16342,10 +16342,10 @@ bpa:          dc.w 0,0
               rept 30
               dc.w -70,-20
               endr
-ofs           set -70
+ofs set -70
               rept 10
               dc.w ofs,-20
-ofs           set ofs+7
+ofs set ofs+7
               endr
               dc.w 127,0
 
@@ -16372,10 +16372,10 @@ bpb:          dc.w 0,0
               rept 30
               dc.w -60,-20
               endr
-ofs           set -60
+ofs set -60
               rept 10
               dc.w ofs,-20
-ofs           set ofs+6
+ofs set ofs+6
               endr
               dc.w 127,0
 
@@ -16402,10 +16402,10 @@ bpc:          dc.w 0,0
               rept 30
               dc.w -50,-20
               endr
-ofs           set -50
+ofs set -50
               rept 10
               dc.w ofs,-20
-ofs           set ofs+5
+ofs set ofs+5
               endr
               dc.w 127,0
 
@@ -16432,10 +16432,10 @@ bpd:          dc.w 0,0
               rept 30
               dc.w -40,-20
               endr
-ofs           set -40
+ofs set -40
               rept 10
               dc.w ofs,-20
-ofs           set ofs+4
+ofs set ofs+4
               endr
               dc.w 127,0
 
@@ -16462,10 +16462,10 @@ bpe:          dc.w 0,0
               rept 30
               dc.w -30,-20
               endr
-ofs           set -30
+ofs set -30
               rept 10
               dc.w ofs,-20
-ofs           set ofs+3
+ofs set ofs+3
               endr
               dc.w 127,0
 
@@ -16492,10 +16492,10 @@ bpf:          dc.w 0,0
               rept 30
               dc.w -20,-20
               endr
-ofs           set -20
+ofs set -20
               rept 10
               dc.w ofs,-20
-ofs           set ofs+2
+ofs set ofs+2
               endr
               dc.w 127,0
 
@@ -16522,10 +16522,10 @@ bpg:          dc.w 0,0
               rept 30
               dc.w -10,-20
               endr
-ofs           set -10
+ofs set -10
               rept 10
               dc.w ofs,-20
-ofs           set ofs+1
+ofs set ofs+1
               endr
               dc.w 127,0
 
@@ -16577,10 +16577,10 @@ bpi:          dc.w 0,0
               rept 30
               dc.w 10,-20
               endr
-ofs           set 10
+ofs set 10
               rept 10
               dc.w ofs,-20
-ofs           set ofs-1
+ofs set ofs-1
               endr
               dc.w 127,0
 
@@ -16607,10 +16607,10 @@ bpj:          dc.w 0,0
               rept 30
               dc.w 20,-20
               endr
-ofs           set 20
+ofs set 20
               rept 10
               dc.w ofs,-20
-ofs           set ofs-2
+ofs set ofs-2
               endr
               dc.w 127,0
 
@@ -16637,10 +16637,10 @@ bpk:          dc.w 0,0
               rept 30
               dc.w 30,-20
               endr
-ofs           set 30
+ofs set 30
               rept 10
               dc.w ofs,-20
-ofs           set ofs-3
+ofs set ofs-3
               endr
               dc.w 127,0
 
@@ -16667,10 +16667,10 @@ bpl:          dc.w 0,0
               rept 30
               dc.w 40,-20
               endr
-ofs           set 40
+ofs set 40
               rept 10
               dc.w ofs,-20
-ofs           set ofs-4
+ofs set ofs-4
               endr
               dc.w 127,0
 
@@ -16697,10 +16697,10 @@ bpm:          dc.w 0,0
               rept 30
               dc.w 50,-20
               endr
-ofs           set 50
+ofs set 50
               rept 10
               dc.w ofs,-20
-ofs           set ofs-5
+ofs set ofs-5
               endr
               dc.w 127,0
 
@@ -16727,10 +16727,10 @@ bpn:          dc.w 0,0
               rept 30
               dc.w 60,-20
               endr
-ofs           set 60
+ofs set 60
               rept 10
               dc.w ofs,-20
-ofs           set ofs-6
+ofs set ofs-6
               endr
               dc.w 127,0
 
@@ -16757,10 +16757,10 @@ bpo:          dc.w 0,0
               rept 30
               dc.w 70,-20
               endr
-ofs           set 70
+ofs set 70
               rept 10
               dc.w ofs,-20
-ofs           set ofs-7
+ofs set ofs-7
               endr
               dc.w 127,0
 
@@ -16787,11 +16787,11 @@ bpp:          dc.w 0,0
               rept 30
               dc.w -35,-20
               endr
-ofs           set -35
+ofs set -35
               rept 5
               dc.w ofs,-20
               dc.w ofs+3,-20
-ofs           set ofs+7
+ofs set ofs+7
               endr
               dc.w 127,0
 
@@ -16818,11 +16818,11 @@ bpq:          dc.w 0,0
               rept 30
               dc.w -25,-20
               endr
-ofs           set -25
+ofs set -25
               rept 5
               dc.w ofs,-20
               dc.w ofs+2,-20
-ofs           set ofs+5
+ofs set ofs+5
               endr
               dc.w 127,0
 
@@ -16849,11 +16849,11 @@ bpr:          dc.w 0,0
               rept 30
               dc.w -15,-20
               endr
-ofs           set -15
+ofs set -15
               rept 5
               dc.w ofs,-20
               dc.w ofs+1,-20
-ofs           set ofs+3
+ofs set ofs+3
               endr
               dc.w 127,0
 
@@ -16880,11 +16880,11 @@ bps:          dc.w 0,0
               rept 30
               dc.w -5,-20
               endr
-ofs           set -5
+ofs set -5
               rept 5
               dc.w ofs,-20
               dc.w ofs,-20
-ofs           set ofs+1
+ofs set ofs+1
               endr
               dc.w 127,0
 
@@ -16911,11 +16911,11 @@ bpt:          dc.w 0,0
               rept 30
               dc.w 5,-20
               endr
-ofs           set 5
+ofs set 5
               rept 5
               dc.w ofs,-20
               dc.w ofs,-20
-ofs           set ofs-1
+ofs set ofs-1
               endr
               dc.w 127,0
 
@@ -16942,11 +16942,11 @@ bpu:          dc.w 0,0
               rept 30
               dc.w 15,-20
               endr
-ofs           set 15
+ofs set 15
               rept 5
               dc.w ofs,-20
               dc.w ofs-1,-20
-ofs           set ofs-3
+ofs set ofs-3
               endr
               dc.w 127,0
 
@@ -16973,11 +16973,11 @@ bpv:          dc.w 0,0
               rept 30
               dc.w 25,-20
               endr
-ofs           set 25
+ofs set 25
               rept 5
               dc.w ofs,-20
               dc.w ofs-2,-20
-ofs           set ofs-5
+ofs set ofs-5
               endr
               dc.w 127,0
 
@@ -17004,16 +17004,16 @@ bpw:          dc.w 0,0
               rept 30
               dc.w 35,-20
               endr
-ofs           set 35
+ofs set 35
               rept 5
               dc.w ofs,-20
               dc.w ofs-3,-20
-ofs           set ofs-7
+ofs set ofs-7
               endr
               dc.w 127,0
 
-              endpart
-              >PART 'All Colors'
+              ; endpart
+              ; >PART 'All Colors'
 
 cols_nl:      dc.w $0000,$0770,$0070,$0702,$0057,$0740,$0007,$0777
               dc.w $0002,$0003,$0004,$0105,$0206,$0317,$0047,$0400
@@ -17182,46 +17182,46 @@ stop1col:     dc.w $0074,$0175,$0275,$0376,$0477,$0376,$0275,$0175,$0074
 bonuscol:     dc.w $0305,$0305,$0305,$0416,$0527,$0637,$0747,$0757,$0767
 bonuscol2:    dc.w $0102,$0102,$0102,$0103,$0204,$0304,$0414,$0424,$0434
 
-              endpart
+              ; endpart
 
-              path 'D:\CRAPMAN\'
+              ; PATH D:\CRAPMAN\
 
-font:         ibytes 'FONT.BIN'         ; Font
-fontmask:     ibytes 'FONTMASK.BIN'     ; Fontmask
-buildblk:     ibytes 'BUILDBLK.BIN'     ; Onderdelen voorgrond
-buildmsk:     ibytes 'BUILDMSK.BIN'     ; Mask van onderdelen voorgrond
-bblock:       ibytes 'BBLOCK.BIN'       ; Achtergrond patroon
-logo:         ibytes 'LOGO.BIN'         ; Crapman logo
-bonuspic:     ibytes 'BONUSPIC.BIN'     ; Fruitgebeuren
-bonusmsk:     ibytes 'BONUSMSK.BIN'     ; Fruit mask
-livesg:       ibytes 'LIVESG.BIN'       ; Levens bovenaan
-contg:        ibytes 'CONTG.BIN'        ; Continue's
-bignumx:      ibytes 'BIGNUMX.BIN'      ; Grote letters
-flags:        ibytes 'FLAGS.BIN'        ; Landen vlaggen
-map:          ibytes 'MAP.ATM'          ; Kaart voor filmpjes
-flagsmask:    ibytes 'FLAGSMS.BIN'      ; Maskeringen
-flagback:     ibytes 'FLAGBACK.BIN'     ; Achtergrond vlaggen
-flaghilite:   ibytes 'FLAGHILT.BIN'     ; Gehilite teksten
-flagblock:    ibytes 'FLAGBLOK.BIN'     ; Blok om vlag
-beginicon:    ibytes 'BEGICON0.BIN'     ; Begin ikoontjes
-beginvlag:    ibytes 'BEGICON1.BIN'     ; Begin vlaggetjes
-beginvlagmask:ibytes 'BEGICN1M.BIN'     ; Begin vlaggetjes mask
-mapthai:      ibytes 'MAP2.ATM'         ; Thailand
-maprand:      ibytes 'MAP1.BIN'         ; Randjes
-iblok:        ibytes 'IBLOK.BIN'        ; Achtergrond bij instructies
-crapimg:      ibytes 'CRAPIMG.BIN'      ; Crapman himself (1920)
-capimg:       ibytes 'CAPIMG.BIN'       ; Capman (1920)
-smlnum:       ibytes 'SMLNUM.BIN'       ; Bonus cijfers & letters (1400)
-ghosteye:     ibytes 'GHOSTEYE.BIN'     ; Oogjes van de spookjes (240)
-ghostbdy:     ibytes 'GHOSTBDY.BIN'     ; Lichaam van de spookjes (150)
-mus_fx:       ibytes 'MUS_FX.BIN'
-muskeysicon:  ibytes 'MUSKEYS0.BIN'
-muskeysvlag:  ibytes 'MUSKEYS1.BIN'
-muskeysvlagmsk:ibytes 'MUKEYS1M.BIN'
-input_data:   ibytes 'JOY_KEY.BIN'
+font: incbin "FONT.BIN"         ; Font
+fontmask: incbin "FONTMASK.BIN"     ; Fontmask
+buildblk: incbin "BUILDBLK.BIN"     ; Onderdelen voorgrond
+buildmsk: incbin "BUILDMSK.BIN"     ; Mask van onderdelen voorgrond
+bblock: incbin "BBLOCK.BIN"       ; Achtergrond patroon
+logo: incbin "LOGO.BIN"         ; Crapman logo
+bonuspic: incbin "BONUSPIC.BIN"     ; Fruitgebeuren
+bonusmsk: incbin "BONUSMSK.BIN"     ; Fruit mask
+livesg: incbin "LIVESG.BIN"       ; Levens bovenaan
+contg: incbin "CONTG.BIN"        ; Continue's
+bignumx: incbin "BIGNUMX.BIN"      ; Grote letters
+flags: incbin "FLAGS.BIN"        ; Landen vlaggen
+map: incbin "MAP.ATM"          ; Kaart voor filmpjes
+flagsmask: incbin "FLAGSMS.BIN"      ; Maskeringen
+flagback: incbin "FLAGBACK.BIN"     ; Achtergrond vlaggen
+flaghilite: incbin "FLAGHILT.BIN"     ; Gehilite teksten
+flagblock: incbin "FLAGBLOK.BIN"     ; Blok om vlag
+beginicon: incbin "BEGICON0.BIN"     ; Begin ikoontjes
+beginvlag: incbin "BEGICON1.BIN"     ; Begin vlaggetjes
+beginvlagmask: incbin "BEGICN1M.BIN"     ; Begin vlaggetjes mask
+mapthai: incbin "MAP2.ATM"         ; Thailand
+maprand: incbin "MAP1.BIN"         ; Randjes
+iblok: incbin "IBLOK.BIN"        ; Achtergrond bij instructies
+crapimg: incbin "CRAPIMG.BIN"      ; Crapman himself (1920)
+capimg: incbin "CAPIMG.BIN"       ; Capman (1920)
+smlnum: incbin "SMLNUM.BIN"       ; Bonus cijfers & letters (1400)
+ghosteye: incbin "GHOSTEYE.BIN"     ; Oogjes van de spookjes (240)
+ghostbdy: incbin "GHOSTBDY.BIN"     ; Lichaam van de spookjes (150)
+mus_fx: incbin "MUS_FX.BIN"
+muskeysicon: incbin "MUSKEYS0.BIN"
+muskeysvlag: incbin "MUSKEYS1.BIN"
+muskeysvlagmsk: incbin "MUKEYS1M.BIN"
+input_data: incbin "JOY_KEY.BIN"
               even
 
-do_music:     >PART                     ;**B**
+do_music: ; >PART
 
                 tst.b   no_8800
                 beq.s   go_8800
@@ -17235,9 +17235,9 @@ go_8800:        tst.w   realmusicoo
                 rts
 vblmus:         jsr     $12345678
                 rts
-              endpart
+              ; endpart
 
-              >PART 'VBL interrupt'     ;**B**
+              ; >PART 'VBL interrupt'
 vbl:
                 movem.l d0-a6,-(sp)
 
@@ -17351,8 +17351,8 @@ riedeltjec:   dc.w 0
 curint:       dc.w 0
 newint:       dc.w 0
 
-              endpart
-              >PART 'Timer B interrupt' ;**B**
+              ; endpart
+              ; >PART 'Timer B interrupt'
 
 timerbtabel:  dc.l sequence0            ;0
               dc.l sequence1            ;4
@@ -17775,16 +17775,16 @@ sequence_bonus:dc.l timerba,bonuscol
               dc.l rte,0
               dc.w -1
 
-              endpart
-              >PART 'DMA routines'
+              ; endpart
+              ; >PART 'DMA routines'
 
 boot_block:   dc.w 0,1
-              dc.b 5,"?"
+              dc.b 5, '?'
               dc.w 0
               dc.l boot_space
 
 score_block:  dc.w 79,1
-              dc.b 5,"B"
+              dc.b 5, 'B'
               dc.w 0
               dc.l buffer
 
@@ -17835,7 +17835,7 @@ dma_load:       move.l  a6,-(sp)
                 move.w  #%0000000000011000,error_mask
 
                 move.b  dma_disk,d0
-                cmp.b   #"?",d0
+                cmp.b   #63,d0
                 beq     load_boot
                 cmp.b   current_disk,d0
                 bne     wrong_disk
@@ -18186,26 +18186,26 @@ error_mask:   dc.w %0000000000011000
 errorr:       dc.w 0
 realerror:    dc.w 0
 
-              endpart
-              >PART 'Base'
+              ; endpart
+              ; >PART 'Base'
 old_regs:     ds.l 100
               ds.b 1024*2
 stack:        ds.l 1
               ds.b 1024*2
 ustack:       ds.l 1
               ds.b 1024
-              endpart
+              ; endpart
 
 depack_space:
 movie_data:   ds.b 5*1024
-picture:      ibytes 'INTROPIC.BIN'
+picture: incbin "INTROPIC.BIN"
               even
 
               bss
-              >PART 'bss'
+              ; >PART 'bss'
 start_bss:
 
-alienbackground:                        ; Crapimg t/m ghostbody & picture worden
+alienbackground: ; Crapimg t/m ghostbody & picture worden
 ; overschreven in het spel
 
 bsscolors:    ds.w 16*8                 ; 8 intensiteiten van elke kleur
@@ -18243,7 +18243,7 @@ vorigerichting1:
 
 keyboardblock:ds.b 256
 
-bonusblok:                              ;bonus.s
+bonusblok: ;bonus.s
               rept maxbonus
               ds.l 1                    ; pointer
               ds.w 1                    ; posx
@@ -18329,6 +18329,6 @@ scherm2:      ds.b 32000
 boot_space:   ds.b 1024
 
 end_bss:
-              endpart
+              ; endpart
 
               end

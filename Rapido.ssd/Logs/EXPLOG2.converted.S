@@ -1,36 +1,36 @@
 
-                >PART 'constants'
+                ; >PART 'constants'
 
-d_fac           EQU 8
-period          EQU 2048
-no_points       EQU 400
-gr              EQU 8192/2
-gr2             EQU gr*2
-exp_o           EQU (gr+gr2)*4
-fac             EQU 5
-gr_col          EQU gr/fac
-gr_col_o        EQU gr_col*4
-x_m             EQU 160
-y_m             EQU 100
-no_frames       EQU 75
+d_fac equ 8
+period equ 2048
+no_points equ 400
+gr equ 8192/2
+gr2 equ gr*2
+exp_o equ (gr+gr2)*4
+fac equ 5
+gr_col equ gr/fac
+gr_col_o equ gr_col*4
+x_m equ 160
+y_m equ 100
+no_frames equ 75
 
-                ENDPART
-                PART 'constants'
-                PATH 'D:\RAPIDO.SSD\LOGS\BINARY\'
-system          EQU 1
+                ; ENDPART
+                ; PART 'constants'
+                ; PATH /Users/thomas/Projects/Atari/Megademo/Rapido.ssd/Logs/Binary
+system equ 1
 
-                IFNE system
-                DEFAULT 1
-                OUTPUT 'D:\LOGS.PRG'
-                ELSE
-                DEFAULT 2
-                OUTPUT 'D:\LOGS.SYN'
-                ENDC
+                if system
+                ; DEFAULT 1
+                ; OUTPUT 'D:\LOGS.PRG'
+                else
+                ; DEFAULT 2
+                ; OUTPUT 'D:\LOGS.SYN'
+                endif
 
-                ENDPART
-                >PART 'base'
+                ; ENDPART
+                ; >PART 'base'
 
-                IFNE system
+                if system
                   bsr.s go_super
                   bsr   clear_bss
                   lea   stack,sp
@@ -45,7 +45,7 @@ exit2:            bsr   clear_regs
                   bsr   flush_keyboard
                   bra.s go_user
 
-                OPT O-
+                .opt "~oall"
 
 go_super:         clr.l -(sp)
                   move.w #32,-(sp)
@@ -67,7 +67,7 @@ user_stack:       pea   0
                   trap  #1
 
 ousp:           DS.L 1
-                OPT O+
+                .opt "+oall"
 
 save_regs:        lea   old_regs,a0
                   lea   $fffffa00.w,a1
@@ -144,7 +144,7 @@ clear_regs:       lea   $fffffa00.w,a0
                   rts
 rte_rout:         rte
 
-                ELSE
+                else
 
                   move.l (sp),return_adr
 
@@ -159,7 +159,7 @@ exit2:            move  #$2700,sr
                   jmp   (a0)
 
 return_adr:     DS.L 1
-                ENDC
+                endif
 
 clear_bss:        lea   start_bss,a0
                   move.l #end_bss-start_bss-1,d0
@@ -184,9 +184,9 @@ flush_keyboard:   btst  #0,$fffffc00.w
                   bra.s flush_keyboard
 no_flush:         rts
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'tekstje'
+                ; >PART 'tekstje'
 
                 DC.B "Hello Hackers Of The World.."
                 DC.B "This was coded by RAPIDO of SYNERGY "
@@ -223,25 +223,25 @@ no_flush:         rts
 
                 EVEN
 
-                ENDPART
+                ; ENDPART
 
-                PATH 'D:\RAPIDO.SSD\LOGS\BINARY\'
+                ; PATH /Users/thomas/Projects/Atari/Megademo/Rapido.ssd/Logs/Binary
 
-frame1:         IBYTES 'OBJ1.BIN'
-frame2:         IBYTES 'OBJ2.BIN'
-frame3:         IBYTES 'OBJ3.BIN'
-frame4:         IBYTES 'OBJ5.BIN'
-sin_cos_tab:    IBYTES 'SINCOS.TAB'
-logexp:         IBYTES 'LOGEXP.TAB'
+frame1: incbin "Binary/OBJ1.BIN"
+frame2: incbin "Binary/OBJ2.BIN"
+frame3: incbin "Binary/OBJ3.BIN"
+frame4: incbin "Binary/OBJ5.BIN"
+sin_cos_tab: incbin "Binary/SINCOS.TAB"
+logexp: incbin "Binary/LOGEXP.TAB"
 
-htext_tab:      IBYTES 'TEKST.BIN'
+htext_tab: incbin "Binary/TEKST.BIN"
                 DC.B -1
                 EVEN
 
-dessert_p:      IBYTES 'DESSERT.PI1'
+dessert_p: incbin "Binary/DESSERT.PI1"
 
                 EVEN
-tinyfont:       IBYTES 'TINYFONT.BIN'
+tinyfont: incbin "Binary/TINYFONT.BIN"
 
                 EVEN
 
@@ -276,10 +276,10 @@ a1_s:             bsr   fade_down
                   move.w #1,no_way
                   bsr   fade_up
 
-a1:               cmpi.b #97,$fffffc02.w
+wait_obj3:        cmpi.b #97,$fffffc02.w
                   beq   end
                   cmpi.b #57,$fffffc02.w
-                  bne.s a1
+                  bne.s wait_obj3
 
                   bsr   fade_down
                   clr.w no_way
@@ -292,10 +292,10 @@ a1:               cmpi.b #97,$fffffc02.w
                   move.w #1,no_way
                   bsr   fade_up
 
-a2:               cmpi.b #97,$fffffc02.w
+wait_obj1:        cmpi.b #97,$fffffc02.w
                   beq   end
                   cmpi.b #57,$fffffc02.w
-                  bne.s a2
+                  bne.s wait_obj1
 
                   bsr   fade_down
                   clr.w no_way
@@ -309,10 +309,10 @@ a2:               cmpi.b #97,$fffffc02.w
                   move.w #1,no_way
                   bsr   fade_up
 
-a3:               cmpi.b #97,$fffffc02.w
+wait_obj4:        cmpi.b #97,$fffffc02.w
                   beq   end
                   cmpi.b #57,$fffffc02.w
-                  bne.s a3
+                  bne.s wait_obj4
 
                   bsr   fade_down
                   clr.w no_way
@@ -325,10 +325,10 @@ a3:               cmpi.b #97,$fffffc02.w
                   move.w #1,no_way
                   bsr   fade_up
 
-a4:               cmpi.b #97,$fffffc02.w
+wait_obj2:        cmpi.b #97,$fffffc02.w
                   beq   end
                   cmpi.b #57,$fffffc02.w
-                  bne.s a4
+                  bne.s wait_obj2
                   bra   a1_s
 
 end:              bsr   fade_down
@@ -336,15 +336,15 @@ end:              bsr   fade_down
                   rts
 
 
-swap_screens:   >PART
+swap_screens: ; >PART
                   move.l screen1,d0
                   move.l screen2,screen1
                   move.l d0,screen2
                   lsr.w #8,d0
                   move.l d0,$ffff8200.w
                   rts
-                ENDPART
-init_screen:    >PART
+                ; ENDPART
+init_screen: ; >PART
 
                   move.l #raw_screen1+256,d0
                   move.l #raw_screen2+256,d1
@@ -364,8 +364,8 @@ init_screen:    >PART
 pal_cl:           move.w d1,(a0)+
                   dbra  d0,pal_cl
                   rts
-                ENDPART
-clear_screen:   >PART
+                ; ENDPART
+clear_screen: ; >PART
                   movea.l screen1,a0
                   movea.l screen2,a1
                   move.w #195*40-1,d0
@@ -380,8 +380,8 @@ clear_screen_l2:  addq.l #4,a0
                   move.l d1,(a1)+
                   dbra  d0,clear_screen_l2
                   rts
-                ENDPART
-clear_screens:  >PART
+                ; ENDPART
+clear_screens: ; >PART
                   movea.l screen1,a0
                   movea.l screen2,a1
                   move.w #8000-1,d0
@@ -390,8 +390,8 @@ looop:            move.l d1,(a0)+
                   move.l d1,(a1)+
                   dbra  d0,looop
                   rts
-                ENDPART
-set_dessert:    >PART
+                ; ENDPART
+set_dessert: ; >PART
                   lea   dessert_p+34,a0
                   movea.l screen1,a1
                   movea.l screen2,a2
@@ -401,15 +401,15 @@ looop2:           move.l (a0)+,d1
                   move.l d1,(a2)+
                   dbra  d0,looop2
                   rts
-                ENDPART
-init_mfp_0:     >PART
+                ; ENDPART
+init_mfp_0: ; >PART
                   move  #$2700,sr
                   move.l #vbl_rout2,$70.w
                   move.l #trap0_rout,$80.w
                   move  #$2300,sr
                   rts
-                ENDPART
-init_mfp_1:     >PART
+                ; ENDPART
+init_mfp_1: ; >PART
                   move  #$2700,sr
                   ori.b #1,$fffffa07.w
                   ori.b #1,$fffffa13.w
@@ -420,8 +420,8 @@ init_mfp_1:     >PART
                   move.l #a_error,$0c.w
                   move  #$2300,sr
                   rts
-                ENDPART
-vbl_rout:       >PART
+                ; ENDPART
+vbl_rout: ; >PART
 
                   movem.l d0-a6,-(sp)
 
@@ -442,12 +442,12 @@ s:                bsr   tiny_scroller
                   addq.w #1,vbl_count
                   movem.l (sp)+,d0-a6
                   rte
-                ENDPART
-vbl_rout2:      >PART
+                ; ENDPART
+vbl_rout2: ; >PART
                   addq.w #1,vbl_count
                   rte
-                ENDPART
-pal_switch:     >PART
+                ; ENDPART
+pal_switch: ; >PART
                   clr.b $fffffa1b.w
 
                   move.w #$0100,$ffff8242.w
@@ -463,19 +463,19 @@ pal_switch:     >PART
                   move.w #$0503,$ffff8256.w
                   rte
 
-                ENDPART
-wait_vbl:       >PART
+                ; ENDPART
+wait_vbl: ; >PART
                   move.w vbl_count(pc),d0
 wait_vbl_l:       cmp.w vbl_count(pc),d0
                   beq.s wait_vbl_l
                   rts
-                ENDPART
-trap0_rout:     >PART
+                ; ENDPART
+trap0_rout: ; >PART
                   move.w #$2300,(sp)
                   rte
-                ENDPART
+                ; ENDPART
 
-dessert_up:     >PART
+dessert_up: ; >PART
                   lea   fade_tab,a1
                   move.w #16-1,d7
 dessert_up_l:     bsr   wait_vbl
@@ -483,8 +483,8 @@ dessert_up_l:     bsr   wait_vbl
                   movem.l d0-d6/a0,$ffff8240.w
                   dbra  d7,dessert_up_l
                   rts
-                ENDPART
-dessert_down:   >PART
+                ; ENDPART
+dessert_down: ; >PART
                   lea   fade_tab+16*32,a1
                   move.w #16-1,d7
 dessert_down_l:   bsr   wait_vbl
@@ -493,8 +493,8 @@ dessert_down_l:   bsr   wait_vbl
                   movem.l d0-d6/a0,$ffff8240.w
                   dbra  d7,dessert_down_l
                   rts
-                ENDPART
-kill_scr:       >PART
+                ; ENDPART
+kill_scr: ; >PART
                   bsr   init_mfp_0
                   lea   $ffff8240.w,a0
                   moveq #0,d1
@@ -503,9 +503,9 @@ pal_cl2:          move.w d1,(a0)+
                   dbra  d0,pal_cl2
                   bsr   clear_screens
                   rts
-                ENDPART
+                ; ENDPART
 
-c_obj1_anim:    >PART 'calc object 1 animation'
+c_obj1_anim: ; >PART 'calc object 1 animation'
                   move.w #no_frames-1,d0 ;
                   move.w #(8192/no_frames),d4
                   move.w #0,d5
@@ -532,8 +532,8 @@ c_obj1_anim_l2:   move.l (a0)+,(a2)+
                   lea   4*9(a1),a1      ;space matrix
                   dbra  d0,c_obj1_anim_l
                   rts
-                ENDPART
-c_obj2_anim:    >PART 'calc object 2 animation'
+                ; ENDPART
+c_obj2_anim: ; >PART 'calc object 2 animation'
                   move.w #no_frames-1,d0 ;
                   move.w #600,d3
                   move.w d3,d5
@@ -560,8 +560,8 @@ obj2_c2:          sub.w d5,d2
                   lea   4*9(a1),a1      ;space matrix
                   dbra  d0,c_obj2_anim_l
                   rts
-                ENDPART
-c_obj3_anim:    >PART 'calc object 3 animation'
+                ; ENDPART
+c_obj3_anim: ; >PART 'calc object 3 animation'
                   move.w #no_frames-1,d0 ;
                   move.l #(8192*65536)/no_frames,d3
                   moveq #0,d5
@@ -587,8 +587,8 @@ c_obj3_anim_l2:   move.l d5,d2          ;
                   lea   4*9(a1),a1      ;space matrix
                   dbra  d0,c_obj3_anim_l
                   rts
-                ENDPART
-c_obj4_anim:    >PART 'calc object 4 animation'
+                ; ENDPART
+c_obj4_anim: ; >PART 'calc object 4 animation'
                   move.w #no_frames-1,d0 ;
                   move.l #(8192*65536)/no_frames,d3
                   move.l #(8192*2*65536)/no_frames,d4
@@ -625,9 +625,9 @@ c_obj4_anim_l2:   move.l d5,d2          ;
                   lea   4*9(a1),a1      ;space matrix
                   dbra  d0,c_obj4_anim_l
                   rts
-                ENDPART
+                ; ENDPART
 
-init_tabs:      >PART 'init tables'
+init_tabs: ; >PART 'init tables'
                   bsr   s_create_exp
                   bsr   create_code
                   bsr   c_log_col
@@ -643,8 +643,8 @@ init_tabs:      >PART 'init tables'
                   lea   frames+no_points*12,a0
                   move.l a0,cur_matrix
                   rts
-                ENDPART
-s_create_exp:   >PART 'create super exponent tab'
+                ; ENDPART
+s_create_exp: ; >PART 'create super exponent tab'
                   lea   super_exp,a0    ;
                   moveq #0,d1           ;
                   move.w #gr-1,d0       ;1 dummy zero
@@ -689,8 +689,8 @@ create_zero_e:    move.l d1,(a0)+       ;
                   move.l d1,(a0)+       ;+1 zero for 0*0 case
                   rts
 
-                ENDPART
-s_convert_log:  >PART 'convert to super log'
+                ; ENDPART
+s_convert_log: ; >PART 'convert to super log'
 
 ;x=d0.w
 ;returns log(x) in d0.l
@@ -717,8 +717,8 @@ s_convert_l3:     neg.w d0
                   add.l #-exp_o,d0      ;+minus offset
                   rts                   ;
 
-                ENDPART
-cr_x_tab:       >PART 'create x screen table'
+                ; ENDPART
+cr_x_tab: ; >PART 'create x screen table'
                   lea   screen_tab,a0   ;
                   move.w #4096-(x_m*d_fac)-1,d0 ;
                   move.w #$43e9,d1      ;lea off(a1),a1 -> dummy code
@@ -753,8 +753,8 @@ cr_x_tab_l3:      move.w d1,(a0)+       ;
                   dbra  d0,cr_x_tab_l3  ;clip left
                   rts
 
-                ENDPART
-cr_y_tab:       >PART 'create y screen table'
+                ; ENDPART
+cr_y_tab: ; >PART 'create y screen table'
                   lea   screen_tab+6,a0 ;
                   move.w #4096-(y_m*d_fac)-1,d0 ;
                   move.w #-160,d1       ;
@@ -777,9 +777,9 @@ cr_y_tab_l3:      move.w d1,(a0)+       ;
                   dbra  d0,cr_y_tab_l3  ;clip down
                   rts
 
-                ENDPART
+                ; ENDPART
 
-fader:          >PART 'fader'
+fader: ; >PART 'fader'
                   move.w fade_c,d0
                   tst.w fade_flag
                   beq.s fader_2
@@ -799,19 +799,19 @@ fader_4:          move.w d0,fade_c
                   movem.l (a0),d0-d7
                   movem.l d0-d7,$ffff8240.w
                   rts
-                ENDPART
-fade_up:        >PART 'fade up'
+                ; ENDPART
+fade_up: ; >PART 'fade up'
                   move.w #1,fade_flag
                   rts
-                ENDPART
-fade_down:      >PART 'fade down'
+                ; ENDPART
+fade_down: ; >PART 'fade down'
                   clr.w fade_flag
                   move.w #16-1,d7
 fade_down_l:      bsr   wait_vbl
                   dbra  d7,fade_down_l
                   rts
-                ENDPART
-clear_pars:     >PART 'clear rotation parameters'
+                ; ENDPART
+clear_pars: ; >PART 'clear rotation parameters'
                   clr.w rot_x
                   clr.w rot_y
                   clr.w rot_z
@@ -826,8 +826,8 @@ clear_pars:     >PART 'clear rotation parameters'
                   move.w #$4e75,(a0)
                   move.w #$4e75,(a1)
                   rts
-                ENDPART
-do_anim:        >PART 'do animations'
+                ; ENDPART
+do_anim: ; >PART 'do animations'
                   move.w add_x,d0
                   add.w d0,rot_x
                   move.w add_y,d0
@@ -835,8 +835,8 @@ do_anim:        >PART 'do animations'
                   move.w add_z,d0
                   add.w d0,rot_z
                   rts
-                ENDPART
-do_points:      >PART 'do points'
+                ; ENDPART
+do_points: ; >PART 'do points'
                   bsr.s draw_points
                   bsr   make_matrix
                   bsr.s calc_points
@@ -846,8 +846,8 @@ do_points:      >PART 'do points'
                   bsr   swap_p
                   bsr   scan_keys
                   rts
-                ENDPART
-calc_points:    >PART 'calc points'
+                ; ENDPART
+calc_points: ; >PART 'calc points'
                   movea.l cur_matrix,a0
                   pea   calc_points_e
                   move  #$0300,sr
@@ -863,8 +863,8 @@ calc_points:    >PART 'calc points'
                   jmp   calc_code
 calc_points_e:    move.w #$4e75,(a6)+
                   rts
-                ENDPART
-draw_points:    >PART 'draw points'
+                ; ENDPART
+draw_points: ; >PART 'draw points'
                   moveq #1,d7
                   moveq #2,d6
                   moveq #4,d5
@@ -877,8 +877,8 @@ draw_points:    >PART 'draw points'
                   movea.l code_p1,a2
                   jmp   (a2)
                   rts
-                ENDPART
-create_code:    >PART 'create rotate/calc code'
+                ; ENDPART
+create_code: ; >PART 'create rotate/calc code'
                   move.w #no_points-1,d1
                   lea   calc_code,a1
                   move.w #(no_points-1)*-12,d3
@@ -895,8 +895,8 @@ create_code_l2:   move.w (a0)+,(a1)+
                   move.l (a0)+,(a1)+
                   move.l (a0)+,(a1)+
                   rts
-                ENDPART
-rot_calc:       >PART 'rotate/calc point code'
+                ; ENDPART
+rot_calc: ; >PART 'rotate/calc point code'
 s_rot_cal:        movem.l -12(a0),a1-a3 ;40 ;get log(x),log(y),log(z)
                   move.l 0(a1,d0.l),d0  ;18 z'=m31*x+m32*y+m33*z
                   add.l 0(a2,d1.l),d0   ;20
@@ -924,8 +924,8 @@ wrong:            move.w 2(a1,d3.l),d1  ;14 x'=m11*x/z'+m12*y/z'+m13*z/z'
 e_rot_cal:        movea.l t_stack(pc),sp ;
                   trap  #0              ;
                   rts
-                ENDPART
-c_log_col:      >PART 'create log/col tab'
+                ; ENDPART
+c_log_col: ; >PART 'create log/col tab'
                   lea   log_col,a1      ;
                   move.w #gr_col-1,d0   ;
                   moveq #1,d1           ;uneven offset -> address error
@@ -943,8 +943,8 @@ c_log_col_l2:     move.w d0,d1          ;
                   lea   fac*2(a0),a0    ;skip gradient
                   dbra  d0,c_log_col_l2 ;
                   rts
-                ENDPART
-conv_frame:     >PART 'convert frame'
+                ; ENDPART
+conv_frame: ; >PART 'convert frame'
 
 ;a0 pointer to frame
 ;a1 pointer to destination
@@ -968,8 +968,8 @@ conv_frame_l:     move.w (a0)+,d0
                   movem.l (sp)+,d0/d7
                   rts
 
-                ENDPART
-make_matrix:    >PART 'create rotation matrix'
+                ; ENDPART
+make_matrix: ; >PART 'create rotation matrix'
 
 *a6 pointer to parameter block
 
@@ -1013,8 +1013,8 @@ matrix_conv_l_23: bsr   s_convert_log   ;
 
                   rts
 
-                ENDPART
-rot_matrix:     >PART 'fast matrix'
+                ; ENDPART
+rot_matrix: ; >PART 'fast matrix'
 
 *Calc rotation matrix using no muls.
 *a0 points to struc M->{1..9}.w
@@ -1114,14 +1114,14 @@ rot_matrix:     >PART 'fast matrix'
 
 ****************************************;a total of 528
 
-                ENDPART
-swap_p:         >PART 'swap pointers'
+                ; ENDPART
+swap_p: ; >PART 'swap pointers'
                   move.l code_p1,d0
                   move.l code_p2,code_p1
                   move.l d0,code_p2
                   rts
-                ENDPART
-next_fr:        >PART 'next frame'
+                ; ENDPART
+next_fr: ; >PART 'next frame'
                   tst.w no_anim
                   bne.s next_fr_e
                   lea   cur_matrix,a0
@@ -1137,13 +1137,13 @@ next_frame_2:     addq.w #1,d0
                   addi.l #no_points*12+9*4,(a0)
 next_fr_e:        rts
 
-                ENDPART
-a_error:        >PART 'address error'
+                ; ENDPART
+a_error: ; >PART 'address error'
                   lea   8(sp),sp
                   addi.l #e_rot_cal-wrong-6,2(sp)
                   rte
-                ENDPART
-calc_fade:      >PART 'precalc fade'
+                ; ENDPART
+calc_fade: ; >PART 'precalc fade'
                   lea   fade_tab,a0
 ;                  lea   new_pal,a1
                   moveq #16-1,d0
@@ -1190,8 +1190,8 @@ calc_fade_l2:     add.l d2,d5
                   addq.l #2,a0
                   dbra  d0,calc_fade_l
                   rts
-                ENDPART
-scan_keys:      >PART 'scan f1-f10'
+                ; ENDPART
+scan_keys: ; >PART 'scan f1-f10'
                   move.b $fffffc02.w,d0
                   ext.w d0
                   cmp.w old_key,d0
@@ -1212,8 +1212,8 @@ scan_key3:        move.w d0,old_key
                   jsr   (a0)
 scan_keys_end:    rts
 
-                ENDPART
-tiny_scroller:  >PART
+                ; ENDPART
+tiny_scroller: ; >PART
                   subi.w #1,h_buf_count ; width of character
                   bpl.s scroller2
                   movea.l htext_ptr,a0
@@ -1262,10 +1262,10 @@ scroller2:        lea   tiny_h_buf,a1
                   move.w #16*20-1,d0
 
                   lea   h_list,a0       ; swap buffer pointers
-.x              SET 0
+swap_off set 0
                 REPT 16
-                  move.l .x+4(a0),.x(a0)
-.x              SET .x+8
+                  move.l swap_off+4(a0),swap_off(a0)
+swap_off set swap_off+8
                 ENDR
 
 syrinx:           move.w d0,z_buf_count
@@ -1282,22 +1282,22 @@ priests:          addq.l #4,(a0)
                   movea.l d1,a0
                   subq.l #4,a0
 
-y               SET 0
-z               SET 2           ; right side of shift buffer
+y set 0
+z set 2; right side of shift buffer
                 REPT 5
                   move.w z(a1),y(a0)
                   move.w z(a1),y+20*4(a0)
                   move.w z+4(a1),y+2(a0)
                   move.w z+4(a1),y+20*4+2(a0)
-y               SET y+2*20*4    ; 20 columns double buffer 2 planes
-z               SET z+8         ; next line of shift buffer
+y set y+2*20*4; 20 columns double buffer 2 planes
+z set z+8; next line of shift buffer
                 ENDR
                   movea.l d1,a1
 
                   movea.l screen1,a0
                   lea   195*160(a0),a0
                   lea   10*160(a0),a2
-z               SET 0
+z set 0
 scl2scr:        REPT 5
                   movem.l (a1)+,d0-d7/a3-a6
                   move.l d0,z(a0)
@@ -1322,11 +1322,11 @@ scl2scr:        REPT 5
                   move.l d6,z+8*18(a0)
                   move.l d7,z+8*19(a0)
                   lea   20*4(a1),a1     ; skip 20 columns of 2 planes
-z               SET z+160
+z set z+160
                 ENDR
                   rts
-                ENDPART
-                >PART 'different scan cases'
+                ; ENDPART
+                ; >PART 'different scan cases'
 
 f1:               addq.w #1,add_x
                   rts
@@ -1362,25 +1362,25 @@ f10:              move.w z_co,d0
 f10_1:            rts
 
 
-                ENDPART
+                ; ENDPART
 
 
-                DATA
+                data
 
-                >PART 'shit'
+                ; >PART 'shit'
 
 t_stack:        DC.L 0
 
-                ENDPART
-                >PART 'scroller'
+                ; ENDPART
+                ; >PART 'scroller'
 
-tprop_table:    DS.W 8,4
+tprop_table: dcb.w 8,4
                 DC.W 3
-                DS.W 3,4
+                dcb.w 3,4
                 DC.W 5,5
-                DS.W 5,4
+                dcb.w 5,4
                 DC.W 5,4,5,5,4,4,5,4,3
-                DS.W 8,4
+                dcb.w 8,4
                 DC.W 2,2,3
                 DC.W 4,3,3
                 DC.W 4,4
@@ -1411,14 +1411,14 @@ htext_ptr:      DC.L htext_tab
 
 
 
-                ENDPART
-                >PART 'screen'
+                ; ENDPART
+                ; >PART 'screen'
 
 
-col1            EQU $0212
-col2            EQU $0323
-col3            EQU $0545
-col4            EQU $0767
+col1 equ $0212
+col2 equ $0323
+col3 equ $0545
+col4 equ $0767
 
 
 
@@ -1434,8 +1434,8 @@ new_pal:        DC.W 0
                 ENDR
 
 
-                ENDPART
-                >PART 'scan tab'
+                ; ENDPART
+                ; >PART 'scan tab'
 scan_tab:
                 DC.L f1
                 DC.L f2
@@ -1448,19 +1448,19 @@ scan_tab:
                 DC.L f9
                 DC.L f10
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'exp/log data'
+                ; >PART 'exp/log data'
 
 
-log             EQU logexp
-exp             EQU logexp+gr2
-rot_cal_l       EQU (e_rot_cal-s_rot_cal)/2
+log equ logexp
+exp equ logexp+gr2
+rot_cal_l equ (e_rot_cal-s_rot_cal)/2
 
-                ENDPART
+                ; ENDPART
 
-                BSS
-                >PART 'init'
+                bss
+                ; >PART 'init'
 old_regs:       DS.L 100
 
                 DS.B 1024*2
@@ -1469,13 +1469,13 @@ stack:          DS.L 1
 ustack:         DS.L 1
                 DS.B 1024
 
-                ENDPART
-start_bss:      >PART 'shit'
+                ; ENDPART
+start_bss: ; >PART 'shit'
 
 vbl_count:      DS.W 1
 
-                ENDPART
-                >PART 'animation pars'
+                ; ENDPART
+                ; >PART 'animation pars'
 
 matrix:         DS.W 9
 rot_x:          DS.W 1
@@ -1492,8 +1492,8 @@ cur_matrix:     DS.L 1
 frame_c:        DS.W 1
 no_way:         DS.W 1
 
-                ENDPART
-                >PART 'coordinate tables'
+                ; ENDPART
+                ; >PART 'coordinate tables'
 
 log_frame:      DS.L 3*no_points
 log_matrix:     DS.L 9          ;space for matrix
@@ -1502,8 +1502,8 @@ code_b2:        DS.W no_points*2+1
 code_p1:        DS.L 1
 code_p2:        DS.L 1
 
-                ENDPART
-                >PART 'screen'
+                ; ENDPART
+                ; >PART 'screen'
 
 screen1:        DS.L 1
 screen2:        DS.L 1
@@ -1513,16 +1513,16 @@ raw_screen1:    DS.B 32000+256
                 DS.B 160        ;space
 raw_screen2:    DS.B 32000+256
 
-                ENDPART
-                >PART 'exponent/log tables'
+                ; ENDPART
+                ; >PART 'exponent/log tables'
 
 super_exp:      DS.L (gr2+gr)*6+gr+1
 calc_code:      DS.W rot_cal_l*no_points+4
 log_col:        DS.L gr_col*2
 screen_tab:     DS.W 32768
 
-                ENDPART
-                >PART 'scroller'
+                ; ENDPART
+                ; >PART 'scroller'
 h_buf_count:    DS.W 1
 z_buf_count:    DS.W 1
 tiny_h_buf:     DS.W 2*6*2
@@ -1543,23 +1543,23 @@ h_buf13:        DS.W 2*27*5*2
 h_buf14:        DS.W 2*27*5*2
 h_buf15:        DS.W 2*27*5*2
 h_buf16:        DS.W 2*27*5*2
-                ENDPART
-                >PART 'work space'
+                ; ENDPART
+                ; >PART 'work space'
 
 work:           DS.W 3*no_points
 
-                ENDPART
-                >PART 'animation frames'
+                ; ENDPART
+                ; >PART 'animation frames'
 
 frames:         DS.L no_frames*(3*no_points+9)
 
-                ENDPART
-                >PART 'fade tabs'
+                ; ENDPART
+                ; >PART 'fade tabs'
 
 fade_tab:       DS.W 16*16
 fade_c:         DS.W 1
 fade_flag:      DS.W 1
 
-                ENDPART
+                ; ENDPART
 end_bss:
                 END

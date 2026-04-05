@@ -1,6 +1,10 @@
 .DS_Store
+__pycache__/
 build/
-tools/
-scripts/
-Justfile
+tools/vendor/
 Tos_104.img
+hatari.log
+TOS_162.IMG
+SYNERGYA.MSA
+SYNERGYB.MSA
+3D.PRG

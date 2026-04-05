@@ -11,13 +11,13 @@
 * Finishing date  25-08-1993.
 *
 
-computer        EQU 3           ;(x -> (x-1) megabytes)
-object_nr       EQU 0
+computer equ 3;(x -> (x-1) megabytes)
+object_nr equ 0
 
-music           EQU 1
+music equ 1
 
 
-                >PART 'stucture remarks'
+                ; >PART 'stucture remarks'
 
 ;
 ;               Object = RECORD
@@ -157,61 +157,61 @@ music           EQU 1
 ;                       piece_i   := ind_count
 ;               END
 ;
-                ENDPART
-                >PART 'constants'
+                ; ENDPART
+                ; >PART 'constants'
 
-comp_off        EQU $100000*computer
+comp_off equ $100000*computer
 
-mid_x           EQU 160
-mid_y           EQU 100
-min_x           EQU 0
-max_x           EQU 320
-min_y           EQU 0
-max_y           EQU 200
+mid_x equ 160
+mid_y equ 100
+min_x equ 0
+max_x equ 320
+min_y equ 0
+max_y equ 200
 
-max_v           EQU 20
-max_p           EQU 100
-max_l           EQU 100
-max_c           EQU 100
-period          EQU 2048
-rip_len         EQU 360*2
+max_v equ 20
+max_p equ 100
+max_l equ 100
+max_c equ 100
+period equ 2048
+rip_len equ 360*2
 
-max_scan        EQU 400
-max_lin         EQU 400
-no_screens      EQU 2
+max_scan equ 400
+max_lin equ 400
+no_screens equ 2
 
-frame_size_1    EQU 3000
-frame_size_2    EQU 1000
-frame_off       EQU no_screens*8
-max_code        EQU 136
+frame_size_1 equ 3000
+frame_size_2 equ 1000
+frame_off equ no_screens*8
+max_code equ 136
 
-clip_space      EQU 1000
-clip_o          EQU clip_space*8
+clip_space equ 1000
+clip_o equ clip_space*8
 
-screen_size     EQU 160*200
-height          EQU max_y
-width_w         EQU max_x/16
+screen_size equ 160*200
+height equ max_y
+width_w equ max_x/16
 
-no_multi        EQU 4
+no_multi equ 4
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'constants'
-                PATH 'D:\RAPIDO.SSD\POLYGON\BINARY\'
-system          EQU 1
+                ; >PART 'constants'
+                ; PATH /Users/thomas/Projects/Atari/Megademo/Rapido.ssd/Polygon/Binary
+system equ 1
 
-                IFNE system
-                DEFAULT 1
-                OUTPUT 'D:\POLYGON.PRG'
-                ELSE
-                DEFAULT 2
-                OUTPUT 'D:\POLYGON.SYN'
-                ENDC
+                if system
+                ; DEFAULT 1
+                ; OUTPUT 'D:\POLYGON.PRG'
+                else
+                ; DEFAULT 2
+                ; OUTPUT 'D:\POLYGON.SYN'
+                endif
 
-                ENDPART
-                >PART 'base'
+                ; ENDPART
+                ; >PART 'base'
 
-                IFNE system
+                if system
                   bsr.s go_super
                   bsr   clear_bss
                   lea   stack,sp
@@ -226,7 +226,7 @@ system          EQU 1
                   bsr   flush_keyboard
                   bra.s go_user
 
-                OPT O-
+                .opt "~oall"
 
 go_super:         clr.l -(sp)
                   move.w #32,-(sp)
@@ -249,7 +249,7 @@ user_stack:       pea   0
                   clr.w -(sp)
                   trap  #1
 
-                OPT O+
+                .opt "+oall"
 
 save_regs:        lea   old_regs,a0
                   lea   $fffffa00.w,a1
@@ -324,7 +324,7 @@ clear_regs:       lea   $fffffa00.w,a0
                   move.l #trap0_rout,$80.w
                   rts
 
-                ELSE
+                else
 
                   move.l (sp),return_adr
 
@@ -339,7 +339,7 @@ exit2:            move  #$2700,sr
                   jmp   (a0)
 
 return_adr:     DS.L 1
-                ENDC
+                endif
 
 clear_bss:        lea   start_bss,a0
                   move.l #end_bss-start_bss-1,d0
@@ -365,9 +365,9 @@ flush_keyboard:   btst  #0,$fffffc00.w
 no_flush:         rts
 
 rte_rout:         rte
-                ENDPART
+                ; ENDPART
 
-                >PART 'tekstje'
+                ; >PART 'tekstje'
 
                 DC.B 'Hi there honourable hackers... this is the 3d part made by RAPIDO '
                 DC.B 'from SYNERGY...   '
@@ -435,25 +435,26 @@ rte_rout:         rte
 
                 EVEN
 
-                ENDPART
-                >PART 'music'
-music_play:     IFEQ music
-                IBYTES 'SCAV_RAP.MUS'
+                ; ENDPART
+                ; >PART 'music'
+music_play:
+if (music)=0
+                incbin "Binary/SCAV_RAP.MUS"
 
-                ENDC
+                endif
                 EVEN
 music_flag:     DS.W 1
-                ENDPART
+                ; ENDPART
 
-                PATH 'D:\RAPIDO.SSD\POLYGON\BINARY\'
-fade_tab:       DS.B 768        ;IBYTES 'ALL2.INL'
-font:           IBYTES '3D_FONT.BIN'
+                ; PATH /Users/thomas/Projects/Atari/Megademo/Rapido.ssd/Polygon/Binary
+fade_tab: incbin "Binary/All.inl"
+font: incbin "Binary/3D_FONT.BIN"
 
-trap0_rout:     >PART
+trap0_rout: ; >PART
                   move.w #$2300,(sp)
                   rte
-                ENDPART
-swap_flexible:  >PART
+                ; ENDPART
+swap_flexible: ; >PART
 
                   move.w vbl_flag(pc),d0
                   beq.s flex_wait_2
@@ -477,13 +478,13 @@ no_wait:          move.l screen2,d0
                   clr.w vbl_flag
                   rts
 
-                ENDPART
+                ; ENDPART
 
 ****************************       SEA OBJECT      *******************************
 
-                >PART 'sea tables'
+                ; >PART 'sea tables'
 
-kwal_y          EQU 8192/4-500
+kwal_y equ 8192/4-500
 
 
 sea_table:      DC.W 130
@@ -700,20 +701,20 @@ sea_table:      DC.W 130
                 DC.W -1
 
 
-                ENDPART
-                >PART 'kwal'
+                ; ENDPART
+                ; >PART 'kwal'
 
-                BASE DC.W,kwal1
+                ; BASE DC.W,kwal1
 
-kwal1:          DC.W init_kwal
-                DC.W do_kwal
-                DC.W kwal_x_p
-                DC.W kwal_y_p
-                DC.W kwal_z_p
-                DC.W kwal_3_p
-                DC.W 1
-                DC.W kwal_p_p
-                DC.W kwal_l_p
+kwal1: dc.w init_kwal-kwal1
+                dc.w do_kwal-kwal1
+                dc.w kwal_x_p-kwal1
+                dc.w kwal_y_p-kwal1
+                dc.w kwal_z_p-kwal1
+                dc.w kwal_3_p-kwal1
+                dc.w 1
+                dc.w kwal_p_p-kwal1
+                dc.w kwal_l_p-kwal1
 
 init_kwal:        movea.w #kwal_anim-kwal1,a0
                   move.w #17,-(sp)
@@ -721,89 +722,89 @@ init_kwal:        movea.w #kwal_anim-kwal1,a0
                   addq.l #2,sp
                   rts
 
-kwal_x_p:       DC.W 0
-                DC.W 2,115,277
+kwal_x_p: dc.w 0
+                dc.w 2, 115, 277
 
-kwal_y_p:       DC.W 0
-                DC.W 2,-115,-277
+kwal_y_p: dc.w 0
+                dc.w 2, -115, -277
 
-kwal_z_p:       DC.W 150
-                DC.W 1,-300
+kwal_z_p: dc.w 150
+                dc.w 1, -300
 
-kwal_3_p:       DC.W 9
-                DC.W -12,24,0
-                DC.W 12,24,0
-                DC.W 24,12,0
-                DC.W 24,-12,0
-                DC.W 12,-24,0
-                DC.W -12,-24,0
-                DC.W -24,-12,0
-                DC.W -24,12,0
-                DC.W 0,0,12
+kwal_3_p: dc.w 9
+                dc.w -12, 24, 0
+                dc.w 12, 24, 0
+                dc.w 24, 12, 0
+                dc.w 24, -12, 0
+                dc.w 12, -24, 0
+                dc.w -12, -24, 0
+                dc.w -24, -12, 0
+                dc.w -24, 12, 0
+                dc.w 0, 0, 12
 
-kwal_l_p:       DC.W 0
+kwal_l_p: dc.w 0
 
-kwal_p_p:       DC.W 4
-                DC.W kwal_p_1
-                DC.W kwal_p_2
-                DC.W kwal_p_3
-                DC.W kwal_p_4
+kwal_p_p: dc.w 4
+                dc.w kwal_p_1-kwal1
+                dc.w kwal_p_2-kwal1
+                dc.w kwal_p_3-kwal1
+                dc.w kwal_p_4-kwal1
 
-kwal_p_1:       DC.W 1
-                DC.W 0
-                DC.W 1
-                DC.W 0
-                DC.W kwal_p_nor
-                DC.W kwal_p_rev
-                DC.W 32,0
-                DC.W 0,4
-                DC.W 3
-                DC.W 0,-1,4,-1,32,-1
+kwal_p_1: dc.w 1
+                dc.w 0
+                dc.w 1
+                dc.w 0
+                dc.w kwal_p_nor-kwal1
+                dc.w kwal_p_rev-kwal1
+                dc.w 32, 0
+                dc.w 0, 4
+                dc.w 3
+                dc.w 0, -1, 4, -1, 32, -1
 
-kwal_p_2:       DC.W 2
-                DC.W 0
-                DC.W 1
-                DC.W 0
-                DC.W kwal_p_nor
-                DC.W kwal_p_rev
-                DC.W 32,8
-                DC.W 8,12
-                DC.W 3
-                DC.W 8,-1,12,-1,32,-1
+kwal_p_2: dc.w 2
+                dc.w 0
+                dc.w 1
+                dc.w 0
+                dc.w kwal_p_nor-kwal1
+                dc.w kwal_p_rev-kwal1
+                dc.w 32, 8
+                dc.w 8, 12
+                dc.w 3
+                dc.w 8, -1, 12, -1, 32, -1
 
-kwal_p_3:       DC.W 3
-                DC.W 0
-                DC.W 1
-                DC.W 0
-                DC.W kwal_p_nor
-                DC.W kwal_p_rev
-                DC.W 32,16
-                DC.W 16,20
-                DC.W 3
-                DC.W 16,-1,20,-1,32,-1
+kwal_p_3: dc.w 3
+                dc.w 0
+                dc.w 1
+                dc.w 0
+                dc.w kwal_p_nor-kwal1
+                dc.w kwal_p_rev-kwal1
+                dc.w 32, 16
+                dc.w 16, 20
+                dc.w 3
+                dc.w 16, -1, 20, -1, 32, -1
 
-kwal_p_4:       DC.W 4
-                DC.W 0
-                DC.W 1
-                DC.W 0
-                DC.W kwal_p_nor
-                DC.W kwal_p_rev
-                DC.W 32,24
-                DC.W 24,28
-                DC.W 3
-                DC.W 24,-1,28,-1,32,-1
+kwal_p_4: dc.w 4
+                dc.w 0
+                dc.w 1
+                dc.w 0
+                dc.w kwal_p_nor-kwal1
+                dc.w kwal_p_rev-kwal1
+                dc.w 32, 24
+                dc.w 24, 28
+                dc.w 3
+                dc.w 24, -1, 28, -1, 32, -1
 
 kwal_p_nor:       move.w #4,6(a0)
                   rts
 kwal_p_rev:       move.w #6,6(a0)
                   rts
 
-k_b1            EQU $24
-k_b2            EQU $25
-k_c1            EQU $0600
-k_c2            EQU $0300
-k_c3            EQU $60
-k_c4            EQU $30
+k_b1 equ $24
+k_b2 equ $25
+k_c1 equ $0600
+k_c2 equ $0300
+k_c3 equ $60
+k_c4 equ $30
 
 
 do_kwal:          move.w #k_b1,(a5)+
@@ -831,11 +832,11 @@ do_kwal:          move.w #k_b1,(a5)+
                   addq.l #2,sp
                   rts
 
-kwal_anim:      DC.W 0
-                DC.W kwal_1
-                DC.W 10000
-                DC.W kwal_2
-                DC.W -1
+kwal_anim: dc.w 0
+                dc.w kwal_1-kwal1
+                dc.w 10000
+                dc.w kwal_2-kwal1
+                dc.w -1
 
 kwal_0:           rts
 
@@ -1000,128 +1001,128 @@ swim:             lea   swim_p(pc),a1
                   lea   16(sp),sp
                   rts
 
-kwal_p:         DCB.W 5
-swim_p:         DCB.W 9
+kwal_p: dcb.w 5,0
+swim_p: dcb.w 9,0
 
-                BASE DC.W,OFF
+                ; BASE DC.W,OFF
 
 
 ;                PATH 'D:\RAPIDO.SSD\POLYGON\OBJECTS\'
 
 
 
-                ENDPART
-                >PART 'cube'
+                ; ENDPART
+                ; >PART 'cube'
 
-                BASE DC.W,cube
+                ; BASE DC.W,cube
 
-cube:           DC.W init_cube
-                DC.W do_cube
-                DC.W cube_x_p
-                DC.W cube_y_p
-                DC.W cube_z_p
-                DC.W cube_3_p
-                DC.W 12
-                DC.W cube_p_p
-                DC.W cube_l_p
+cube: dc.w init_cube-cube
+                dc.w do_cube-cube
+                dc.w cube_x_p-cube
+                dc.w cube_y_p-cube
+                dc.w cube_z_p-cube
+                dc.w cube_3_p-cube
+                dc.w 12
+                dc.w cube_p_p-cube
+                dc.w cube_l_p-cube
 
 init_cube:        rts
 
-cube_x_p:       DC.W 0
-                DC.W 1,500
+cube_x_p: dc.w 0
+                dc.w 1, 500
 
-cube_y_p:       DC.W 0
-                DC.W 1,-500
+cube_y_p: dc.w 0
+                dc.w 1, -500
 
-cube_z_p:       DC.W 0
-                DC.W 1,500
+cube_z_p: dc.w 0
+                dc.w 1, 500
 
-cube_3_p:       DC.W 8
+cube_3_p: dc.w 8
 
-                DC.W -12,-12,-12
-                DC.W 12,-12,-12
-                DC.W 12,-12,12
-                DC.W -12,-12,12
-                DC.W -12,12,-12
-                DC.W 12,12,-12
-                DC.W 12,12,12
-                DC.W -12,12,12
+                dc.w -12, -12, -12
+                dc.w 12, -12, -12
+                dc.w 12, -12, 12
+                dc.w -12, -12, 12
+                dc.w -12, 12, -12
+                dc.w 12, 12, -12
+                dc.w 12, 12, 12
+                dc.w -12, 12, 12
 
-cube_p_p:       DC.W 6
-                DC.W cube_pl_1
-                DC.W cube_pl_2
-                DC.W cube_pl_3
-                DC.W cube_pl_4
-                DC.W cube_pl_5
-                DC.W cube_pl_6
+cube_p_p: dc.w 6
+                dc.w cube_pl_1-cube
+                dc.w cube_pl_2-cube
+                dc.w cube_pl_3-cube
+                dc.w cube_pl_4-cube
+                dc.w cube_pl_5-cube
+                dc.w cube_pl_6-cube
 
-cube_l_p:       DC.W 0
+cube_l_p: dc.w 0
 
-cube_pl_1:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 6
-                DC.W cube_p_1_nor
-                DC.W cube_p_1_rev
-                DC.W 16,4
-                DC.W 20,0
-                DC.W 4
-                DC.W 16,16,20,36,4,0,0,32
+cube_pl_1: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 6
+                dc.w cube_p_1_nor-cube
+                dc.w cube_p_1_rev-cube
+                dc.w 16, 4
+                dc.w 20, 0
+                dc.w 4
+                dc.w 16, 16, 20, 36, 4, 0, 0, 32
 
-cube_pl_2:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 6
-                DC.W cube_p_1_rev
-                DC.W cube_p_1_nor
-                DC.W 24,12
-                DC.W 28,8
-                DC.W 4
-                DC.W 24,24,28,44,12,8,8,40
+cube_pl_2: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 6
+                dc.w cube_p_1_rev-cube
+                dc.w cube_p_1_nor-cube
+                dc.w 24, 12
+                dc.w 28, 8
+                dc.w 4
+                dc.w 24, 24, 28, 44, 12, 8, 8, 40
 
-cube_pl_3:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 4
-                DC.W cube_p_2_nor
-                DC.W cube_p_2_rev
-                DC.W 20,8
-                DC.W 24,4
-                DC.W 4
-                DC.W 20,20,24,40,8,4,4,36
+cube_pl_3: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 4
+                dc.w cube_p_2_nor-cube
+                dc.w cube_p_2_rev-cube
+                dc.w 20, 8
+                dc.w 24, 4
+                dc.w 4
+                dc.w 20, 20, 24, 40, 8, 4, 4, 36
 
-cube_pl_4:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 4
-                DC.W cube_p_2_rev
-                DC.W cube_p_2_nor
-                DC.W 28,0
-                DC.W 16,12
-                DC.W 4
-                DC.W 28,28,16,32,0,12,12,44
+cube_pl_4: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 4
+                dc.w cube_p_2_rev-cube
+                dc.w cube_p_2_nor-cube
+                dc.w 28, 0
+                dc.w 16, 12
+                dc.w 4
+                dc.w 28, 28, 16, 32, 0, 12, 12, 44
 
-cube_pl_5:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 2
-                DC.W cube_p_3_nor
-                DC.W cube_p_3_rev
-                DC.W 28,20
-                DC.W 24,16
-                DC.W 4
-                DC.W 28,24,24,20,20,16,16,28
+cube_pl_5: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 2
+                dc.w cube_p_3_nor-cube
+                dc.w cube_p_3_rev-cube
+                dc.w 28, 20
+                dc.w 24, 16
+                dc.w 4
+                dc.w 28, 24, 24, 20, 20, 16, 16, 28
 
-cube_pl_6:      DC.W 0
-                DC.W 0
-                DC.W 0
-                DC.W 2
-                DC.W cube_p_3_rev
-                DC.W cube_p_3_nor
-                DC.W 0,8
-                DC.W 4,12
-                DC.W 4
-                DC.W 0,0,4,4,8,8,12,12
+cube_pl_6: dc.w 0
+                dc.w 0
+                dc.w 0
+                dc.w 2
+                dc.w cube_p_3_rev-cube
+                dc.w cube_p_3_nor-cube
+                dc.w 0, 8
+                dc.w 4, 12
+                dc.w 4
+                dc.w 0, 0, 4, 4, 8, 8, 12, 12
 
 cube_p_1_nor:     move.l a0,-(sp)
                   lea   cube_col(pc),a0
@@ -1154,12 +1155,12 @@ cube_p_3_rev:     move.l a0,-(sp)
                   movea.l (sp)+,a0
                   rts
 
-cube_c0         EQU $0641
-cube_c1         EQU $0412
-cube_c2         EQU $0573
-cube_c3         EQU $0346
-cube_c4         EQU $0323
-cube_c5         EQU $00
+cube_c0 equ $0641
+cube_c1 equ $0412
+cube_c2 equ $0573
+cube_c3 equ $0346
+cube_c4 equ $0323
+cube_c5 equ $00
 
 
 do_cube:          move.w #cube_c5,(a5)+
@@ -1178,15 +1179,15 @@ do_cube:          move.w #cube_c5,(a5)+
                   move.w #cube_c4,(a5)+
                   rts
 
-cube_col:       DCB.W 3
+cube_col: dcb.w 3,0
 
-                BASE DC.W,OFF
+                ; BASE DC.W,OFF
 
-                ENDPART
+                ; ENDPART
 
 ***************************** DATA TOTAL SEQUENCER ****************************
 
-                >PART 'main seq'
+                ; >PART 'main seq'
 
 go:
 
@@ -1621,7 +1622,7 @@ cube1:
                 DC.W 1
                 DC.L wait
 
-sea_k           EQU 20
+sea_k equ 20
 
 sea:
                 DC.W 1
@@ -2211,8 +2212,8 @@ obj_t:          DC.L go_t
 
 
 
-                ENDPART
-                >PART 'calc raptale/text'
+                ; ENDPART
+                ; >PART 'calc raptale/text'
 
 rap_text:       DC.W 1
                 DC.L init_rapt
@@ -2318,81 +2319,81 @@ rap_pars:
 
 
 rap_talk:
-go_t:           DC.B 7," SORT OUT THOSE",0
-                DC.B 7+8,"  TRANSPARANT",0
-                DC.B 7,"    POLYGONS",-1
+go_t: dc.b 7, ' SORT OUT THOSE', 0
+                dc.b 7+8, '  TRANSPARANT', 0
+                dc.b 7, '    POLYGONS', -1
 
 tri_t:          DC.B 0,0
-                DC.B 7+8,"    BIST DU",0
-                DC.B 7,"  LEBENSMUEDE?",-1
+                dc.b 7+8, '    BIST DU', 0
+                dc.b 7, '  LEBENSMUEDE?', -1
 
 spacy_t:        DC.B 0,0
-                DC.B 7+8,"   MAKE MY EYES",0
-                DC.B 7,"      BELIEVE",-1
+                dc.b 7+8, '   MAKE MY EYES', 0
+                dc.b 7, '      BELIEVE', -1
 
-see_t:          DC.B 7,"  WHAT IS THAT?",0
-                DC.B 7," I AM SURE I SAW",0
-                DC.B 7,"    IT MORPH!",-1
+see_t: dc.b 7, '  WHAT IS THAT?', 0
+                dc.b 7, ' I AM SURE I SAW', 0
+                dc.b 7, '    IT MORPH!', -1
 
 sauc_t:         DC.B 0,0
-                DC.B 7,"  IL PENDOLO DI",0
-                DC.B 7+8,"    FOUCAULT ",-65281
+                dc.b 7, '  IL PENDOLO DI', 0
+                dc.b 7+8, '    FOUCAULT ', -1
 
 navo_t:         DC.B 0,0
-                DC.B 7,"  LEKKER VLIEGEN",0
-                DC.B 7,"     TRALALA!",-1
+                dc.b 7, '  LEKKER VLIEGEN', 0
+                dc.b 7, '     TRALALA!', -1
 
 ship1_t:        DC.B 0,0
-                DC.B 7,"     EYES OF",0
-                DC.B 7+8,"     A DICE",-65281
+                dc.b 7, '     EYES OF', 0
+                dc.b 7+8, '     A DICE', -1
 
 dice_t:         DC.B 0,0
                 DC.B 0,0
-                DC.B 7," OOHH  MAGIC BOX",0
-                DC.B 7,"   OF PANDORA!",-1
+                dc.b 7, ' OOHH  MAGIC BOX', 0
+                dc.b 7, '   OF PANDORA!', -1
 
 cube1_t:        DC.B 0,0
-                DC.B 7+8,"  AH BLUE SEA",0
-                DC.B 7,"  OH BIG OCEAN",-1
+                dc.b 7+8, '  AH BLUE SEA', 0
+                dc.b 7, '  OH BIG OCEAN', -1
 
 sea_t:          DC.B 0,0
-                DC.B 7+8,"    JUST ONE",0
-                DC.B 7,"   SNOTTY DROP",-1
+                dc.b 7+8, '    JUST ONE', 0
+                dc.b 7, '   SNOTTY DROP', -1
 
-smack_t:        DC.B 7," WHAT I WOULD DO",0
-                DC.B 7,"  FOR A COTTAGE",0
-                DC.B 7,"     AT SEA?",-1
+smack_t: dc.b 7, ' WHAT I WOULD DO', 0
+                dc.b 7, '  FOR A COTTAGE', 0
+                dc.b 7, '     AT SEA?', -1
 
 huisje_t:       DC.B 0,0
-                DC.B 7+12," IT FLIES LIKE",0
-                DC.B 7+12,"    A DREAM",-65281
+                dc.b 7+12, ' IT FLIES LIKE', 0
+                dc.b 7+12, '    A DREAM', -1
 
-wars_t:         DC.B 7," YOU DO NOT HAVE",0
-                DC.B 7+8,"THE MONEY TO BUY",0
-                DC.B 7+8,"ME BIG DIAMONDS!",-65281
+wars_t: dc.b 7, ' YOU DO NOT HAVE', 0
+                dc.b 7+8, 'THE MONEY TO BUY', 0
+                dc.b 7+8, 'ME BIG DIAMONDS!', -1
 
-glan_t:         DC.B 7,"AND SHE SHOWED ME",0
-                DC.B 7,"HER PLATTER OF MY",0
-                DC.B 7," FAVOURITE FISH!",-1
+glan_t: dc.b 7, 'AND SHE SHOWED ME', 0
+                dc.b 7, 'HER PLATTER OF MY', 0
+                dc.b 7, ' FAVOURITE FISH!', -1
 
-try_t:                                  ;       DC.B 0,0
-                DC.B 7," GO FORTH AND BE",0
-                DC.B 7,"   A BRANCHING",0
-                DC.B 7+8,"    PROCESS!",-65281
+try_t: ;       DC.B 0,0
+                dc.b 7, ' GO FORTH AND BE', 0
+                dc.b 7, '   A BRANCHING', 0
+                dc.b 7+8, '    PROCESS!', -1
 
-stuit_t:        DC.B 7+8,"  AFTER A WILD",0
-                DC.B 7+8,"CHASE THE POLICE",0
-                DC.B 7+8,"CAUGHT THE THIEF",0
-                DC.B 7+8,"  NEAR NEPTUNE",-65281
+stuit_t: dc.b 7+8, '  AFTER A WILD', 0
+                dc.b 7+8, 'CHASE THE POLICE', 0
+                dc.b 7+8, 'CAUGHT THE THIEF', 0
+                dc.b 7+8, '  NEAR NEPTUNE', -1
 
 tar_t:
                 DC.B 0,0
-                DC.B 7+8,"   SAY CHEESE",0
-                DC.B 7,"   MR CRAPMAN!",-1
+                dc.b 7+8, '   SAY CHEESE', 0
+                dc.b 7, '   MR CRAPMAN!', -1
 chees_t:
                 DC.B 0,0
-                DC.B 7,"USE FUNCTION KEYS",0
-                DC.B 7,"TO CONTROL CUBOID",-1
+                dc.b 7, 'USE FUNCTION KEYS', 0
+                dc.b 7, 'TO CONTROL CUBOID', -1
 
 trans_l:        REPT 33
                 DC.B 0
@@ -2406,17 +2407,17 @@ trans_l:        REPT 33
                 DC.B 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
                 DC.B 23,24,25,26
 
-                ENDPART
+                ; ENDPART
 
 
-                BASE A6,parameters ;index for parameter block
+                ; BASE A6,parameters
 
 
 main:             bsr   init_screen
-                IFEQ music
+                if (music)=0
                   jsr   music_play
                   sf    music_flag
-                ENDC
+                endif
                   bsr   init
 
                   bsr   init_rap
@@ -2473,7 +2474,7 @@ space:            bsr   init_mfp_4
                   bsr   init_mfp_3
                   bra.s again
 
-kill_all:       >PART 'kill all work'
+kill_all: ; >PART 'kill all work'
                   bsr   init_mfp_4
                   moveq #8-1,d0
                   moveq #0,d1
@@ -2482,11 +2483,11 @@ cl_pa:            move.l d1,(a0)+
                   dbra  d0,cl_pa
                   bsr   clear_screens
                   rts
-                ENDPART
+                ; ENDPART
 
 ****************************** TEXT AND RAPTALE  ********************************
 
-init_rap:       >PART 'init raptale'
+init_rap: ; >PART 'init raptale'
                   bsr   calc_p_rap
                   bsr.s init_rap_s
                   lea   rap_b1_c,a0
@@ -2504,14 +2505,14 @@ init_rap:       >PART 'init raptale'
                   movea.l object_nr*4(a0),a0
                   move.l a0,cur_rap_text
                   rts
-                ENDPART
-init_rap_s:     >PART 'init raptale sequence'
+                ; ENDPART
+init_rap_s: ; >PART 'init raptale sequence'
                   move.w #1,rap_count
                   lea   rap_text(pc),a0
                   move.l a0,cur_rap_p
                   rts
-                ENDPART
-next_rap:       >PART 'do next raptale'
+                ; ENDPART
+next_rap: ; >PART 'do next raptale'
 
                   subq.w #1,rap_count   ;next vbl
                   bne.s next_rap_2      ;if still left jump
@@ -2530,9 +2531,9 @@ next_rap_2:       movea.l cur_rap_r,a0  ;fetch routine
                   jsr   (a0)            ;jump to it
                   rts                   ;bye
 
-                ENDPART
+                ; ENDPART
 
-calc_l_rap:     >PART 'calc on line of a raptale'
+calc_l_rap: ; >PART 'calc on line of a raptale'
 
 ;calculates a fast rap-tale
 
@@ -2671,8 +2672,8 @@ pic_3:            or.w  d5,(a5)+        ;
                   or.w  d5,(a5)         ;
 next_p_e:         dbra  d7,next_p       ;
 rapt_end:         rts
-                ENDPART
-calc_p_rap:     >PART 'point raptable'
+                ; ENDPART
+calc_p_rap: ; >PART 'point raptable'
                   lea   point_rap,a0
                   moveq #0,d3
                   move.w #20-1,d0
@@ -2685,9 +2686,9 @@ calc_p_rap_p:     move.w d2,(a0)+
                   addq.w #4,d3
                   dbra  d0,calc_p_rap_w
                   rts
-                ENDPART
+                ; ENDPART
 
-init_rapt:      >PART 'init precalc raptale'
+init_rapt: ; >PART 'init precalc raptale'
 
                   lea   rap_tale,a0
                   lea   rap_pars_p,a2
@@ -2724,8 +2725,8 @@ init_rapt:      >PART 'init precalc raptale'
                   ext.w d0
                   move.w d0,cur_rap_x
                   rts
-                ENDPART
-next_rapt:      >PART 'next precalc raptale'
+                ; ENDPART
+next_rapt: ; >PART 'next precalc raptale'
                   addi.l #80,cur_rap_lin
                   movea.l cur_rap_lin,a6
                   moveq #0,d0
@@ -2743,8 +2744,8 @@ next_rapt:      >PART 'next precalc raptale'
                 ENDR
                   bsr   calc_l_rap
                   rts
-                ENDPART
-copy_rapt:      >PART 'copy raptale to buffers'
+                ; ENDPART
+copy_rapt: ; >PART 'copy raptale to buffers'
                   movea.l rap_b1_c_p,a0
                   movea.l rap_b2_c_p,a1
                   moveq #0,d0
@@ -2766,8 +2767,8 @@ copy_rapt_l:      movem.l d0-d6/a2-a4,(a0)
                   lea   80(a1),a1
                   dbra  d7,copy_rapt_l
                   rts
-                ENDPART
-do_rapt:        >PART 'do precalc on text'
+                ; ENDPART
+do_rapt: ; >PART 'do precalc on text'
                   tst.w no_rapt
                   bne.s do_rapt_e
                   movea.l cur_rap_text,a5
@@ -2813,8 +2814,8 @@ do_rapt_e:        rts
 do_rapt_end:      move.l a5,cur_rap_text
                   move.w #1,no_rapt
                   rts
-                ENDPART
-print_char:     >PART 'print character'
+                ; ENDPART
+print_char: ; >PART 'print character'
 
 *a0 destination screen
 
@@ -2854,8 +2855,8 @@ pr_next_l:        moveq #0,d2
                   movem.w (sp)+,d0-d2
                   rts
 
-                ENDPART
-random:         >PART 'random generator'
+                ; ENDPART
+random: ; >PART 'random generator'
                   move.l d6,-(sp)
                   move.l seed,d6
                   move.w d6,d7
@@ -2872,12 +2873,12 @@ random:         >PART 'random generator'
                   and.w #3,d7
                   move.l (sp)+,d6
                   rts
-                ENDPART
+                ; ENDPART
 
 ************************** TOTAL SEQUENCER ROUTINES ****************************
 
 
-init_total_seq: >PART 'init total sequence'
+init_total_seq: ; >PART 'init total sequence'
                   clr.w exit            ;no exit
                   move.w #1,go_do_it    ;
                   move.w #50,line_add   ;
@@ -2895,8 +2896,8 @@ init_total_seq: >PART 'init total sequence'
                   move.l a0,objects_p   ;
                   bsr.s calc_total_seq  ;
                   rts
-                ENDPART
-calc_total_seq: >PART 'calculate total sequence'
+                ; ENDPART
+calc_total_seq: ; >PART 'calculate total sequence'
 
                   bsr.s calc_t_seq      ;else calc sequence event
                   tst.w no_obj_c        ;
@@ -2907,8 +2908,8 @@ calc_total_seq_a: movea.l buffer_slot(pc),a0 ;jump to current object buffer rout
 calc_total_seq_e: addq.w #1,no_of_vbls  ;
                   rts                   ;
 
-                ENDPART
-calc_t_seq:     >PART 'calc sequence event'
+                ; ENDPART
+calc_t_seq: ; >PART 'calc sequence event'
                   lea   actual_ev(pc),a1
                   movea.l (a1),a5
                   cmpa.l #event_buf_e,a5
@@ -2935,8 +2936,8 @@ calc_t_seq_3:     movea.l cur_main_r(pc),a1
 calc_t_seq_4:     move.w #1,exit
                   rts
 
-                ENDPART
-buffer_cube:    >PART 'special single object'
+                ; ENDPART
+buffer_cube: ; >PART 'special single object'
                   bsr   buffer_obj
                   lea   no_of_vbls,a0
 buffer_cube_2:    move.w (a0),d0
@@ -2944,9 +2945,9 @@ buffer_cube_2:    move.w (a0),d0
                   bgt.s buffer_cube_2
                   addq.w #1,(a0)
                   rts
-                ENDPART
+                ; ENDPART
 
-                >PART 'all main sequencer routines'
+                ; >PART 'all main sequencer routines'
 
 start_go:         tst.w go_do_it
                   beq.s start_go
@@ -3038,14 +3039,14 @@ s_squash:         move.w #8*4,(a5)+
                   rts
 squash:           move.w #9*4,(a5)+
                   lea   parameters(pc),a6
-                  move.w s_y_min(a6),d0
-                  subi.w #159,squash_c(a6)
+                  move.w s_y_min-parameters(a6),d0
+                  subi.w #159,squash_c-parameters(a6)
                   addq.w #1,d0
                   move.w d0,d1
-                  add.w s_y_max(a6),d1
+                  add.w s_y_max-parameters(a6),d1
                   lsr.w #1,d1
-                  move.w d0,s_y_min(a6)
-                  move.w d1,y_m(a6)
+                  move.w d0,s_y_min-parameters(a6)
+                  move.w d1,y_m-parameters(a6)
                   rts
 s_fade_out:       move.w #10*4,(a5)+
                   rts
@@ -3062,18 +3063,18 @@ idle_off:         move.w #1,idle
                   rts
 
 enlar_coor:       lea   parameters(pc),a6
-                  move.w s_y_max(a6),d0
-                  addi.w #159,squash_c(a6)
+                  move.w s_y_max-parameters(a6),d0
+                  addi.w #159,squash_c-parameters(a6)
                   addq.w #1,d0
                   move.w d0,d1
                   addq.w #1,d1
                   lsr.w #1,d1
-                  move.w d0,s_y_max(a6)
-                  move.w d1,y_m(a6)
+                  move.w d0,s_y_max-parameters(a6)
+                  move.w d1,y_m-parameters(a6)
                   rts
 
-                ENDPART
-                >PART 'all vbl sequencer routines'
+                ; ENDPART
+                ; >PART 'all vbl sequencer routines'
 
 start_go_v:       lea   vbl_slots(pc),a5
                   lea   do_vbl(pc),a3
@@ -3229,9 +3230,9 @@ wait_v:           move.w #1,go_do_it
                   rts
 
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'special vbls routines'
+                ; >PART 'special vbls routines'
 
 do_text:          tst.w next_scr
                   beq.s do_text_0
@@ -3253,7 +3254,7 @@ do_text_2:        movea.l rap_b2_a_p,a1
 do_text_3:        rts
 
 
-add_line_1:                             ;   bsr   do_text
+add_line_1: ;   bsr   do_text
                   move.w line_add(pc),d1
                   movea.l screen1,a0
                   lea   mul_160,a2
@@ -3275,7 +3276,7 @@ add_line_1:                             ;   bsr   do_text
                 ENDR
                   rts
 
-add_line_2:                             ;  bsr   do_text
+add_line_2: ;  bsr   do_text
                   move.w line_add(pc),d1
                   movea.l screen1,a0
                   lea   mul_160,a2
@@ -3410,7 +3411,7 @@ fader:            lea   new_buf(pc),a0
                   move.w fade_gr(pc),d0
                   bsr   gr_fader
                   rts
-copy_pal:                               ; movem.l new_buf,d0-d7
+copy_pal: ; movem.l new_buf,d0-d7
 ;movem.l d0-d7,new_buf2
                   rts
 
@@ -3535,9 +3536,9 @@ print_rap_l:      movem.l (a1)+,d0-d6/a2-a4
                   lea   10*8(a0),a0
 print_rap_l_e:    dbra  d7,print_rap_l
 print_rap_e:      rts
-                ENDPART
+                ; ENDPART
 
-next_event:     >PART 'next event'
+next_event: ; >PART 'next event'
                   tst.w idle            ;
                   beq.s next_event_3    ;
 ;                  illegal
@@ -3570,8 +3571,8 @@ next_event_3:     rts
 
 next_event_2:     rts
 
-                ENDPART
-next_object:    >PART 'next object'
+                ; ENDPART
+next_object: ; >PART 'next object'
                   lea   objects_p(pc),a1
                   lea   obj,a2
                   movea.l a2,a3
@@ -3583,8 +3584,8 @@ next_object:    >PART 'next object'
                   move.l a0,(a1)
                   bsr   init_object
                   rts
-                ENDPART
-next_kwal:      >PART 'init kwal'
+                ; ENDPART
+next_kwal: ; >PART 'init kwal'
 
                   addq.l #4,objects_p
                   lea   obj,a0
@@ -3602,9 +3603,9 @@ kwal_copy:        move.l (a0)+,d0
                   dbra  d1,kwal_copy
                   bsr   init_sea
                   rts
-                ENDPART
+                ; ENDPART
 
-init_screen:    >PART
+init_screen: ; >PART
                   move.w #0,d0
                   lea   new_buf2(pc),a0
                   move.w #16-1,d1
@@ -3623,8 +3624,8 @@ col_l:            move.w d0,(a0)+
                   stop  #$2300
                   bsr   clear_screens
                   rts
-                ENDPART
-set_screen:     >PART
+                ; ENDPART
+set_screen: ; >PART
                   movea.l screen1,a0
                   movea.l screen2,a1
                   move.w #8000-1,d0
@@ -3633,23 +3634,23 @@ s_loop:           move.l d1,(a0)+
                   move.l d1,(a1)+
                   dbra  d0,s_loop
                   rts
-                ENDPART
-swap_screens:   >PART
+                ; ENDPART
+swap_screens: ; >PART
                   move.l screen1,d0
                   move.l screen2,screen1
                   move.l d0,screen2
                   lsr.w #8,d0
                   move.l d0,$ffff8200.w
                   rts
-                ENDPART
-init_mfp_0:     >PART
+                ; ENDPART
+init_mfp_0: ; >PART
                   clr.w vbl_flag
                   move  #$2700,sr
                   move.l #rte_rout,$70.w
                   move  #$2300,sr
                   rts
-                ENDPART
-init_mfp_1:     >PART
+                ; ENDPART
+init_mfp_1: ; >PART
                   clr.w vbl_flag
                   lea   vbl_slots(pc),a0
                   clr.w (a0)
@@ -3660,8 +3661,8 @@ init_mfp_1:     >PART
                   move.l #trap0_rout,$80.w
                   move  #$2300,sr
                   rts
-                ENDPART
-init_mfp_2:     >PART
+                ; ENDPART
+init_mfp_2: ; >PART
                   clr.w vbl_flag
                   clr.w go_do_it
                   move.w #7*50,wait_v2
@@ -3669,22 +3670,22 @@ init_mfp_2:     >PART
                   move.l #vbl_rout_3,$70.w
                   move  #$2300,sr
                   rts
-                ENDPART
-init_mfp_3:     >PART
+                ; ENDPART
+init_mfp_3: ; >PART
                   clr.w vbl_flag
                   move  #$2700,sr
                   move.l #vbl_two,$70.w
                   move  #$2300,sr
                   rts
-                ENDPART
-init_mfp_4:     >PART
+                ; ENDPART
+init_mfp_4: ; >PART
                   clr.w vbl_flag
                   move  #$2700,sr
                   move.l #vbl_music,$70.w
                   move  #$2300,sr
                   rts
-                ENDPART
-clear_screens:  >PART
+                ; ENDPART
+clear_screens: ; >PART
                   movea.l screen1,a0
                   movea.l screen2,a1
                   move.w #(200)*40-1,d0
@@ -3693,16 +3694,16 @@ loop:             move.l d1,(a0)+
                   move.l d1,(a1)+
                   dbra  d0,loop
                   rts
-                ENDPART
+                ; ENDPART
 
-vbl_rout:       >PART
+vbl_rout: ; >PART
                   move.l #vbl_rout_2,$70
                   move  #$2300,sr
                   movem.l d0-a6,-(sp)
                   bsr   do_rasters
-                IFEQ music
+                if (music)=0
                   jsr   music_play+4
-                ENDC
+                endif
                   tst.w end_rap
                   bne.s vbl_rout2
                   bsr   next_rap
@@ -3715,18 +3716,18 @@ tr:               cmpi.b #97,$fffffc02.w
                   movem.l (sp)+,d0-a6
                   move.l #vbl_rout,$70
                   rte
-                ENDPART
-vbl_rout_2:     >PART
+                ; ENDPART
+vbl_rout_2: ; >PART
                   movem.l d0-a6,-(sp)
                   bsr   do_rasters
                   movem.l (sp)+,d0-a6
                   rte
-                ENDPART
-vbl_rout_3:     >PART
+                ; ENDPART
+vbl_rout_3: ; >PART
                   movem.l d0-a6,-(sp)
-                IFEQ music
+                if (music)=0
                   jsr   music_play+4
-                ENDC
+                endif
                   subq.w #1,wait_v2
                   bgt.s vbl_rout_3_2
                   move.l #vbl_two,$70.w
@@ -3737,20 +3738,20 @@ vbl_rout_3_2:     bsr   do_text
                   bsr   swap_screens
                   movem.l (sp)+,d0-a6
                   rte
-                ENDPART
-vbl_one:        >PART
+                ; ENDPART
+vbl_one: ; >PART
                   tst.w no_of_vbls
                   ble.s vbl_rout_e
                   movea.l vbl_one_s(pc),a0
                   jsr   (a0)
 vbl_rout_e:       rts
-                ENDPART
-vbl_two:        >PART
+                ; ENDPART
+vbl_two: ; >PART
                   move.l #rte_rout,$70
                   movem.l d0-a6,-(sp)
-                IFEQ music
+                if (music)=0
                   jsr   music_play+4
-                ENDC
+                endif
                   bsr   scan_angle
                   tst.w no_of_vbls
                   beq.s vbl_rout_2_e
@@ -3763,16 +3764,16 @@ vbl_rout_2_e:
                   movem.l (sp)+,d0-a6
                   move.l #vbl_two,$70
                   rte
-                ENDPART
-vbl_music:      >PART
+                ; ENDPART
+vbl_music: ; >PART
                   movem.l d0-a6,-(sp)
-                IFEQ music
+                if (music)=0
                   jsr   music_play+4
-                ENDC
+                endif
                   movem.l (sp)+,d0-a6
                   rte
-                ENDPART
-do_rasters:     >PART 'different raster modes'
+                ; ENDPART
+do_rasters: ; >PART 'different raster modes'
                   move.w line_add(pc),d1
                   move.w rast_mode(pc),d0
                   add.w d0,d0
@@ -3783,11 +3784,11 @@ do_rasters:     >PART 'different raster modes'
                   jsr   (a0)
                   move.w line_add(pc),line_add2
                   rts
-                ENDPART
+                ; ENDPART
 
-                OPT O-
+                .opt "~oall"
 
-calc_hbi:       >PART 'init raster routs'
+calc_hbi: ; >PART 'init raster routs'
 
 
 raster_type_1:    subq.w #3,d1
@@ -3836,8 +3837,8 @@ raster_type_5:    move.b #0,$fffffa1b.w
                   movem.l d0-d7,$ffff8240.w
                   rts
 
-                ENDPART
-                >PART 'hbi routs'
+                ; ENDPART
+                ; >PART 'hbi routs'
 
 hbi_0_0:          move  #$2700,sr
                   movem.l d0-d7,-(sp)
@@ -3908,9 +3909,9 @@ hbi_3_1_2:        clr.b $fffffa1b.w
                   move.w eat_pal,$ffff8240.w
                   rte
 
-                ENDPART
+                ; ENDPART
 
-                OPT O+
+                .opt "+oall"
 
 *********************************************************************************
 *INIT ROUTINES
@@ -3918,13 +3919,13 @@ hbi_3_1_2:        clr.b $fffffa1b.w
 
 *different vbl routines
 
-do_vbl:         >PART 'do a vbl sequence'
+do_vbl: ; >PART 'do a vbl sequence'
                   lea   obj1_space,a0
                   bsr   swap_buffers
                   bsr   draw_all
                   rts
-                ENDPART
-sea_vbl:        >PART 'animate sea'
+                ; ENDPART
+sea_vbl: ; >PART 'animate sea'
                   bsr   multi_clr
                   bsr   multi_clr_c
                   bsr   i_multi_cl
@@ -3939,9 +3940,9 @@ sea_vbl_2:        movea.l (a5)+,a0
                   movea.l (sp)+,a5
 see_vbl_3:        dbra  d7,sea_vbl_2
                   rts
-                ENDPART
+                ; ENDPART
 
-buffer_sea:     >PART 'calc sea'
+buffer_sea: ; >PART 'calc sea'
                   lea   current_obj(pc),a4
                   lea   multi_param(pc),a5
                   move.w #no_multi-1,d7
@@ -3965,8 +3966,8 @@ buffer_see_l3:    dbra  d7,buffer_sea_l
                   bsr.s do_kwal_s
                   clr.w d0
                   rts
-                ENDPART
-init_sea:       >PART 'init sea'
+                ; ENDPART
+init_sea: ; >PART 'init sea'
                   bsr   init_m_objects
                   bsr   init_buffer1
                   bsr   init_multi_and
@@ -3987,8 +3988,8 @@ init_multi_l:     clr.l (a5)
                   bsr.s do_kwal_s
                   rts
 
-                ENDPART
-do_kwal_s:      >PART 'init next kwal sequence'
+                ; ENDPART
+do_kwal_s: ; >PART 'init next kwal sequence'
                   subq.w #1,kwal_count
                   bge.s do_kwal_s_3
                   movea.l cur_kwal(pc),a0
@@ -4013,9 +4014,9 @@ do_kwal_s_2:      move.w d0,kwal_count
                   movem.l d0-d7/a5,(a4)
                   bra.s do_kwal_s
 do_kwal_s_3:      rts
-                ENDPART
+                ; ENDPART
 
-init:           >PART 'init program'
+init: ; >PART 'init program'
                   bsr   init_anim
                   bsr   init_param
                   bsr.s creat_frac
@@ -4024,8 +4025,8 @@ init:           >PART 'init program'
                   bsr   mul160_tab
                   bsr   mul320_tab
                   rts
-                ENDPART
-init_object:    >PART 'init object'
+                ; ENDPART
+init_object: ; >PART 'init object'
                   bsr   init_buffer1
 init_object_3:    add.w d0,d0           ;d0 holds init routine number
                   add.w d0,d0
@@ -4034,22 +4035,22 @@ init_object_3:    add.w d0,d0           ;d0 holds init routine number
                   jsr   (a0)
                   bsr.s e_init_object
                   rts
-                ENDPART
-e_init_object:  >PART 'execute init object'
+                ; ENDPART
+e_init_object: ; >PART 'execute init object'
                   movea.l current_obj(pc),a0
                   beq.s e_init_obj_e
                   adda.w (a0),a0
                   jsr   (a0)
 e_init_obj_e:     rts
 
-                ENDPART
-init_objects_1: >PART 'init objects space'
+                ; ENDPART
+init_objects_1: ; >PART 'init objects space'
                   lea   obj1_space,a0
                   move.w #frame_size_1,d0
                   bsr   init_frames
                   rts
-                ENDPART
-init_m_objects: >PART 'init multi object space'
+                ; ENDPART
+init_m_objects: ; >PART 'init multi object space'
 
                   lea   multi_space,a6
                   lea   multi_point(pc),a5
@@ -4063,8 +4064,8 @@ init_m_obj_2:     move.w #frame_size_2,d0
                   dbra  d7,init_m_obj_2
                   rts
 
-                ENDPART
-creat_frac:     >PART 'creates a fraction table'
+                ; ENDPART
+creat_frac: ; >PART 'creates a fraction table'
                   lea   frac_tab,a0     ;pointer to fraction table
                   move.l #65535,d3      ;
                   moveq #0,d0           ;first fraction -> 0
@@ -4089,29 +4090,29 @@ log_l:            rol.w #1,d1           ;shift until bit ys found
 no_round:         move.w d5,(a0)+       ;store fraction
                   dbra  d6,frac_l       ;next
                   rts
-                ENDPART
-init_param:     >PART 'init parameters'
+                ; ENDPART
+init_param: ; >PART 'init parameters'
                   lea   parameters(pc),a6 ;pointer to parameter block
                   lea   project_buf(pc),a0 ;pointer to projected points buffer
                   lea   flag_buf(pc),a2 ;pointer to lines already calculated
-                  move.l a0,p_xy(a6)    ;
-                  move.l a2,line_flag(a6) ;
-                  move.l a3,y_steps(a6) ;
+                  move.l a0,p_xy-parameters(a6)    ;
+                  move.l a2,line_flag-parameters(a6) ;
+                  move.l a3,y_steps-parameters(a6) ;
                   bsr.s clear_par
                   rts                   ;
-                ENDPART
-clear_par:      >PART 'reset all parameters'
+                ; ENDPART
+clear_par: ; >PART 'reset all parameters'
                   lea   parameters(pc),a6
                   moveq #0,d0
-                  move.w d0,rot_x(a6)   ;
-                  move.w d0,rot_y(a6)   ;
-                  move.w d0,rot_z(a6)   ;
-                  move.w d0,add_x(a6)   ;
-                  move.w d0,add_y(a6)   ;
-                  move.w d0,add_z(a6)   ;
-                  move.w d0,x_co(a6)    ;
-                  move.w d0,y_co(a6)    ;
-                  move.w #400,z_co(a6)  ;
+                  move.w d0,rot_x-parameters(a6)   ;
+                  move.w d0,rot_y-parameters(a6)   ;
+                  move.w d0,rot_z-parameters(a6)   ;
+                  move.w d0,add_x-parameters(a6)   ;
+                  move.w d0,add_y-parameters(a6)   ;
+                  move.w d0,add_z-parameters(a6)   ;
+                  move.w d0,x_co-parameters(a6)    ;
+                  move.w d0,y_co-parameters(a6)    ;
+                  move.w #400,z_co-parameters(a6)  ;
                   lea   super_b,a0      ;
                   move.l a0,d0          ;
                   lsr.w #3,d0           ;
@@ -4121,153 +4122,153 @@ clear_par:      >PART 'reset all parameters'
                   add.w #clip_space,d2  ;
                   move.w d2,add_c2      ;
                   add.w #mid_x+clip_space,d1 ;
-                  move.w d1,x_m(a6)     ;
+                  move.w d1,x_m-parameters(a6)     ;
                   move.w d0,d1          ;
                   add.w #min_x+clip_space,d1
-                  move.w d1,s_x_min(a6) ;
+                  move.w d1,s_x_min-parameters(a6) ;
                   move.w d0,d1          ;
                   add.w #max_x-1+clip_space,d1
-                  move.w d1,s_x_max(a6) ;
-                  move.w #mid_y/4,y_m(a6) ;
-                  move.w #3,s_y_min(a6) ;
-                  move.w #(31500/4)-66,squash_c(a6) ;
-                  move.w #(max_y)/4,s_y_max(a6) ;
+                  move.w d1,s_x_max-parameters(a6) ;
+                  move.w #mid_y/4,y_m-parameters(a6) ;
+                  move.w #3,s_y_min-parameters(a6) ;
+                  move.w #(31500/4)-66,squash_c-parameters(a6) ;
+                  move.w #(max_y)/4,s_y_max-parameters(a6) ;
                   rts
-                ENDPART
-set_par:        >PART 'set all parameters'
+                ; ENDPART
+set_par: ; >PART 'set all parameters'
                   lea   parameters(pc),a6
                   moveq #0,d0
-                  move.w d0,rot_x(a6)   ;
-                  move.w d0,rot_y(a6)   ;
-                  move.w d0,rot_z(a6)   ;
-                  move.w d0,add_x(a6)   ;
-                  move.w d0,add_y(a6)   ;
-                  move.w d0,add_z(a6)   ;
-                  move.w d0,x_co(a6)    ;
-                  move.w d0,y_co(a6)    ;
-                  move.w #1200,z_co(a6) ;
+                  move.w d0,rot_x-parameters(a6)   ;
+                  move.w d0,rot_y-parameters(a6)   ;
+                  move.w d0,rot_z-parameters(a6)   ;
+                  move.w d0,add_x-parameters(a6)   ;
+                  move.w d0,add_y-parameters(a6)   ;
+                  move.w d0,add_z-parameters(a6)   ;
+                  move.w d0,x_co-parameters(a6)    ;
+                  move.w d0,y_co-parameters(a6)    ;
+                  move.w #1200,z_co-parameters(a6) ;
                   lea   super_b,a0      ;
                   move.l a0,d0          ;
                   lsr.w #3,d0           ;
                   add.w d0,d0           ;
                   move.w d0,d1          ;
                   add.w #mid_x+clip_space,d1 ;
-                  move.w d1,x_m(a6)     ;
+                  move.w d1,x_m-parameters(a6)     ;
                   move.w d0,d1          ;
                   add.w #min_x+clip_space,d1
-                  move.w d1,s_x_min(a6) ;
+                  move.w d1,s_x_min-parameters(a6) ;
                   move.w d0,d1          ;
                   move.w d0,d2          ;
                   add.w #clip_space,d2  ;
                   move.w d2,add_c2      ;
                   add.w #max_x-1+clip_space,d1
-                  move.w d1,s_x_max(a6) ;
-                  move.w #(3+max_y)/2,y_m(a6) ;
-                  move.w #3,s_y_min(a6) ;
-                  move.w #31500-16,squash_c(a6) ;
-                  move.w #max_y-1,s_y_max(a6) ;
+                  move.w d1,s_x_max-parameters(a6) ;
+                  move.w #(3+max_y)/2,y_m-parameters(a6) ;
+                  move.w #3,s_y_min-parameters(a6) ;
+                  move.w #31500-16,squash_c-parameters(a6) ;
+                  move.w #max_y-1,s_y_max-parameters(a6) ;
                   rts
-                ENDPART
-set_par_s:      >PART 'set all parameters for single'
+                ; ENDPART
+set_par_s: ; >PART 'set all parameters for single'
                   lea   parameters(pc),a6
                   moveq #0,d0
-                  move.w d0,rot_x(a6)   ;
-                  move.w d0,rot_y(a6)   ;
-                  move.w d0,rot_z(a6)   ;
-                  move.w d0,add_x(a6)   ;
-                  move.w d0,add_y(a6)   ;
-                  move.w d0,add_z(a6)   ;
-                  move.w d0,x_co(a6)    ;
-                  move.w d0,y_co(a6)    ;
-                  move.w #1500,z_co(a6) ;
+                  move.w d0,rot_x-parameters(a6)   ;
+                  move.w d0,rot_y-parameters(a6)   ;
+                  move.w d0,rot_z-parameters(a6)   ;
+                  move.w d0,add_x-parameters(a6)   ;
+                  move.w d0,add_y-parameters(a6)   ;
+                  move.w d0,add_z-parameters(a6)   ;
+                  move.w d0,x_co-parameters(a6)    ;
+                  move.w d0,y_co-parameters(a6)    ;
+                  move.w #1500,z_co-parameters(a6) ;
                   lea   super_b,a0      ;
                   move.l a0,d0          ;
                   lsr.w #3,d0           ;
                   add.w d0,d0           ;
                   move.w d0,d1          ;
                   add.w #mid_x+clip_space,d1 ;
-                  move.w d1,x_m(a6)     ;
+                  move.w d1,x_m-parameters(a6)     ;
                   move.w d0,d1          ;
                   add.w #min_x+clip_space,d1
-                  move.w d1,s_x_min(a6) ;
+                  move.w d1,s_x_min-parameters(a6) ;
                   move.w d0,d1          ;
                   move.w d0,d2          ;
                   add.w #clip_space,d2  ;
                   move.w d2,add_c2      ;
                   add.w #max_x-1+clip_space,d1
-                  move.w d1,s_x_max(a6) ;
-                  move.w #mid_y,y_m(a6) ;
-                  move.w #min_y,s_y_min(a6) ;
-                  move.w #31500,squash_c(a6) ;
-                  move.w #max_y-1,s_y_max(a6) ;
+                  move.w d1,s_x_max-parameters(a6) ;
+                  move.w #mid_y,y_m-parameters(a6) ;
+                  move.w #min_y,s_y_min-parameters(a6) ;
+                  move.w #31500,squash_c-parameters(a6) ;
+                  move.w #max_y-1,s_y_max-parameters(a6) ;
                   rts
-                ENDPART
-init_or:        >PART 'init OR polygons'
+                ; ENDPART
+init_or: ; >PART 'init OR polygons'
 
                   lea   parameters(pc),a6
-                  move.w #0,clear_pat(a6)
-                  move.w #-1,fill_pat(a6)
-                  move.w #0,and_or(a6)
-                  move.w #0,poly_flag(a6)
+                  move.w #0,clear_pat-parameters(a6)
+                  move.w #-1,fill_pat-parameters(a6)
+                  move.w #0,and_or-parameters(a6)
+                  move.w #0,poly_flag-parameters(a6)
                   bsr   init_objects_1
                   bsr   init_poly
                   rts
-                ENDPART
-init_and:       >PART 'init AND polygons'
+                ; ENDPART
+init_and: ; >PART 'init AND polygons'
                   lea   parameters(pc),a6
-                  move.w #-1,clear_pat(a6)
-                  move.w #0,fill_pat(a6)
-                  move.w #1,and_or(a6)
-                  move.w #0,poly_flag(a6)
+                  move.w #-1,clear_pat-parameters(a6)
+                  move.w #0,fill_pat-parameters(a6)
+                  move.w #1,and_or-parameters(a6)
+                  move.w #0,poly_flag-parameters(a6)
                   bsr   init_poly
                   rts
-                ENDPART
-init_long:      >PART 'init long polygons'
+                ; ENDPART
+init_long: ; >PART 'init long polygons'
                   lea   parameters(pc),a6
-                  move.w #0,clear_pat(a6)
-                  move.w #-1,fill_pat(a6)
-                  move.w #0,and_or(a6)
-                  move.w #1,poly_flag(a6)
+                  move.w #0,clear_pat-parameters(a6)
+                  move.w #-1,fill_pat-parameters(a6)
+                  move.w #0,and_or-parameters(a6)
+                  move.w #1,poly_flag-parameters(a6)
                   bsr   c_long_bl
                   bsr   code_long_cl
                   bsr   init_n_poly
                   rts
-                ENDPART
-init_word_or:   >PART 'init word OR polygons'
+                ; ENDPART
+init_word_or: ; >PART 'init word OR polygons'
                   lea   parameters(pc),a6
-                  move.w #0,clear_pat(a6)
-                  move.w #-1,fill_pat(a6)
-                  move.w #0,and_or(a6)
-                  move.w #-1,poly_flag(a6)
+                  move.w #0,clear_pat-parameters(a6)
+                  move.w #-1,fill_pat-parameters(a6)
+                  move.w #0,and_or-parameters(a6)
+                  move.w #-1,poly_flag-parameters(a6)
 
                   bsr   c_poly_bl
                   bsr   code_clr_routs
                   bsr   init_n_poly
                   rts
-                ENDPART
-init_word_and:  >PART 'init word AND polygons'
+                ; ENDPART
+init_word_and: ; >PART 'init word AND polygons'
                   lea   parameters(pc),a6
-                  move.w #-1,clear_pat(a6)
-                  move.w #0,fill_pat(a6)
-                  move.w #1,and_or(a6)
-                  move.w #-1,poly_flag(a6)
+                  move.w #-1,clear_pat-parameters(a6)
+                  move.w #0,fill_pat-parameters(a6)
+                  move.w #1,and_or-parameters(a6)
+                  move.w #-1,poly_flag-parameters(a6)
                   bsr   c_poly_bl
                   bsr   code_clr_routs
                   bsr   init_n_poly
                   rts
-                ENDPART
-init_multi_and: >PART 'init word AND multi'
+                ; ENDPART
+init_multi_and: ; >PART 'init word AND multi'
                   lea   parameters(pc),a6
-                  move.w #-1,clear_pat(a6)
-                  move.w #0,fill_pat(a6)
-                  move.w #1,and_or(a6)
-                  move.w #-2,poly_flag(a6)
+                  move.w #-1,clear_pat-parameters(a6)
+                  move.w #0,fill_pat-parameters(a6)
+                  move.w #1,and_or-parameters(a6)
+                  move.w #-2,poly_flag-parameters(a6)
                   bsr   c_poly_bl
                   bsr   code_clr_routs
                   bsr   init_n_poly
                   rts
-                ENDPART
-init_frames:    >PART 'init all frame pointers'
+                ; ENDPART
+init_frames: ; >PART 'init all frame pointers'
 
 *a0 pointer to object space
 *d0 frame size
@@ -4288,13 +4289,13 @@ init_frames_l_2:  move.w d2,(a2)+       ;init poly
                   adda.w d3,a1          ;add frame size
                   dbra  d0,init_frames_l ;next frame
                   rts
-                ENDPART
-init_ripple:    >PART 'init ripple parameters'
+                ; ENDPART
+init_ripple: ; >PART 'init ripple parameters'
                   move.l #rip_tab,ripple_p ;init pointer to ripple table
                   move.w #0,ripple_flag ;ripple flag =0
                   rts
-                ENDPART
-init_buffer1:   >PART 'init buffers type 1'
+                ; ENDPART
+init_buffer1: ; >PART 'init buffers type 1'
                   lea   obj_buf,a0
                   lea   buffer1,a1
                   move.l #obj_buf_dat,(a0)+
@@ -4326,8 +4327,8 @@ init_buffer1:   >PART 'init buffers type 1'
                   bsr   init_buffer
                   rts
 
-                ENDPART
-skip_frame:     >PART 'skip next frame'
+                ; ENDPART
+skip_frame: ; >PART 'skip next frame'
                   move.l a5,-(sp)
                   bsr   animate
                   bsr   calc_all
@@ -4336,27 +4337,27 @@ skip_frame:     >PART 'skip next frame'
                   adda.w 2(a0),a0
                   jsr   (a0)
                   rts
-                ENDPART
+                ; ENDPART
 
 *PROJECTION ROUTINES
 
-make_matrix:    >PART 'create rotation matrix'
+make_matrix: ; >PART 'create rotation matrix'
 
 *a6 pointer to parameter block
 
                   lea   matrix(pc),a0   ;pointer to RECORD(Matrix)
                   lea   sin_cos_tab,a1  ;pointer to third period of sinus
-                  move.w rot_z(a6),d0   ;init angles
-                  move.w rot_y(a6),d1   ;
-                  move.w rot_x(a6),d2   ;
+                  move.w rot_z-parameters(a6),d0   ;init angles
+                  move.w rot_y-parameters(a6),d1   ;
+                  move.w rot_x-parameters(a6),d2   ;
                   move.w #(period-1)*4,d7 ;
                   and.w d7,d0           ;
                   and.w d7,d1           ;
                   and.w d7,d2           ;
                   bsr.s rot_matrix      ;create matrix
                   rts
-                ENDPART
-rot_matrix:     >PART 'fast matrix'
+                ; ENDPART
+rot_matrix: ; >PART 'fast matrix'
 
 *Calc rotation matrix using no muls.
 *a0 points to struc M->{1..9}.w
@@ -4456,8 +4457,8 @@ rot_matrix:     >PART 'fast matrix'
 
 ****************************************;a total of 528
 
-                ENDPART
-project_3d:     >PART 'rotate and project object'
+                ; ENDPART
+project_3d: ; >PART 'rotate and project object'
 
 *a0 pointer to RECORD(Object)
 *a6 pointer to parameter block
@@ -4501,7 +4502,7 @@ x_loop:           move.w (a2)+,d4       ;fetch x-coord
                   movem.l d4-d6,-(a4)   ;
 proj_x:           dbra  d0,x_loop       ;
                   lea   y_coord+max_c*12(pc),a3 ;pointer to mid of y-coord list
-                  movea.l a3,a4         ;copy pinter
+                  movea.l a3,a4         ;copy p<0x7F>inter
                   lea   12(a3),a3       ;0 -> zero
                   movea.l a0,a2         ;pointer to object
                   adda.w 6(a0),a2       ;fetch pointer to RECORD(Points)
@@ -4523,7 +4524,7 @@ proj_x:           dbra  d0,x_loop       ;
                   move.w (a2)+,d0       ;fetch number of y-coords to rotate
                   bra.s proj_y          ;
 
-y_loop:           move.w (a2)+,d4       ;fetch y-cord
+y_loop:           move.w (a2)+,d4       ;fetch y-co<0x7F>rd
                   move.w d4,d5          ;copy
                   move.w d4,d6          ;copy
                   muls  d1,d4           ;x'
@@ -4582,15 +4583,15 @@ proj_z:           dbra  d0,z_loop       ;
                   movem.l (a4),d4-d6    ;
                   movem.l d4-d6,-(sp)   ;
                   moveq #0,d4           ;low word clear
-                  move.w z_co(a6),d4    ;init z world coordinate
+                  move.w z_co-parameters(a6),d4    ;init z world coordinate
                   swap  d4              ;
                   moveq #0,d5           ;low word clear
-                  move.w x_co(a6),d5    ;init x world coordinate
+                  move.w x_co-parameters(a6),d5    ;init x world coordinate
                   swap  d5              ;
                   asr.l #4,d5           ;
                   moveq #0,d6
-                  move.w y_co(a6),d6    ;init y world coordinate
-                  muls  squash_c(a6),d6 ;
+                  move.w y_co-parameters(a6),d6    ;init y world coordinate
+                  muls  squash_c-parameters(a6),d6 ;
                   asr.l #3,d6           ;
 
                   add.l (a5)+,d5        ;add rotation origin
@@ -4598,7 +4599,7 @@ proj_z:           dbra  d0,z_loop       ;
                   add.l (a5)+,d4        ;
 
                   lea   xyz_p(pc),a4    ;
-                  movea.l p_xy(a6),a5   ;fetch pointer to destination points
+                  movea.l p_xy-parameters(a6),a5   ;fetch pointer to destination points
 
 project_l:        movem.l (sp),a1-a3    ;restore pointers
                   movem.w (a0)+,d1-d3   ;fetch x,y,z index
@@ -4621,24 +4622,24 @@ project_l:        movem.l (sp),a1-a3    ;restore pointers
                   asr.l #3,d2           ;
                   divs  d3,d1           ;project to x',y'
                   divs  d3,d2           ;
-                  add.w x_m(a6),d1      ;adjust to mid screen
-                  add.w y_m(a6),d2      ;
+                  add.w x_m-parameters(a6),d1      ;adjust to mid screen
+                  add.w y_m-parameters(a6),d2      ;
                   move.w d1,(a5)+       ;store x',y'
                   move.w d2,(a5)+       ;
                   dbra  d0,project_l    ;next
                   lea   4*3(sp),sp      ;
                   rts
-                ENDPART
+                ; ENDPART
 
 
 *POLYGON/OBJECT ROUTINES
 
-init_pal:       >PART 'init new pal'
+init_pal: ; >PART 'init new pal'
                   movem.l new_buf(pc),d0-d7
                   movem.l d0-d7,$ffff8240.w
                   rts
-                ENDPART
-swap_buffers:   >PART 'swap buffers'
+                ; ENDPART
+swap_buffers: ; >PART 'swap buffers'
 
 * a0 pointer to object space
                   movea.l a0,a1         ;copy pointer
@@ -4656,8 +4657,8 @@ swap_buffers:   >PART 'swap buffers'
                   clr.w d0              ;reset index
 no_swap_reset:    move.w d0,(a1)        ;copy for later
                   rts                   ;
-                ENDPART
-animate:        >PART 'animate object'
+                ; ENDPART
+animate: ; >PART 'animate object'
                   move.w add_x(pc),d0
                   add.w d0,rot_x
                   move.w add_y(pc),d0
@@ -4665,8 +4666,8 @@ animate:        >PART 'animate object'
                   move.w add_z(pc),d0
                   add.w d0,rot_z
                   rts
-                ENDPART
-scan_angle:     >PART 'scan angles'
+                ; ENDPART
+scan_angle: ; >PART 'scan angles'
                   clr.w d0
                   move.b $fffffc02.w,d0
                   sub.w #59,d0
@@ -4679,15 +4680,15 @@ scan_angle:     >PART 'scan angles'
                   movea.l 0(a0,d0.w),a0
                   jsr   (a0)
 scan_angle_e:     rts
-                ENDPART
-calc_all:       >PART 'do all calculations'
+                ; ENDPART
+calc_all: ; >PART 'do all calculations'
                   lea   parameters(pc),a6
                   bsr   make_matrix
                   movea.l current_obj(pc),a0
                   bsr   project_3d
                   rts
-                ENDPART
-draw_all:       >PART 'draw whole object'
+                ; ENDPART
+draw_all: ; >PART 'draw whole object'
 
                   bsr   update_p        ;update pointers
 
@@ -4858,8 +4859,8 @@ draw_all_e3:      cmpi.b #98,$fffffc02.w
                   not.w $ffff8240.w
 bla:              rts
 
-                ENDPART
-draw_long:      >PART 'draw single long polygon'
+                ; ENDPART
+draw_long: ; >PART 'draw single long polygon'
 
 *Same remarks as draw_poly_o_a
                   movem.l d0/a0-a2,-(sp)
@@ -4884,8 +4885,8 @@ draw_long:      >PART 'draw single long polygon'
                   bsr   normal_long
                   movem.l (sp)+,d0/a0-a2
                   rts
-                ENDPART
-draw_poly_o_a:  >PART 'draw single OR or AND polygon'
+                ; ENDPART
+draw_poly_o_a: ; >PART 'draw single OR or AND polygon'
 
 *Same remarks as draw_poly except for the OR or AND poly call
 
@@ -4911,8 +4912,8 @@ draw_poly_o_a:  >PART 'draw single OR or AND polygon'
                   bsr   normal_draw_o_a
                   movem.l (sp)+,d0/a0-a2
                   rts
-                ENDPART
-clear_poly:     >PART 'clear single polygon'
+                ; ENDPART
+clear_poly: ; >PART 'clear single polygon'
                   movem.l d0/a0-a2,-(sp) ;
                   move.l screen1,d5     ;init screen pointer
                   moveq #%11111100,d4   ;init mask
@@ -4939,8 +4940,8 @@ clear_poly:     >PART 'clear single polygon'
 rev_clr:          bsr   revers_clear    ;
                   movem.l (sp)+,d0/a0-a2 ;
                   rts
-                ENDPART
-delta_poly:     >PART 'calc and draw delta polygon'
+                ; ENDPART
+delta_poly: ; >PART 'calc and draw delta polygon'
 
 * USING:
 * a0 pointer to old polygon RECORD(Scan_pl)
@@ -5149,8 +5150,8 @@ ye_set_clr_rev:   sub.w d0,d1
 mega_end_rev:     movem.l (sp)+,d0/a0-a2
                   rts
 
-                ENDPART
-object_scan:    >PART 'does a total object scan'
+                ; ENDPART
+object_scan: ; >PART 'does a total object scan'
 
 * USING:
 
@@ -5210,8 +5211,8 @@ calc_line_l_2:    movea.l 4(a0),a4      ;pointer to line sequence
                   lea   8(a0),a0        ;next sequence
 calc_line_l_3:    dbra  d0,calc_line_l_1 ;
                   rts
-                ENDPART
-calc_perf:      >PART 'calc poly coordinates'
+                ; ENDPART
+calc_perf: ; >PART 'calc poly coordinates'
 
 ;a0 pointer to RECORD(Scan_pl)
 ;a1 pointer to destination polygon-coordinates
@@ -5424,8 +5425,8 @@ c_right_dy_co:    bsr   calc_lin_dy
 calc_perf_e:      move.w d7,(a1)+
                   rts
 
-                ENDPART
-copy_x:         >PART 'copy existing line'
+                ; ENDPART
+copy_x: ; >PART 'copy existing line'
 
 *USING:
 
@@ -5448,8 +5449,8 @@ copy_even:        add.w d2,d2           ;*2 to index jump
                   move.l (a5)+,(a1)+    ;copy two coords!
                 ENDR
 copy_end:         rts
-                ENDPART
-calc_lin:       >PART 'calc new line'
+                ; ENDPART
+calc_lin: ; >PART 'calc new line'
 
 calc_lin_dy_2:    tst.w d2              ;
                   beq   calc_lin_e      ;
@@ -5512,8 +5513,8 @@ calc_lin_e:       swap  d2              ;
                   swap  d3              ;
                   move.w d6,d2          ;
                   rts
-                ENDPART
-calc_object:    >PART 'calc object parameters'
+                ; ENDPART
+calc_object: ; >PART 'calc object parameters'
 
 *USING:
 
@@ -5544,11 +5545,11 @@ calc_object:    >PART 'calc object parameters'
                   move.l a1,-(sp)       ;store pointer
                   addq.l #4,a1          ;skip pointer to Lines_scan
                   clr.w (a2)            ;no lines done yet
-                  move.l a2,already(a6) ;init pointer to pieces Already done
-                  move.l a3,record_space(a6) ;init pointer to current Record space
+                  move.l a2,already-parameters(a6) ;init pointer to pieces Already done
+                  move.l a3,record_space-parameters(a6) ;init pointer to current Record space
                   move.w 12(a0),d0      ;number of lines
                   lea   flag_buf(pc),a4 ;pointer to buffer
-                  move.l a4,line_flag(a6) ;init pointer to RECORD(Line_f)
+                  move.l a4,line_flag-parameters(a6) ;init pointer to RECORD(Line_f)
                   lea   project_buf(pc),a5 ;init pointer to projected points
 
                   moveq #0,d1           ;
@@ -5556,7 +5557,7 @@ calc_object:    >PART 'calc object parameters'
 clr_flag_l:       move.l d1,(a4)+       ;flag -> 0
 clr_flag_l2:      dbra  d0,clr_flag_l   ;as many as there are lines
 
-                  move.l a5,p_xy(a6)    ;
+                  move.l a5,p_xy-parameters(a6)    ;
                   movea.l a0,a5         ;pointer to object
                   adda.w 14(a0),a5      ;pointer to RECORD(Planes)
                   move.w (a5)+,d0       ;fetch number of planes
@@ -5587,19 +5588,19 @@ obj_line_l:       move.l a0,-(sp)       ;store object pointer
                   movem.l (sp)+,d0/a5   ;restore parameters
                   movea.l (sp)+,a0      ;restore pointer to object
 line_s_add:       dbra  d0,obj_line_l   ;next line segment
-object_e:         movea.l already(a6),a2 ;restore pointers
+object_e:         movea.l already-parameters(a6),a2 ;restore pointers
                   addq.l #2,a2          ;
                   adda.w -2(a2),a2      ;
-                  movea.l record_space(a6),a3 ;
-                  tst.w poly_flag(a6)   ;
+                  movea.l record_space-parameters(a6),a3 ;
+                  tst.w poly_flag-parameters(a6)   ;
                   bge.s object_e2       ;
                   bsr   x_bound         ;adjust x boundaries
-                  movem.l clr_sp(a6),d0-d1 ;
+                  movem.l clr_sp-parameters(a6),d0-d1 ;
                   move.l d1,(a1)+       ;store it
                   move.l d0,(a1)+       ;
 object_e2:        rts
-                ENDPART
-calc_poly:      >PART 'calc poly parameters'
+                ; ENDPART
+calc_poly: ; >PART 'calc poly parameters'
 
 * USING:
 
@@ -5622,7 +5623,7 @@ calc_poly:      >PART 'calc poly parameters'
                   move.l a1,-(sp)       ;
                   tst.w (a0)            ;if no line number
                   bmi   calc_poly_e     ;jump
-                  movea.l p_xy(a6),a3   ;point to xy-coords
+                  movea.l p_xy-parameters(a6),a3   ;point to xy-coords
                   lea   8(a0),a4        ;point to outproduct indices
                   lea   indexed_p(pc),a5 ;point to indexed points buffer
                   movea.l a2,a1         ;pointer to object
@@ -5658,8 +5659,8 @@ forward_order:    jsr   (a1)            ;jump to normal order routine
                   tst.w d7              ;if no points
                   beq   calc_poly_e     ;stop
                   bsr   min_max_for     ;'               ' in forward order
-cont_normal:      move.w s_y_min(a6),d4 ;copy screen y-min
-                  move.w s_y_max(a6),d5 ;copy screen y-max
+cont_normal:      move.w s_y_min-parameters(a6),d4 ;copy screen y-min
+                  move.w s_y_max-parameters(a6),d5 ;copy screen y-max
                   cmp.w d5,d0           ;if screen y-max=<poly-min
                   bge.s calc_poly_e     ;stop
                   cmp.w d4,d1           ;if screen y-min=>poly-max
@@ -5673,18 +5674,18 @@ no_top:           cmp.w d5,d1           ;if screen y-max>poly-max
 no_bottom:
 ;                  tst.w ripple_flag(a6) ;if no ripple
 ;                  bne.s no_ripple       ;jump -> no total x-clip check
-                  move.w s_x_min(a6),d4 ;fetch screen x-min
-                  move.w s_x_max(a6),d5 ;'          ' x-max
+                  move.w s_x_min-parameters(a6),d4 ;fetch screen x-min
+                  move.w s_x_max-parameters(a6),d5 ;'          ' x-max
                   cmp.w d5,d2           ;if poly-min>=screen x-max
                   bge.s calc_poly_e     ;stop
                   cmp.w d4,d3           ;if poly-max<=screen x-min
                   ble.s calc_poly_e     ;stop
-no_ripple:        tst.w poly_flag(a6)   ;if no word polygon
+no_ripple:        tst.w poly_flag-parameters(a6)   ;if no word polygon
                   bge.s no_word_poly    ;jump
                   bsr.s check_bound     ;
 no_word_poly:     movem.w d0-d3,-(sp)   ;store min-max polygon
-                  move.w s_y_min(a6),d0 ;copy screen-min
-                  move.w s_y_max(a6),d1 ;'          'max
+                  move.w s_y_min-parameters(a6),d0 ;copy screen-min
+                  move.w s_y_max-parameters(a6),d1 ;'          'max
                   lea   indexed_p(pc),a0 ;pointer to indexed points
                   addq.w #1,d7          ;increase number of points
                   move.l (a0),(a5)      ;copy first point to last point
@@ -5720,17 +5721,17 @@ calc_poly_e:      movea.l (sp)+,a1      ;unstack pointers
                   movea.l (sp)+,a0      ;
 calc_poly_e2:     move.w #-1,(a1)+      ;store NO POLY flag
                   rts
-calc_poly_e3:     movea.l record_space(a6),a0 ;
+calc_poly_e3:     movea.l record_space-parameters(a6),a0 ;
                   move.l a0,(a1)+       ;
                   move.l a0,(a1)+       ;
                   lea   10(a1),a1       ;
                   move.w #-1,(a0)+      ;
                   move.w d2,(a0)+       ;
                   move.w d3,(a0)+       ;
-                  move.l a0,record_space(a6)
+                  move.l a0,record_space-parameters(a6)
                   rts
-                ENDPART
-check_bound:    >PART 'calc max bound'
+                ; ENDPART
+check_bound: ; >PART 'calc max bound'
 
 ;d0 min-y
 ;d1 max-y
@@ -5751,22 +5752,22 @@ check_b_4:        cmp.w (a2),d3         ;maxx
                   ble.s check_b_e       ;
                   move.w d3,(a2)        ;
 check_b_e:        rts                   ;
-                ENDPART
-x_bound:        >PART 'calc max x-bound'
+                ; ENDPART
+x_bound: ; >PART 'calc max x-bound'
 
 ;a6 pointer to paramaters
 
-                  move.w s_x_min(a6),d0
-                  move.w s_x_max(a6),d1
-                  cmp.w clr_sp+4(a6),d0
+                  move.w s_x_min-parameters(a6),d0
+                  move.w s_x_max-parameters(a6),d1
+                  cmp.w clr_sp+4-parameters(a6),d0
                   blt.s x_bound_2
-                  move.w d0,clr_sp+4(a6)
-x_bound_2:        cmp.w clr_sp+6(a6),d1
+                  move.w d0,clr_sp+4-parameters(a6)
+x_bound_2:        cmp.w clr_sp+6-parameters(a6),d1
                   bgt.s x_bound_3
-                  move.w d1,clr_sp+6(a6)
+                  move.w d1,clr_sp+6-parameters(a6)
 x_bound_3:        rts
-                ENDPART
-min_max_for:    >PART 'calc min/max of forward poly'
+                ; ENDPART
+min_max_for: ; >PART 'calc min/max of forward poly'
 
 *USING:
 
@@ -5787,10 +5788,10 @@ min_max_for:    >PART 'calc min/max of forward poly'
 
                   move.w d7,d4          ;copy number of lines
                   subq.w #1,d4          ;-1 for dbf
-                  move.w s_y_max(a6),d0 ;init min-y
-                  move.w s_y_min(a6),d1 ;init max-y
-                  move.w s_x_max(a6),d2 ;init min-x
-                  move.w s_x_min(a6),d3 ;init max-x
+                  move.w s_y_max-parameters(a6),d0 ;init min-y
+                  move.w s_y_min-parameters(a6),d1 ;init max-y
+                  move.w s_x_max-parameters(a6),d2 ;init min-x
+                  move.w s_x_min-parameters(a6),d3 ;init max-x
 min_max_for_l:    move.w (a4)+,d6       ;fetch point index
                   move.w (a4)+,d5       ;fetch line number
                   move.l 0(a3,d6.w),d6  ;fetch xy-coord
@@ -5812,8 +5813,8 @@ no_max_x_for:     swap  d6              ;swap to original format
                   move.w d5,(a5)+       ;store line number
                   dbra  d4,min_max_for_l ;loop
                   rts
-                ENDPART
-min_max_rev:    >PART 'calc min/max of reverse poly'
+                ; ENDPART
+min_max_rev: ; >PART 'calc min/max of reverse poly'
 
 *USING:
 
@@ -5836,10 +5837,10 @@ min_max_rev:    >PART 'calc min/max of reverse poly'
                   adda.w d4,a4          ;set pointer to end of list (pre decr)
                   move.w d7,d4          ;copy
                   subq.w #1,d4          ;-1 dbf
-                  move.w s_y_max(a6),d0 ;init min
-                  move.w s_y_min(a6),d1 ;init max
-                  move.w s_x_max(a6),d2 ;init min-x
-                  move.w s_x_min(a6),d3 ;init max-x
+                  move.w s_y_max-parameters(a6),d0 ;init min
+                  move.w s_y_min-parameters(a6),d1 ;init max
+                  move.w s_x_max-parameters(a6),d2 ;init min-x
+                  move.w s_x_min-parameters(a6),d3 ;init max-x
                   move.w -(a4),d5       ;fetch line number
                   bra.s min_max_rev_s   ;begin loop
 
@@ -5864,8 +5865,8 @@ no_max_x_rev:     swap  d6              ;swap to original format
                   move.w d5,(a5)+       ;store line-index
                   dbra  d4,min_max_rev_l ;loop
                   rts
-                ENDPART
-clip_poly_y:    >PART 'clip poly on y window'
+                ; ENDPART
+clip_poly_y: ; >PART 'clip poly on y window'
 
 *USING:
 
@@ -5966,8 +5967,8 @@ max2:             exg   d2,d3           ;->highest p in d2
                   dbra  d7,min          ;next point
 no_more:          rts
 
-                ENDPART
-clip_min:       >PART 'clips minimum'
+                ; ENDPART
+clip_min: ; >PART 'clips minimum'
 
 *USING:
 
@@ -6004,8 +6005,8 @@ c_miny_s:         move.w d5,d6          ;clipx=x2
                   swap  d6              ;
                   move.w d0,d6          ;copy to low word
                   rts
-                ENDPART
-clip_max:       >PART 'clips maximum'
+                ; ENDPART
+clip_max: ; >PART 'clips maximum'
 
 *USING:
 
@@ -6045,8 +6046,8 @@ c_maxy_s:         move.w d5,d6          ;clipx=x2
                   move.w d1,d6          ;copy to high word
                   rts
 
-                ENDPART
-find_p_min:     >PART 'search for minimum polypoint'
+                ; ENDPART
+find_p_min: ; >PART 'search for minimum polypoint'
 
 *USING:
 
@@ -6069,8 +6070,8 @@ find_p_min_l:     addq.l #2,a4          ;skip line-index
                   subq.l #6,a4          ;correct last term
                   rts
 
-                ENDPART
-scan_left:      >PART 'scan poly left'
+                ; ENDPART
+scan_left: ; >PART 'scan poly left'
 
 *USING:
 
@@ -6086,7 +6087,7 @@ scan_left:      >PART 'scan poly left'
 *last line number <-> new line number
 
 
-                  movea.l record_space(a6),a0 ;pointer to space in memory
+                  movea.l record_space-parameters(a6),a0 ;pointer to space in memory
                   move.l a0,(a1)+       ;init pointer IN RECORD(Scan_p)
                   movem.l a0-a1/a4,-(sp) ;stack pointers
                   moveq #0,d2           ;init number of polypieces
@@ -6114,12 +6115,12 @@ right_l_3:        addq.w #1,d2          ;increase number of pieces
                   bsr.s add_exist_f     ;add fraction which not already exists
                   cmp.w d1,d3           ;if maximum polygon is not yet reached
                   bne.s right_l         ;loop
-                  move.l a0,record_space(a6) ;store pointer to new space
+                  move.l a0,record_space-parameters(a6) ;store pointer to new space
                   movem.l (sp)+,a0-a1/a4 ;restore pointers
                   move.w d2,(a0)        ;store number of pieces
                   rts
-                ENDPART
-scan_right:     >PART 'scan poly right'
+                ; ENDPART
+scan_right: ; >PART 'scan poly right'
 
 *USING:
 
@@ -6131,7 +6132,7 @@ scan_right:     >PART 'scan poly right'
 *a5 pointer to end of poly list
 *a6 pointer to parameter block
 
-                  movea.l record_space(a6),a0 ;pointer to space in memory
+                  movea.l record_space-parameters(a6),a0 ;pointer to space in memory
                   move.l a0,(a1)+       ;init pointer IN RECORD(Scan_p)
                   movem.l a0-a1/a4,-(sp) ;stack pointers
                   moveq #0,d2           ;init number of polypieces
@@ -6159,12 +6160,12 @@ left_l_3:         addq.w #1,d2          ;increase number of pieces
                   bsr.s add_exist_f     ;add fraction which not already exists
                   cmp.w d1,d3           ;if maximum polygon is not yet reached
                   bne.s left_l          ;loop
-                  move.l a0,record_space(a6) ;store pointer to new space
+                  move.l a0,record_space-parameters(a6) ;store pointer to new space
                   movem.l (sp)+,a0-a1/a4 ;restore pointers
                   move.w d2,(a0)        ;store number of pieces
                   rts
-                ENDPART
-add_exist_f:    >PART 'add a not existing fraction'
+                ; ENDPART
+add_exist_f: ; >PART 'add a not existing fraction'
 
 *USING:
 
@@ -6180,12 +6181,12 @@ add_exist_f:    >PART 'add a not existing fraction'
                   tst.w d6              ;if positive -> line segment
                   bpl.s no_dummy        ;jump
 
-                  movea.l already(a6),a2 ;
+                  movea.l already-parameters(a6),a2 ;
                   move.w (a2),d7        ;
                   bra.s exist_not_2     ;
 
 
-no_dummy:         movea.l line_flag(a6),a1 ;pointer to lines already calculated
+no_dummy:         movea.l line_flag-parameters(a6),a1 ;pointer to lines already calculated
                   adda.w d6,a1          ;index line
                   tst.w (a1)            ;if not already done
                   beq.s exist_not       ;jump
@@ -6193,7 +6194,7 @@ no_dummy:         movea.l line_flag(a6),a1 ;pointer to lines already calculated
                   rts                   ;
 ;
 exist_not:        move.w #-1,(a1)+      ;set flag -> line already calculated
-                  movea.l already(a6),a2 ;pointer to RECORD(P_done)
+                  movea.l already-parameters(a6),a2 ;pointer to RECORD(P_done)
                   move.w (a2),d7        ;fetch ind_count
                   move.w d7,(a1)        ;store piece index
 exist_not_2:      move.w d7,(a0)+       ;store piece index IN RECORD(Scan_p)
@@ -6238,8 +6239,8 @@ neg_frac_2:       mulu  d7,d5           ;dx*1/dy
                   swap  d3              ;y to low word
                   rts
 ;
-                ENDPART
-calc_line_seq:  >PART 'calc line sequence parameters'
+                ; ENDPART
+calc_line_seq: ; >PART 'calc line sequence parameters'
 
 *USING:
 
@@ -6254,7 +6255,7 @@ calc_line_seq:  >PART 'calc line sequence parameters'
 * or -1, because of hidden plane or clipped -> zero clear
                   move.l a0,-(sp)       ;store pointers
                   move.l a1,-(sp)       ;
-                  movea.l p_xy(a6),a3   ;point to xy-coords
+                  movea.l p_xy-parameters(a6),a3   ;point to xy-coords
 
                   lea   8(a0),a4        ;point to outproduct parameters
                   lea   indexed_p(pc),a5 ;point to indexed points buffer
@@ -6290,14 +6291,14 @@ forward_order_lin:jsr   (a1)            ;jump to normal order routine
 cont_normal_lin_2:bsr.s convert_lines   ;convert index_c in screen coords
                   lea   indexed_p(pc),a1 ;pointer to index_p
                   lea   clipped_p(pc),a2 ;pointer to clip points buffer
-                  move.w s_y_min(a6),d0 ;init clip window(y)
-                  move.w s_y_max(a6),d1 ;
+                  move.w s_y_min-parameters(a6),d0 ;init clip window(y)
+                  move.w s_y_max-parameters(a6),d1 ;
                   bsr.s clip_line       ;clip on y-window
                   lea   clipped_p(pc),a1 ;pointer to y clipped points
-                  movea.l record_space(a6),a2 ;pointer to SPACE
+                  movea.l record_space-parameters(a6),a2 ;pointer to SPACE
                   movea.l a2,a3         ;copy pointer
-                  move.w s_x_min(a6),d0 ;init clip window(x)
-                  move.w s_x_max(a6),d1 ;
+                  move.w s_x_min-parameters(a6),d0 ;init clip window(x)
+                  move.w s_x_max-parameters(a6),d1 ;
                   bsr.s clip_line       ;clip on x-window
                   tst.w (a3)            ;if no points
                   bpl.s calc_line_e2    ;jump
@@ -6306,15 +6307,15 @@ cont_normal_lin_2:bsr.s convert_lines   ;convert index_c in screen coords
                   move.w (a0),(a1)+     ;copy line identifier
                   move.w 6(a0),(a1)+    ;copy color
                   move.l a3,(a1)+       ;store pointer to RECORD(Sc_li)
-                  move.l a2,record_space(a6) ;store pointer to SPACE
+                  move.l a2,record_space-parameters(a6) ;store pointer to SPACE
                   rts                   ;
 calc_line_e2:     subq.l #2,a3          ;correct table
 calc_line_e:      movea.l (sp)+,a1      ;restore pointers
                   movea.l (sp)+,a0      ;
                   move.w #-1,(a1)+      ;store NO LINES flag
                   rts                   ;
-                ENDPART
-convert_lines:  >PART 'convert line indices'
+                ; ENDPART
+convert_lines: ; >PART 'convert line indices'
 
 *USING:
 
@@ -6323,7 +6324,7 @@ convert_lines:  >PART 'convert line indices'
 *a4 pointer to points and line indices
 *a5 pointer to result lines
 *a6 pointer to global parameter block
-                  movea.l line_flag(a6),a2 ;pointer to lines alread done
+                  movea.l line_flag-parameters(a6),a2 ;pointer to lines alread done
                   move.w (a4)+,(a5)+    ;store first pen parameter -> -1
                   move.l a5,d7          ;store pointer
 ;
@@ -6350,8 +6351,8 @@ convert_li_l3:    swap  d0              ;point index to low word
                   ble.s convert_li_l    ;loop
 ;
 convert_li_e:     rts
-                ENDPART
-clip_line:      >PART 'clip lines on bounds'
+                ; ENDPART
+clip_line: ; >PART 'clip lines on bounds'
 
 *USING:
 
@@ -6449,8 +6450,8 @@ line_min_max:     bsr   clip_min        ;clip on min boundary
 clip_line_end:    move.w #1,(a2)+       ;pen parameter -> quit
                   rts
 
-                ENDPART
-scan_b_lin:     >PART 'scan border lines'
+                ; ENDPART
+scan_b_lin: ; >PART 'scan border lines'
                   lea   20(a0),a1       ;pointer to points an lines of polygon
                   lea   border_flag(pc),a2 ;pointer to border line flags
                   move.w (a1)+,d0       ;fetch number of lines
@@ -6459,13 +6460,13 @@ scan_b_lin_l:     move.l (a1)+,d1       ;fetch line number
                   addq.w #1,0(a2,d1.w)  ;add up line number
 scan_b_lin_l_e:   dbra  d0,scan_b_lin_l ;next
                   rts
-                ENDPART
-scan_border:    >PART 'scan border polygons'
+                ; ENDPART
+scan_border: ; >PART 'scan border polygons'
 
 ;a1 pointer to RECORD(B_polys)
 ;a3 pointer to projected points
-                  movea.l current_obj(a6),a2 ;fetch pointer to current object
-                  movea.l p_xy(a6),a3   ;pointer to projected points
+                  movea.l current_obj-parameters(a6),a2 ;fetch pointer to current object
+                  movea.l p_xy-parameters(a6),a3   ;pointer to projected points
                   lea   border_flag(pc),a5 ;
                   move.w (a1)+,d4       ;fetch number of border polygons
                   bra.s scan_border_l_e ;
@@ -6502,15 +6503,15 @@ scan_bord_l_e:    dbra  d0,scan_bord_l  ;next line
 scan_border_l_e:  dbra  d4,scan_border_l ;
 scan_border_e:    rts
 
-                ENDPART
-creat_pl:       >PART 'create border plane'
+                ; ENDPART
+creat_pl: ; >PART 'create border plane'
 ;a6 pointer to parameter block
 
                   lea   border_flag(pc),a1
                   lea   unsort_lin(pc),a2
                   moveq #0,d2
                   moveq #0,d0
-                  movea.l current_obj(a6),a3
+                  movea.l current_obj-parameters(a6),a3
                   move.w 12(a3),d3      ;fetch number of lines
                   move.l #$010000,d1
                   bra.s creat_pl_l_e_2
@@ -6546,8 +6547,8 @@ creat_pl_3p:      move.w (a4),(a5)+
                   move.w 8(a4),(a5)+
                   rts
 
-                ENDPART
-glue_bor_lin:   >PART 'glue lines of border polygon'
+                ; ENDPART
+glue_bor_lin: ; >PART 'glue lines of border polygon'
 * USING;
 
 ;d0 number of lines
@@ -6599,23 +6600,23 @@ glue_bor_l_2e:    dbra  d4,glue_bor_l_2 ;next line
 glue_bor_e:       dbra  d0,glue_bor_l   ;
 glue_end:         rts
 
-                ENDPART
-clear_flags:    >PART 'clear order line flags'
+                ; ENDPART
+clear_flags: ; >PART 'clear order line flags'
                   moveq #0,d1
                   lea   border_flag(pc),a1
-                  movea.l current_obj(a6),a2
+                  movea.l current_obj-parameters(a6),a2
                   move.w 12(a2),d0
                   subq.w #1,d0
 clear_bord_fl_l:  move.l d1,(a1)+
                   dbra  d0,clear_bord_fl_l
                   rts
-                ENDPART
+                ; ENDPART
 
-                BASE A6,OFF     ;stop index for parameter block
+                ; BASE A6,OFF
 
 *DRAWING ROUTINES
 
-init_poly:      >PART 'init all code and tables'
+init_poly: ; >PART 'init all code and tables'
 
 *Init all tables and code
                   bsr   code_norm_r
@@ -6633,8 +6634,8 @@ init_poly:      >PART 'init all code and tables'
                   add.w #(320+clip_space*2)*4,d1
                   move.w d1,add_c
                   rts
-                ENDPART
-init_n_poly:    >PART 'init long word poly code'
+                ; ENDPART
+init_n_poly: ; >PART 'init long word poly code'
                   bsr   mask_norm_t
                   bsr   mask_rev_t
                   bsr   rip_jump_tab
@@ -6645,8 +6646,8 @@ init_n_poly:    >PART 'init long word poly code'
                   add.w #(320+clip_space*2)*4,d1
                   move.w d1,add_c
                   rts
-                ENDPART
-normal_delta:   >PART 'draw normal delta polygon'
+                ; ENDPART
+normal_delta: ; >PART 'draw normal delta polygon'
 
 *a0 pointer to old x-coords
 *a1 pointer to new x-coords
@@ -6675,8 +6676,8 @@ normal_delt_e:    move.w (sp)+,-(a1)    ;
                   move.w (sp)+,-(a5)    ;restore old points
                   move.w (sp)+,-(a0)    ;
                   rts
-                ENDPART
-revers_delta:   >PART 'draw reverse delta polygon'
+                ; ENDPART
+revers_delta: ; >PART 'draw reverse delta polygon'
 *Same variables as normal_delta(and same remarks!)
                   add.w d0,d0
                   lea   0(a0,d0.w),a2
@@ -6698,8 +6699,8 @@ revers_delt_e:    move.w (sp)+,-(a1)
                   move.w (sp)+,-(a5)
                   move.w (sp)+,-(a0)
                   rts
-                ENDPART
-normal_draw:    >PART 'draw normal polygon'
+                ; ENDPART
+normal_draw: ; >PART 'draw normal polygon'
 
 *Same variables as normal_delta(and same remarks!)
                   add.w d0,d0
@@ -6719,8 +6720,8 @@ normal_draw:    >PART 'draw normal polygon'
 normal_draw_e:    move.w (sp)+,(a1)
                   move.w (sp)+,-(a0)
                   rts
-                ENDPART
-normal_long:    >PART 'draw long normal polygon'
+                ; ENDPART
+normal_long: ; >PART 'draw long normal polygon'
 
 *Same variables as normal_delta(and same remarks!)
                   add.w d0,d0
@@ -6739,8 +6740,8 @@ normal_long:    >PART 'draw long normal polygon'
 normal_long_e:    move.w (sp)+,-(a1)
                   move.w (sp)+,-(a0)
                   rts
-                ENDPART
-normal_draw_o_a:>PART 'draw OR or AND polygon'
+                ; ENDPART
+normal_draw_o_a: ; >PART 'draw OR or AND polygon'
 
 *Same variables as normal_poly(and same remarks!)
                   add.w d0,d0
@@ -6760,8 +6761,8 @@ normal_draw_o_a:>PART 'draw OR or AND polygon'
 normal_draw_o_a_e:move.w (sp)+,(a1)
                   move.w (sp)+,-(a0)
                   rts
-                ENDPART
-normal_clear:   >PART 'clear normal polygon'
+                ; ENDPART
+normal_clear: ; >PART 'clear normal polygon'
 
 *Same variables as normal_poly(and same remarks!)
                   add.w d0,d0
@@ -6779,8 +6780,8 @@ normal_clear:   >PART 'clear normal polygon'
 normal_clear_e:   move.w (sp)+,-(a6)
                   move.w (sp)+,-(a5)
                   rts
-                ENDPART
-revers_draw:    >PART 'draw reverse polygon'
+                ; ENDPART
+revers_draw: ; >PART 'draw reverse polygon'
 
 *Same variables as normal_poly(and same remarks!)
                   add.w d0,d0
@@ -6800,8 +6801,8 @@ revers_draw:    >PART 'draw reverse polygon'
 revers_draw_e:    move.w (sp)+,(a1)
                   move.w (sp)+,-(a0)
                   rts
-                ENDPART
-revers_clear:   >PART 'clear reverse polygon'
+                ; ENDPART
+revers_clear: ; >PART 'clear reverse polygon'
 
 *Same variables as normal_poly(and same remarks!)
 
@@ -6822,8 +6823,8 @@ revers_clear:   >PART 'clear reverse polygon'
 revers_clear_e:   move.w (sp)+,-(a6)
                   move.w (sp)+,-(a5)
                   rts
-                ENDPART
-c_rev_set_bl:   >PART 'reverse set code block'
+                ; ENDPART
+c_rev_set_bl: ; >PART 'reverse set code block'
 
 *Same remarks as c_norm_set_bl except start and end are swapped
 *Block code routine
@@ -6848,8 +6849,8 @@ rev_end_set:      movea.l a2,a0
                   move.w #$cb8f,(a2)+
                   move.w #$4e75,(a2)+
                   rts
-                ENDPART
-c_or_and_bl:    >PART 'or or and set code block'
+                ; ENDPART
+c_or_and_bl: ; >PART 'or or and set code block'
 
 *Same remarks as c_norm_set_bl except for and or or
 *Block code routine
@@ -6874,8 +6875,8 @@ c_or_and_end:     movea.l a2,a0
                   move.w #$cb8f,(a2)+
                   move.w #$4e75,(a2)+
                   rts
-                ENDPART
-c_long_bl:      >PART 'long set code block'
+                ; ENDPART
+c_long_bl: ; >PART 'long set code block'
 
 *Same remarks as c_norm_set_bl
 *Block code routine
@@ -6901,8 +6902,8 @@ c_long_end:       movea.l a2,a0
                   move.w #$4e75,(a2)+
                   rts
 
-                ENDPART
-c_poly_bl:      >PART 'word set code block'
+                ; ENDPART
+c_poly_bl: ; >PART 'word set code block'
                   lea   or_and_set,a2   ;uses same block space !!!
                   moveq #0,d4
                   moveq #20-1,d7
@@ -6923,8 +6924,8 @@ c_poly_end:       movea.l a2,a0
                   move.w #$cb8f,(a2)+
                   move.w #$4e75,(a2)+
                   rts
-                ENDPART
-code_clr_bl:    >PART 'clear code block'
+                ; ENDPART
+code_clr_bl: ; >PART 'clear code block'
 
 * Same as other block code routines,but it's also a lookup table
 
@@ -6948,8 +6949,8 @@ n_end_clr:        movea.l a2,a0         ;init pointer to destination code
                   move.w #$cb8f,2(a2)   ;program exg sp,d5
                   move.w #$4e75,4(a2)   ;program rts
                   rts
-                ENDPART
-code_norm_l:    >PART 'normal left code block'
+                ; ENDPART
+code_norm_l: ; >PART 'normal left code block'
 
 *Block code routine
 
@@ -6984,8 +6985,8 @@ n_end_left:       movea.l a2,a0         ;init pointer to destination code
                   move.w #$cb8f,(a2)+   ;program exg sp,d5
                   move.w #$4e75,(a2)+   ;program rts
                   rts
-                ENDPART
-code_norm_r:    >PART 'normal right code block'
+                ; ENDPART
+code_norm_r: ; >PART 'normal right code block'
 
 *Block code routine
                   tst.w and_or          ;if and or or
@@ -7014,8 +7015,8 @@ n_end_right:      movea.l a2,a0         ;init pointer to destination code
                   move.w #$cb8f,(a2)+   ;program exg sp,d5
                   move.w #$4e75,(a2)+   ;program rts
                   rts
-                ENDPART
-code_rev_l:     >PART 'reverse left code block'
+                ; ENDPART
+code_rev_l: ; >PART 'reverse left code block'
 
 *Block code routine
                   lea   rev_left,a2     ;init start destination code
@@ -7055,8 +7056,8 @@ r_left_end_l:     movea.l a2,a0         ;
                   move.w #$cb8f,(a2)+   ;program exg sp,d5
                   move.w #$4e75,(a2)+   ;program rts
                   rts
-                ENDPART
-code_rev_r:     >PART 'reverse right code block'
+                ; ENDPART
+code_rev_r: ; >PART 'reverse right code block'
 
 *Block code routine
                   tst.w and_or          ;if and or or
@@ -7085,8 +7086,8 @@ r_start_right:    movea.l a2,a0         ;init pointer to destination code
                   move.w #$cb8f,(a2)+   ;program exg sp,d5
                   move.w #$4e75,(a2)+   ;program rts
                   rts
-                ENDPART
-code_right:     >PART 'precode a right set/clear rout'
+                ; ENDPART
+code_right: ; >PART 'precode a right set/clear rout'
 
 *a0 pointer to destination code
 *d0 word offset left
@@ -7130,8 +7131,8 @@ right_nor_c:      lea   right_nor(pc),a1 ;init pointer to normal right code
 right_c_l:        move.w (a1)+,(a0)+    ;copy
                   dbra  d0,right_c_l    ;until finished
                   rts
-                ENDPART
-code_left:      >PART 'precode a left set/clear rout'
+                ; ENDPART
+code_left: ; >PART 'precode a left set/clear rout'
 
 *a0 pointer to destination code
 *d0 word offset left
@@ -7196,8 +7197,8 @@ left_c_clr:       move.w (a1)+,(a0)+    ;copy instruction
                   move.w d7,(a0)+       ;
                   move.l (a1)+,(a0)+    ;->jmp 0(a3,d3.w)
                   rts
-                ENDPART
-code_set:       >PART 'precode a set rout'
+                ; ENDPART
+code_set: ; >PART 'precode a set rout'
 
 *a0 pointer to destination code
 *d0 word offset left
@@ -7243,8 +7244,8 @@ code_set_ne:      lea   set_c(pc),a1    ;
 code_set_n_l:     move.w (a1)+,(a0)+    ;code instruction
                   dbra  d2,code_set_n_l ;next
                   rts
-                ENDPART
-code_poly:      >PART 'precode ordinary poly rout'
+                ; ENDPART
+code_poly: ; >PART 'precode ordinary poly rout'
 
 *a0 pointer to deestination code
 *d0 word offset left
@@ -7288,8 +7289,8 @@ code_poly_e_2:    move.w #poly_len-1,d2 ;number of words to copy
 code_poly_e_l:    move.w (a1)+,(a0)+    ;code words
                   dbra  d2,code_poly_e_l ;next
                   rts
-                ENDPART
-code_set_o_a:   >PART 'precode a OR or AND set rout'
+                ; ENDPART
+code_set_o_a: ; >PART 'precode a OR or AND set rout'
 
 *Same remarks as code_set except for the OR or AND
 
@@ -7345,8 +7346,8 @@ code_set_ne_or:   lea   set_c(pc),a1
 code_set_n_l_or:  move.w (a1)+,(a0)+
                   dbra  d2,code_set_n_l_or
                   rts
-                ENDPART
-code_clr:       >PART 'precode a clear rout'
+                ; ENDPART
+code_clr: ; >PART 'precode a clear rout'
 
 *a0 pointer to destination code
 *d0 word offset left
@@ -7367,8 +7368,8 @@ code_clr_w:       move.w d3,(a0)+       ;code
 code_clr_ne_l:    move.w (a1)+,(a0)+    ;copy instruction
                   dbra  d0,code_clr_ne_l ;next
                   rts
-                ENDPART
-code_long:      >PART 'precode a long rout'
+                ; ENDPART
+code_long: ; >PART 'precode a long rout'
 
 *a0 pointer to destination code
 *d0 left screen offset
@@ -7458,8 +7459,8 @@ code_long_co:     move.w (a1)+,(a0)+    ;copy
                   dbra  d0,code_long_co ;next
                   rts
 
-                ENDPART
-right_nor:      >PART 'normal set/clr code for right'
+                ; ENDPART
+right_nor: ; >PART 'normal set/clr code for right'
 
 *same remarks as right_rev except for the offsets
 
@@ -7488,8 +7489,8 @@ no_nor_set:       move.l d7,d3
                   add.w (a5)+,d1
                   jmp   6(a2,d1.w)
 e_right_nor:
-                ENDPART
-right_rev:      >PART 'reverse set/clr code for right'
+                ; ENDPART
+right_rev: ; >PART 'reverse set/clr code for right'
 
 *Same remarks as right_nor except that the masks are swapped
 
@@ -7519,8 +7520,8 @@ no_rev_set:       move.l d7,d3
                   jmp   6(a2,d1.w)
 e_right_rev:
 
-                ENDPART
-left_s_c:       >PART 'set/clr code for left'
+                ; ENDPART
+left_s_c: ; >PART 'set/clr code for left'
                   move.w (a6)+,d1       ;
                   cmp.w #0,d1           ;if right part overlaps left part
                   ble.s e_left          ;special case
@@ -7531,8 +7532,8 @@ e_left:           add.w #0,d3           ;skip overlapping area
 s_left_2:         add.w (a6)+,d3        ;if no compare faster
                   jmp   0(a3,d3.w)      ;
 
-                ENDPART
-set_c:          >PART 'set code'
+                ; ENDPART
+set_c: ; >PART 'set code'
 
 s_set:            lea   160(sp),sp      ;next screen-line
                   move.w (a0),d1        ;fetch new-left x-coord
@@ -7547,16 +7548,16 @@ s_set:            lea   160(sp),sp      ;next screen-line
                   add.w d0,d2           ;calc routine index
                   jmp   0(a2,d2.w)      ;jump to specified routine
 e_set:
-                ENDPART
-clear_c:        >PART 'clear code'
+                ; ENDPART
+clear_c: ; >PART 'clear code'
 s_clr:            lea   160(sp),sp      ;new screen line
                   move.w (a5)+,d0       ;fetch old left jump-off
                   move.w (a6)+,d1       ;'       ' right '     '
                   add.w 0(a4,d1.w),d0   ;convert right index to new index
                   jmp   2(a2,d0.w)      ;jump to specified routine
 e_clr:
-                ENDPART
-set_c_long:     >PART 'set long code'
+                ; ENDPART
+set_c_long: ; >PART 'set long code'
 
 s_long:           lea   160(sp),sp      ;8 next screen-line
                   moveq #%11111000,d0   ;4 mask bits 0,1,2 to index
@@ -7568,8 +7569,8 @@ s_long:           lea   160(sp),sp      ;8 next screen-line
                   add.w d0,d1           ;4 calc jump offset
                   jmp   0(a2,d1.w)      ;14 jump to specified routine
 e_long:           nop                   ;86 clockcycles
-                ENDPART
-poly_code:      >PART 'ordinary poly rout'
+                ; ENDPART
+poly_code: ; >PART 'ordinary poly rout'
 
 s_poly:           lea   160(sp),sp
                   move.w (a0)+,d2
@@ -7583,8 +7584,8 @@ s_poly:           lea   160(sp),sp
                   add.w d0,d1
                   jmp   0(a2,d1.w)
 e_poly:           nop
-                ENDPART
-mask_norm_t:    >PART 'create a normal jump-table'
+                ; ENDPART
+mask_norm_t: ; >PART 'create a normal jump-table'
 
 * Mask + jump-offset table for both delta and set routines
 
@@ -7635,8 +7636,8 @@ norm_mask_l:      move.w (a3)+,d5       ;fetch mask
                   move.w #max_code*19,d1 ;second clip constants
                   bsr   make_clip_tab   ;create left clip
                   rts
-                ENDPART
-mask_rev_t:     >PART 'create a reverse jump-table'
+                ; ENDPART
+mask_rev_t: ; >PART 'create a reverse jump-table'
 
 * Mask + jump-offset table for both delta and set routines
 
@@ -7692,8 +7693,8 @@ rev_mask_l:       move.w (a4)+,d5       ;
                   clr.w (a5)+           ;
                   move.w d2,(a5)+       ;
                   rts
-                ENDPART
-look_up_clr:    >PART 'create clear lookup table'
+                ; ENDPART
+look_up_clr: ; >PART 'create clear lookup table'
 
 * Lookup table which the clear routine uses
 
@@ -7705,8 +7706,8 @@ look_up_l:        move.w d1,(a0)        ;store lookup value
                   add.w #max_code*20,d1 ;next value
                   dbra  d0,look_up_l    ;
                   rts                   ;
-                ENDPART
-mul160_tab:     >PART 'create 160 mul tab'
+                ; ENDPART
+mul160_tab: ; >PART 'create 160 mul tab'
                   lea   mul_160,a0      ;pointer to mul table
                   move.w #200-1,d0      ;number of h-lines
                   moveq #0,d1           ;init y-screen coord
@@ -7714,8 +7715,8 @@ mul_l:            move.w d1,(a0)+       ;copy y-screen coord
                   add.w #160,d1         ;next
                   dbra  d0,mul_l        ;
                   rts                   ;
-                ENDPART
-mul320_tab:     >PART 'create 320 mul even tab'
+                ; ENDPART
+mul320_tab: ; >PART 'create 320 mul even tab'
                   lea   mul_320,a0      ;pointer to mul table
                   move.w #200-1,d0      ;number of h-lines
                   moveq #0,d1           ;init y-screen coord
@@ -7723,8 +7724,8 @@ mul_even_l:       move.w d1,(a0)+       ;copy y-screen coord
                   add.w #320,d1         ;next
                   dbra  d0,mul_even_l   ;
                   rts                   ;
-                ENDPART
-rip_jump_tab:   >PART 'create ripple jump tab'
+                ; ENDPART
+rip_jump_tab: ; >PART 'create ripple jump tab'
                   lea   ripple_j_p+200*2+2,a0 ;pionter to ripple offset jump tab
                   move.w #201-1,d0      ;n times
                   move.w #200*10,d1     ;
@@ -7733,8 +7734,8 @@ rip_jump_l:       move.w d1,-(a0)       ;
                   sub.w d2,d1           ;
                   dbra  d0,rip_jump_l   ;
                   rts
-                ENDPART
-x_calc_jump_t:  >PART 'create calc line jump tab'
+                ; ENDPART
+x_calc_jump_t: ; >PART 'create calc line jump tab'
                   lea   calc_x_jump,a0  ;pointer to calc_x offset jump tab
                   move.w #201-1,d0      ;n times
                   move.w #200*6,d1      ;
@@ -7743,8 +7744,8 @@ x_c_jump_l:       move.w d1,(a0)+       ;
                   sub.w d2,d1           ;
                   dbra  d0,x_c_jump_l   ;
                   rts
-                ENDPART
-make_clip_tab:  >PART 'create a clip table'
+                ; ENDPART
+make_clip_tab: ; >PART 'create a clip table'
 
 * USING:
 
@@ -7757,9 +7758,9 @@ clip_l:           move.l d0,(a0)+       ;store parameter 1
                   move.l d1,(a5)+       ;'             ' 2
                   dbra  d2,clip_l       ;next
                   rts                   ;
-                ENDPART
+                ; ENDPART
 
-draw_line:      >PART 'draws a line'
+draw_line: ; >PART 'draws a line'
                   movea.l screen1,a0
                   adda.w d0,a0
                   moveq #1,d7
@@ -7772,8 +7773,8 @@ draw_line:      >PART 'draws a line'
                   moveq #128,d0
                   jsr   (a2)
                   rts
-                ENDPART
-do_line:        >PART 'precalc lines'
+                ; ENDPART
+do_line: ; >PART 'precalc lines'
 
 *USING:
 
@@ -7801,16 +7802,16 @@ do_line_end:      move.l a1,d1
                   sub.l (sp)+,d1
                   move.w #$4e75,(a1)+
                   rts
-                ENDPART
-init_line:      >PART 'init lines'
+                ; ENDPART
+init_line: ; >PART 'init lines'
                   bsr   pre_x_j
                   bsr   pre_eor_tab
                   bsr   pre_c_x_l
                   bsr   pre_c_y_l
                   bsr   pre_c_l_add
                   rts
-                ENDPART
-calc_line:      >PART 'calc line'
+                ; ENDPART
+calc_line: ; >PART 'calc line'
 
 *d0.l start point
 *d1.l end point
@@ -7895,8 +7896,8 @@ calc_line_plus_dy:add.w d3,d3           ;
                   movem.l (sp)+,d6-d7   ;
                   rts
 f:
-                ENDPART
-pre_c_x_l:      >PART 'precode x line routine'
+                ; ENDPART
+pre_c_x_l: ; >PART 'precode x line routine'
 
                   lea   x_line_bl,a0    ;precode x lines
                   move.w #20-1,d0
@@ -7927,8 +7928,8 @@ pre_c_x_l_4:      lea   x_line_p(pc),a1
                   dbra  d0,pre_c_x_l_2
                   move.w #$4e75,(a0)+
                   rts
-                ENDPART
-pre_c_y_l:      >PART 'precode y line routine'
+                ; ENDPART
+pre_c_y_l: ; >PART 'precode y line routine'
                   lea   y_line_bl,a0    ;precode x lines
                   move.w #200-1,d1
 pre_c_y_l_1:      lea   y_line_p(pc),a1
@@ -7938,8 +7939,8 @@ pre_c_y_l_1:      lea   y_line_p(pc),a1
                   dbra  d1,pre_c_y_l_1
                   move.w #$4e75,(a0)+
                   rts
-                ENDPART
-pre_c_l_add:    >PART 'precalc line add'
+                ; ENDPART
+pre_c_l_add: ; >PART 'precalc line add'
 
                   lea   line_ad_2,a0
                   move.l #$02000000,d1
@@ -7956,8 +7957,8 @@ pre_c_l_add_l3:   move.l d1,(a0)+
                   move.l d3,(a0)+
                   dbra  d0,pre_c_l_add_l
                   rts
-                ENDPART
-pre_eor_tab:    >PART 'precalc eor tab'
+                ; ENDPART
+pre_eor_tab: ; >PART 'precalc eor tab'
                   lea   find_eor_t,a0
                   move.w #20-1,d0
                   moveq #0,d6
@@ -7977,8 +7978,8 @@ pre_eor_tab_l_3:  move.w (a1)+,(a0)+
                   addq.w #7,d6
                   dbra  d0,pre_eor_tab_l
                   rts
-                ENDPART
-pre_x_j:        >PART 'calc 12 jump tab'
+                ; ENDPART
+pre_x_j: ; >PART 'calc 12 jump tab'
                   lea   jump_l_x,a0
                   move.w #0,d6
                   move.w #12,d1
@@ -7987,8 +7988,8 @@ pre_12mul_l:      move.w d6,(a0)+
                   add.w d1,d6
                   dbra  d0,pre_12mul_l
                   rts
-                ENDPART
-y_line_p:       >PART 'y code piece'
+                ; ENDPART
+y_line_p: ; >PART 'y code piece'
 
 y_line_p_s:       move.l d0,(a1)+       ;12
                   add.w d4,d0           ;4
@@ -7997,10 +7998,10 @@ y_line_p_s:       move.l d0,(a1)+       ;12
                   add.l (a2)+,d0        ;14
                   add.w d6,d7           ;4
 y_line_p_e:
-y_line_p_l      EQU y_line_p_e-y_line_p_s
+y_line_p_l equ y_line_p_e-y_line_p_s
 
-                ENDPART
-x_line_p:       >PART 'x code piece'
+                ; ENDPART
+x_line_p: ; >PART 'x code piece'
 
 x_line_p_s:       move.l d0,(a1)+       ;12
                   add.l d1,d0           ;8
@@ -8009,10 +8010,10 @@ x_line_p_s:       move.l d0,(a1)+       ;12
                   add.w d4,d0           ;4
                   add.w d6,d7           ;4
 x_line_p_e:
-x_line_p_l      EQU x_line_p_e-x_line_p_s
+x_line_p_l equ x_line_p_e-x_line_p_s
 
-                ENDPART
-code_long_cl:   >PART 'code a long clear rout'
+                ; ENDPART
+code_long_cl: ; >PART 'code a long clear rout'
                   lea   clear,a0        ;pointer to clear space
                   move.w #$2140,d2      ;init code move.l d0,off(a6)
                   moveq #6,d3           ;init offset
@@ -8026,9 +8027,9 @@ i_long_l:         move.w d2,(a0)+       ;code
                   dbra  d1,i_long_l_l   ; next line
                   move.w #$4e75,(a0)+   ;code rts
                   rts
-                ENDPART
+                ; ENDPART
 
-light_s:        >PART 'light source'
+light_s: ; >PART 'light source'
 
 ;a0 pointer to p1
 ;a1 pointer to p2
@@ -8082,8 +8083,8 @@ light_s:        >PART 'light source'
                   divs  d0,d7           ;
                   move.w d7,d0          ;
                   rts
-                ENDPART
-sq_root:        >PART 'long square'
+                ; ENDPART
+sq_root: ; >PART 'long square'
 
 *************************************************************************
 *                                                                       *
@@ -8277,8 +8278,8 @@ lsqrt4:           move.w d2,d0          ;(4)
                   movem.l (sp)+,d1-d4   ;(44)
                   rts                   ;(16)
 
-                ENDPART
-gr_fader:       >PART 'gradient fader'
+                ; ENDPART
+gr_fader: ; >PART 'gradient fader'
 
 ;d0 gradient number (0..15)
 
@@ -8310,11 +8311,11 @@ gr_fader:       >PART 'gradient fader'
                   move.w d0,(a1)+       ;8
                 ENDR            ;total= ;114
                   rts                   ;1824 => 4 scanlines
-                ENDPART
+                ; ENDPART
 
 * BUFFERING ROUTINES
 
-init_buffer:    >PART 'init object scan buffers'
+init_buffer: ; >PART 'init object scan buffers'
                   lea   buffer_data(pc),a0
                   move.w (a0)+,d1
                   bra.s init_buffer_l2
@@ -8328,8 +8329,8 @@ init_buffer_l:    movem.l (a0)+,a1
                   clr.w (a2)+
 init_buffer_l2:   dbra  d1,init_buffer_l
                   rts
-                ENDPART
-loop_buffer:    >PART 'test buffer loop'
+                ; ENDPART
+loop_buffer: ; >PART 'test buffer loop'
 
 *USING:
 
@@ -8352,8 +8353,8 @@ loop_buffer_3:    movea.l (a6),a5       ;fetch old actual pointer
                   move.l (a4),(a5)      ;copy start in old record
                   move.l (a4),(a6)      ;copy start of buffer to new actual
                   rts
-                ENDPART
-buffer_obj:     >PART 'buffer an object scan'
+                ; ENDPART
+buffer_obj: ; >PART 'buffer an object scan'
                   lea   buffer_data(pc),a0 ;pointer to buffer data
                   move.w (a0)+,d0       ;fetch number of RECORD(buf)
                   bra.s check_buffer_l3
@@ -8462,8 +8463,8 @@ buffer_obj_e:
                   moveq #1,d0           ;not succesfull
                   rts
 
-                ENDPART
-update_p:       >PART 'update pointers realtime'
+                ; ENDPART
+update_p: ; >PART 'update pointers realtime'
 
                   lea   buffer_data+2(pc),a1
                   movem.l (a1)+,a0/a2-a4
@@ -8492,15 +8493,15 @@ update_p:       >PART 'update pointers realtime'
                   rts
 totally_wrong:    illegal
                   rts
-                ENDPART
+                ; ENDPART
 
 * ANIMATION ROUTINES
 
-init_anim:      >PART 'init animation routines'
+init_anim: ; >PART 'init animation routines'
                   move.l #trap_15,$bc.w
                   rts
-                ENDPART
-trap_15:        >PART 'animation dispatcher'
+                ; ENDPART
+trap_15: ; >PART 'animation dispatcher'
                   move  (sp),sr         ;init original sr
                   move.w d0,-(sp)       ;stack
                   move.l a0,-(sp)       ;
@@ -8516,8 +8517,8 @@ trap_15:        >PART 'animation dispatcher'
                   move.l space_1(pc),-(sp) ;stack routine
                   rts                   ;jump to routine
 trap_15_e:        rte
-                ENDPART
-animation:      >PART 'different animation routs'
+                ; ENDPART
+animation: ; >PART 'different animation routs'
 
 initx:            move.w d0,x_co
                   rts
@@ -8643,11 +8644,11 @@ fetch_m:          lea   matrix(pc),a0
                   exg   d5,d6
                   rts
 
-                ENDPART
+                ; ENDPART
 
 * CLEAR ROUTINES
 
-clear_it:       >PART 'clear according to coordinates'
+clear_it: ; >PART 'clear according to coordinates'
 
 *USING:
 
@@ -8703,12 +8704,12 @@ clear_it:       >PART 'clear according to coordinates'
                   movea.l d0,a4
                   movea.l d0,a5
                   movea.l d0,a6
-clear_end_j:      jmp   0               ;jump to routine
+clear_end_j:      jmp   0.l               ;jump to routine
 clear_end_it:     movea.l clear_sp,sp   ;restore stack
                   rts
 
-                ENDPART
-code_clr_routs: >PART 'code clear routines'
+                ; ENDPART
+code_clr_routs: ; >PART 'code clear routines'
                   lea   dif_clear_code,a0
                   lea   clear_look_up,a2
                   lea   differ_clr(pc),a3
@@ -8727,8 +8728,8 @@ code_clr_r_l2:    jsr   (a4)
                   move.l a6,(a0)+
                   dbra  d7,code_clr_r_l1
                   rts
-                ENDPART
-clear_r:        >PART 'various lenght clear routs'
+                ; ENDPART
+clear_r: ; >PART 'various lenght clear routs'
 
 one:              movem.l d0-d1,-8(sp)  ;28
 one_code:         lea   one(pc),a1
@@ -8902,8 +8903,8 @@ twenty_code:
                   bsr.s code_other_move
                   rts
 
-                ENDPART
-code_one_move:  >PART 'code one movem.l rout'
+                ; ENDPART
+code_one_move: ; >PART 'code one movem.l rout'
 
 *USING:
 
@@ -8922,8 +8923,8 @@ code_one_move:  >PART 'code one movem.l rout'
                   move.w d1,(a0)+       ;copy to memory
                   rts
 
-                ENDPART
-code_other_move:>PART 'code x number of instructions'
+                ; ENDPART
+code_other_move: ; >PART 'code x number of instructions'
 
 *USING:
 
@@ -8940,14 +8941,14 @@ code_other_move:>PART 'code x number of instructions'
 copy_move_l:      move.w (a1)+,(a0)+
                   dbra  d1,copy_move_l
                   rts
-                ENDPART
-i_multi_cl:     >PART 'init multi clear parameters'
+                ; ENDPART
+i_multi_cl: ; >PART 'init multi clear parameters'
                   lea   multi_clear(pc),a0
                   move.l a0,multi_p
                   clr.w multi_p_c
                   rts
-                ENDPART
-multi_clr:      >PART 'multi clear'
+                ; ENDPART
+multi_clr: ; >PART 'multi clear'
                   move  #$0300,sr
                   lea   multi_clear_b(pc),a0
                   move.w (a0)+,d4
@@ -8961,8 +8962,8 @@ multi_clr_l1:     movem.w (a0)+,d0-d3
 multi_clr_l2:     dbra  d4,multi_clr_l1
                   trap  #0
                   rts
-                ENDPART
-multi_clr_c:    >PART 'copy multi clear parameters'
+                ; ENDPART
+multi_clr_c: ; >PART 'copy multi clear parameters'
                   lea   multi_clear(pc),a0
                   lea   multi_clear_b(pc),a1
                   move.w multi_p_c(pc),d0
@@ -8973,15 +8974,15 @@ multi_clr_c_l1:   movem.l (a0)+,d1-d2
                   move.l d2,(a1)+
 multi_clr_c_l2:   dbra  d0,multi_clr_c_l1
                   rts
-                ENDPART
+                ; ENDPART
 
-                DATA
+                data
 
-                >PART 'screen'
+                ; >PART 'screen'
 
-eat_c1          EQU $0667
-eat_c2          EQU $0445
-eat_c3          EQU $03
+eat_c1 equ $0667
+eat_c2 equ $0445
+eat_c3 equ $03
 
 eat_pal:        DC.W $0777
                 DC.W $0776
@@ -9000,9 +9001,9 @@ eat_pal:        DC.W $0777
                 DC.W eat_c3
                 DC.W eat_c3
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'init routines data'
+                ; >PART 'init routines data'
 
 init_rout:      DC.L init_and
                 DC.L init_word_and
@@ -9010,8 +9011,8 @@ init_rout:      DC.L init_and
                 DC.L init_word_or
                 DC.L init_or
 
-                ENDPART
-                >PART 'mask data'
+                ; ENDPART
+                ; >PART 'mask data'
 
 left_mask:      DC.W %1111111111111111
                 DC.W %111111111111111
@@ -9047,39 +9048,39 @@ right_mask:     DC.W %1000000000000000
                 DC.W %1111111111111110
                 DC.W %1111111111111111
 
-                ENDPART
-                >PART 'precode polygon data'
+                ; ENDPART
+                ; >PART 'precode polygon data'
 
 
-right_len_nor   EQU (e_right_nor-s_right_nor)/2
-right_len_rev   EQU (e_right_rev-s_right_rev)/2
-left_len        EQU (e_left-s_left)/2
-set_len         EQU (e_set-s_set)/2
-clear_len       EQU (e_clr-s_clr)/2
-long_len        EQU (e_long-s_long)/2
-poly_len        EQU (e_poly-s_poly)/2
-jump_off        EQU max_code*200
+right_len_nor equ (e_right_nor-s_right_nor)/2
+right_len_rev equ (e_right_rev-s_right_rev)/2
+left_len equ (e_left-s_left)/2
+set_len equ (e_set-s_set)/2
+clear_len equ (e_clr-s_clr)/2
+long_len equ (e_long-s_long)/2
+poly_len equ (e_poly-s_poly)/2
+jump_off equ max_code*200
 
-                ENDPART
-                >PART 'files from disk'
-
-
-sin_cos_tab     EQU fade_tab+768
-rip_tab:                                ;  IBYTES 'RIP3_TAB'
+                ; ENDPART
+                ; >PART 'files from disk'
 
 
-obj             EQU sin_cos_tab+8192 ;  PATH 'A:\3D\OBJECTS\'
+sin_cos_tab equ fade_tab+768
+rip_tab: ;  IBYTES 'RIP3_TAB'
+
+
+obj equ sin_cos_tab+8192;  PATH 'A:\3D\OBJECTS\'
 
 ;                IBYTES 'CHEES.O'
 
 
-                ENDPART
-                >PART 'project data'
+                ; ENDPART
+                ; >PART 'project data'
 
 xyz_pointers:   DC.L x_coord+max_c*12,y_coord+max_c*12,z_coord+max_c*12
 
-                ENDPART
-                >PART 'scan angles'
+                ; ENDPART
+                ; >PART 'scan angles'
 
 scan_case:      DC.L scan_case_1
                 DC.L scan_case_2
@@ -9092,7 +9093,8 @@ scan_case:      DC.L scan_case_1
                 DC.L scan_case_9
                 DC.L scan_case_10
 
-max_r           EQU 200
+                text
+max_r equ 200
 
 scan_case_1:      lea   add_x(pc),a0
                   move.w (a0),d0
@@ -9160,8 +9162,10 @@ scan_case_10:     lea   z_co(pc),a0
                   move.w d0,(a0)
 scan_case_10_2:   rts
 
-                ENDPART
-                >PART 'realtime calculations'
+                data
+
+                ; ENDPART
+                ; >PART 'realtime calculations'
 
 buffer_data:    DC.W 4
                 DC.L obj_buf
@@ -9170,8 +9174,8 @@ buffer_data:    DC.W 4
                 DC.L pal_buf
 
 
-                ENDPART
-                >PART 'animation data'
+                ; ENDPART
+                ; >PART 'animation data'
 
 anim_point:     DC.L initx      ;1
                 DC.L inity      ;2
@@ -9209,8 +9213,8 @@ anim_point:     DC.L initx      ;1
                 DC.L clear_bor_fl ;34
                 DC.L fetch_m    ;35
 
-                ENDPART
-                >PART 'clear routines data'
+                ; ENDPART
+                ; >PART 'clear routines data'
 
 differ_clr:
                 DC.W 6
@@ -9256,8 +9260,8 @@ differ_clr:
 
 ;total of 12*8+12*16=352 words
 
-                ENDPART
-                >PART 'eor codes'
+                ; ENDPART
+                ; >PART 'eor codes'
 eor_t:
 
                   eor.b d0,0(a0)
@@ -9269,23 +9273,23 @@ eor_t:
                   eor.b d6,0(a0)
                   eor.b d7,0(a0)
 
-                ENDPART
+                ; ENDPART
 
-                BSS
+                bss
 
-                >PART 'init'
+                ; >PART 'init'
 old_regs:       DS.L 100
                 DS.B 1024*2
 stack:          DS.L 1
                 DS.B 1024*2
 ustack:         DS.L 1
                 DS.B 1024
-                ENDPART
-start_bss:      >PART 'shit'
+                ; ENDPART
+start_bss: ; >PART 'shit'
 vbl_flag:       DS.W 1
-                ENDPART
+                ; ENDPART
 
-parameters:     >PART 'object/polygon globals'
+parameters: ; >PART 'object/polygon globals'
 
 p_xy:           DS.L 1          ;pointer to projected points
 already:        DS.L 1          ;pointer to RECORD(Done_l)
@@ -9319,8 +9323,8 @@ multi_e_fl:     DS.W 1          ;end multi animation flag
 add_c:          DS.W 1
 add_c2:         DS.W 1
 
-                ENDPART
-                >PART 'animate bss'
+                ; ENDPART
+                ; >PART 'animate bss'
 
 multi_s:
 
@@ -9344,11 +9348,11 @@ routine:        DS.L 1          ;current sequence pointer
 new_init:       DS.W 1
 
 multi_e:
-                ENDPART
-                >PART 'multi buffer'
+                ; ENDPART
+                ; >PART 'multi buffer'
 
 multi_point:    DS.L no_multi
-multi_len       EQU multi_e-multi_s
+multi_len equ multi_e-multi_s
 multi_param:    DS.W multi_len*no_multi
 multi_clear:    DS.W 4*no_multi
 multi_clear_b:  DS.W 4*no_multi+1
@@ -9359,11 +9363,11 @@ cur_multi:      DS.W 1
 cur_kwal:       DS.L 1
 kwal_count:     DS.L 1
 
-                ENDPART
+                ; ENDPART
 
 ***************************** TOTAL SEQUENCER BSS *****************************
 
-                >PART 'total sequencer parameters'
+                ; >PART 'total sequencer parameters'
 
 go_do_it:       DS.W 1
 exit:           DS.W 1
@@ -9388,22 +9392,22 @@ cur_main_r:     DS.L 1
 wait_v2:        DS.W 1
 
 
-                ENDPART
+                ; ENDPART
 
-                >PART 'palette bss'
+                ; >PART 'palette bss'
 
 new_buf:        DS.W 16+4       ;pal + clear parameters
 new_buf2:       DS.W 16
 
-                ENDPART
-                >PART 'polygon buffers'
+                ; ENDPART
+                ; >PART 'polygon buffers'
 
 indexed_p:      DS.W max_p*3
 clipped_p:      DS.W max_p*3
 no_delta_buf:   DS.L 2+max_v
 
-                ENDPART
-                >PART 'object buffers'
+                ; ENDPART
+                ; >PART 'object buffers'
 
 line_done:      DS.L max_l*3+2  ;buffer of max_l lines
 calc_done:      DS.B 10*max_l   ;'                   '
@@ -9411,8 +9415,8 @@ flag_buf:       DS.L max_l
 border_flag:    DS.L max_l
 unsort_lin:     DS.L max_l
 
-                ENDPART
-                >PART 'project buffers'
+                ; ENDPART
+                ; >PART 'project buffers'
 
 matrix:         DS.W 9          ;buffer of matrix elements
 matrix2:        DS.W 9
@@ -9425,38 +9429,38 @@ xyz_p:          DS.L max_c*4    ;
 light_sp:       DS.W 3*3        ;
 
 
-                ENDPART
-                >PART 'tables'
+                ; ENDPART
+                ; >PART 'tables'
 
 frac_tab:       DS.L 200+1      ;201 1/y-fractions
 
-                ENDPART
-                >PART 'object space buffer'
+                ; ENDPART
+                ; >PART 'object space buffer'
 
 old_obj_p:      DS.L 1
 new_obj_p:      DS.L 1
 
 obj1_space:     DS.W frame_size_1*no_screens*2+no_screens*4+1
 
-                ENDPART
-                >PART 'SUPER BSS'
+                ; ENDPART
+                ; >PART 'SUPER BSS'
 
-super_off       EQU 65536
+super_off equ 65536
 
-jump_total      EQU (642+clip_space*4)*2
+jump_total equ (642+clip_space*4)*2
 
-super_b         EQU $0f0000-(256*1024)+comp_off
-
-
-jump_normal1    EQU super_b
-jump_normal2    EQU super_b+super_off
-
-jump_revers1    EQU super_b+super_off*2
-jump_revers2    EQU super_b+super_off*3
+super_b equ $0f0000-(256*1024)+comp_off
 
 
-                ENDPART
-                >PART 'lookup tables'
+jump_normal1 equ super_b
+jump_normal2 equ super_b+super_off
+
+jump_revers1 equ super_b+super_off*2
+jump_revers2 equ super_b+super_off*3
+
+
+                ; ENDPART
+                ; >PART 'lookup tables'
 
 look_clear:     DS.B max_code*20
 mul_160:        DS.W 200
@@ -9465,24 +9469,24 @@ ripple_j_p:     DS.W 200+1
 calc_x_jump:    DS.W 200+1
 plane_case:     DS.L 4
 
-                ENDPART
-                >PART 'destination code'
+                ; ENDPART
+                ; >PART 'destination code'
 
 
 
-norm_left       EQU super_b+jump_total
-norm_right      EQU super_b+super_off+jump_total
+norm_left equ super_b+jump_total
+norm_right equ super_b+super_off+jump_total
 
-kwal2           EQU norm_left
-kwal3           EQU kwal2+1000
-kwal4           EQU kwal3+1000
+kwal2 equ norm_left
+kwal3 equ kwal2+1000
+kwal4 equ kwal3+1000
 
-obj2_sp_s       EQU (frame_size_2*no_screens*2)+no_screens*4+1
+obj2_sp_s equ (frame_size_2*no_screens*2)+no_screens*4+1
 
-rev_left        EQU super_b+super_off*2+jump_total
-multi_space     EQU rev_left
+rev_left equ super_b+super_off*2+jump_total
+multi_space equ rev_left
 
-rev_right       EQU super_b+super_off*3+jump_total
+rev_right equ super_b+super_off*3+jump_total
 
 or_and_set:     DS.B 400*max_code+10
 
@@ -9491,16 +9495,16 @@ dif_clear_code:
 rev_set:        DS.B 400*max_code+10
 clear:          DS.B 400*max_code+12
 
-                ENDPART
-                >PART 'clear routine space'
+                ; ENDPART
+                ; >PART 'clear routine space'
 
 clear_look_up:  DS.L 20
 clear_look_len: DS.W 20
 
 clear_sp:       DS.L 1
 
-                ENDPART
-                >PART 'line bss'
+                ; ENDPART
+                ; >PART 'line bss'
 
 
 line_ad_2:      DS.L 320
@@ -9509,8 +9513,8 @@ y_line_bl:      DS.B 12*200+2
 find_eor_t:     DS.L 320
 jump_l_x:       DS.W 320
 
-                ENDPART
-                >PART 'realtime calculations buffers'
+                ; ENDPART
+                ; >PART 'realtime calculations buffers'
 
 ** STUCTURE buf_dat
 
@@ -9522,22 +9526,22 @@ current_p:      DS.L 1
 loop_flag:      DS.W 1
 end_buf_dat:
 
-buf_dat_len     EQU end_buf_dat-buf_dat
+buf_dat_len equ end_buf_dat-buf_dat
 
 **
 
-p1              EQU 13
-q1              EQU 1
+p1 equ 13
+q1 equ 1
 
-max_obj_add     EQU 2000*q1
-max_poly_add    EQU 2000*q1
-max_scan_add    EQU 1000*q1
-max_pal_add     EQU 1000*q1
+max_obj_add equ 2000*q1
+max_poly_add equ 2000*q1
+max_scan_add equ 1000*q1
+max_pal_add equ 1000*q1
 
-obj_buf_len1    EQU 7000*p1
-poly_buf_len1   EQU 4000*p1
-scan_buf_len1   EQU 5000*p1
-palette_buf_len1 EQU 2000*p1
+obj_buf_len1 equ 7000*p1
+poly_buf_len1 equ 4000*p1
+scan_buf_len1 equ 5000*p1
+palette_buf_len1 equ 2000*p1
 
 
 
@@ -9557,8 +9561,8 @@ fade_bor:       DS.W 16
 
 buffer1:        DS.B obj_buf_len1+poly_buf_len1+scan_buf_len1+palette_buf_len1
 
-                ENDPART
-                >PART 'rap tale bss'
+                ; ENDPART
+                ; >PART 'rap tale bss'
 
 rap_b1_c:       DS.B 80*60
 rap_b2_c:       DS.B 80*60
@@ -9591,13 +9595,13 @@ do_text_c:      DS.W 1
 do_text_fl:     DS.W 1
 next_scr:       DS.W 1
 
-                ENDPART
-                >PART 'screens'
+                ; ENDPART
+                ; >PART 'screens'
 
 screen1:        DS.L 1
 screen2:        DS.L 1
 
 
-                ENDPART
+                ; ENDPART
 end_bss:
                 END
