@@ -8,6 +8,10 @@ The current workflow keeps the original source files and the generated converted
 - `*.converted.S` are generated build inputs for `rmac` and editor tooling.
 - For migration or build-compatibility work, fix the converter and regenerate the converted files instead of patching the originals to satisfy the new assembler.
 
+## Source Provenance
+
+The sources in this repository are a snapshot from shortly before the original demo release. The final released demo may differ slightly, because some last-minute tuning and fixes were made on a different Atari and were not synced back into this source tree.
+
 ## Repo Layout
 
 The workspace contains multiple demo parts as sibling folders, including:
